@@ -1,0 +1,10 @@
+{
+  "block": "four",
+  "aliases": 8,
+  "jobs": 8,
+  "manifest": "28bd703269889be066099d1748a782b4b9a94ea7e2c606596409d2be8310bb24",
+  "projection": "42638c1a89bcebce78c0e93882128c1e3e5e4a40329ac4f64115576aac550c71",
+  "n_tokens": 13746,
+  "max_tokens": 5164,
+  "max_questions": 23
+}

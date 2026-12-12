@@ -1,0 +1,62 @@
+{
+  "start": "2026-12-12T09:12:41.289184+00:00",
+  "elapsed_s": 97.25518691897742,
+  "device": 2,
+  "request": {
+    "model": "stock-qwen4",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Be the primary research designer. Propose TWO genuinely different procedural experiments for this family, not examples or skins. You choose the algorithms. Keep each compact, creative and implementable. For EACH give its task, generative rules, actual parameterized pure Python (stdlib) generator make(rng,level,noise) and deterministic reference solve(case), renderer (explicit natural-language rules plus compact JSON case), questions, dependency graph, tests and possible ambiguities. Target ~900 final tokens per design. level=1/2/3 controls structural difficulty, noise=0/1/2 controls distractors. Expose all inputs and rules but no solutions in rendered case. Anchor and each prerequisite ask for one of four fixed meanings independent of solution. Use small finite domains where possible. State all rounding, timing, tie rules etc. Ensure labels can vary. Return useful intermediate states and actual parent dependencies (ideally 2+ steps), a complementary question for each genuine prerequisite, a topical unnecessary control, an anchor paraphrase and a one-leaf counterfactual changing the answer. No answer leakage by selecting candidate values from the solved trace. Independent second case and unrelated stamp control supplied externally. Task family follows.\nStateful temporal reasoning. Invent distinct executable machines over events, interleaving and independent identities. Make sequence order and time semantics precise.\nGive both implementations first, starting with Python code. Use your Hold-and-Release Ledger (place, cancel and confirm with deadlines, four final statuses) and Renewal Ladder (chained deadline extensions before expiry). Give the second a different target and dependencies. Keep prose very short. Include make and solve for each."
+      }
+    ],
+    "reasoning_effort": "high",
+    "reasoning_budget_tokens": 2048,
+    "max_tokens": 8200,
+    "temperature": 0.65,
+    "top_k": 20,
+    "top_p": 0.95,
+    "min_p": 0.0,
+    "seed": 37713,
+    "cache_prompt": false,
+    "stream": false
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\n# ============ HOLD-AND-RELEASE LEDGER ============\nimport random\n\ndef make_ledger(rng, level, noise):\n    keys = ['A', 'B', 'C'][:level + 1]\n    n = 4 + level * 3 + noise\n    events = []\n    t = 0\n    for _ in range(n):\n        op = rng.choice(['P', 'C', 'X'])\n        k = rng.choice(keys)\n        t += rng.randint(1, 3)\n        d = t + rng.randint(2, 5) if op == 'P' else None\n        events.append({'op': op, 'key': k, 't': t, 'd': d})\n    events.sort(key=lambda e: e['t'])\n    return {'keys': keys, 'events': events}\n\ndef solve_ledger(case):\n    state = {k: 'ABSENT' for k in case['keys']}\n    active = {}\n    for e in sorted(case['events'], key=lambda x: x['t']):\n        k = e['key']\n        if k in active and e['t'] >= active[k]:\n            state[k] = 'EXPIRED'\n            del active[k]\n        if e['op'] == 'P':\n            if k not in active:\n                active[k] = e['d']\n        elif e['op'] == 'C' and k in active:\n            state[k] = 'HELD'\n            del active[k]\n        elif e['op'] == 'X' and k in active:\n            state[k] = 'RELEASED'\n            del active[k]\n    for k, d in active.items():\n        state[k] = 'EXPIRED'\n    return state\n```\n\n```python\n# ============ RENEWAL LADDER ============\ndef make_ladder(rng, level, noise):\n    ids = list(range(level + 2))\n    tasks = []\n    for i in ids:\n        init = rng.randint(5, 10)\n        renewals = []\n        for _ in range(rng.randint(0, 2 + level)):\n            renewals.append(rng.randint(3, 6))\n        tasks.append({'id': i, 'init': init, 'renews': renewals})\n    if noise:\n        tasks.append({'id': 99, 'init': 1, 'renews': [], 'noise': True})\n    return {'tasks': tasks}\n\ndef solve_ladder(case):\n    res = {}\n    for t in case['tasks']:\n        if t.get('noise'): continue\n        deadline = t['init']\n        status = 'ACTIVE'\n        for r in t['renews']:\n            deadline += r\n            status = 'RENEWED'\n        res[t['id']] = {'dl': deadline, 'st': status}\n    return res\n```\n\n---\n\n## Design 1: Hold-and-Release Ledger\n\n**Task:** Track resource holds through place/confirm/cancel events. Determine final status per key.\n\n**Generative Rules:**\n- Finite key domain {A,B,C} (level controls count)\n- Events: P(place with deadline), C(confirm), X(cancel)\n- Time strictly increases; ties broken by input order\n- Place on active key → ignored (no-op)\n- Confirm/cancel before deadline → HELD/RELEASED\n- Deadline reached unactioned → EXPIRED\n- Never successfully placed → ABSENT\n\n**Parameters:** level=1/2/3 (keys, event count), noise=0/1/2 (distractor events)\n\n**Renderer:**\n```json\n{\n  \"keys\": [\"A\", \"B\", \"C\"],\n  \"events\": [\n    {\"op\": \"P\", \"key\": \"A\", \"t\": 2, \"d\": 6},\n    {\"op\": \"C\", \"key\": \"A\", \"t\": 4, \"d\": null},\n    {\"op\": \"P\", \"key\": \"B\", \"t\": 5, \"d\": 9},\n    {\"op\": \"X\", \"key\": \"B\", \"t\": 7, \"d\": null},\n    {\"op\": \"P\", \"key\": \"C\", \"t\": 8, \"d\": 12}\n  ]\n}\n```\n\n**Questions:**\n1. [ANCHOR] What is A's final status? (One of: HELD, RELEASED, EXPIRED, ABSENT)\n2. [PREREQ-1] At time 6, what is B's status? (ACTIVE, EXPIRED)\n3. [PREREQ-2] How many events were no-ops? (integer)\n4. [CONTROL] What is the max deadline in the case? (integer)\n\n**Dependency Graph:**\n- Q2 depends on Q1's intermediate state tracking\n- Q3 requires simulating all events\n- Q4 is independent (surface feature)\n\n**Tests:**\n- Empty events → all ABSENT\n- Single P,C sequence → HELD\n- P,X sequence → RELEASED\n- P alone past deadline → EXPIRED\n\n**Ambiguities:**\n- Confirm exactly at deadline time (resolved: EXPIRED)\n- Cancel on idle key (resolved: no-op)\n- Multiple places on same key (resolved: second ignored)\n\n---\n\n## Design 2: Renewal Ladder\n\n**Task:** Compute final deadline and status for tasks with chained renewal extensions.\n\n**Generative Rules:**\n- Each task has initial deadline and 0-3 renewal extensions\n- Renewals add to current deadline (cumulative)\n- Tasks are independent (no interleaving)\n- Status: ACTIVE (no renewals) or RENEWED (≥1 renewal)\n\n**Parameters:** level=1/2/3 (renewal count, task count), noise=0/1/2 (distractor tasks)\n\n**Renderer:**\n```json\n{\n  \"tasks\": [\n    {\"id\": 0, \"init\": 7, \"renews\": [3, 4]},\n    {\"id\": 1, \"init\": 5, \"renews\": [2]},\n    {\"id\": 2, \"init\": 10, \"renews\": []}\n  ]\n}\n```\n\n**Questions:**\n1. [ANCHOR] What is task 0's final deadline? (integer)\n2. [PREREQ-1] Which task has the latest deadline? (task id)\n3. [PREREQ-2] How many tasks were never renewed? (integer)\n4. [CONTROL] What is the sum of all initial deadlines? (integer)\n\n**Dependency Graph:**\n- Q2 requires computing all final deadlines (depends on Q1 logic)\n- Q3 needs status tracking for each task\n- Q4 is independent (surface feature)\n\n**Tests:**\n- No renewals → status ACTIVE, deadline = init\n- Single renewal → status RENEWED, deadline = init + renews[0]\n- Multiple renewals → cumulative sum\n\n**Ambiguities:**\n- Zero renewals (resolved: ACTIVE status)\n- Noise tasks (resolved: excluded from results)\n- Negative renewal values (not generated)"
+        }
+      }
+    ],
+    "created": 1797066858,
+    "model": "stock-qwen4",
+    "system_fingerprint": "b1-1579b02",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 3653,
+      "prompt_tokens": 357,
+      "total_tokens": 4010,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-1T0Luj03Zt4QMlik7RBPmapUWpnJANlA",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 357,
+      "prompt_ms": 1089.201,
+      "prompt_per_token_ms": 3.050983193277311,
+      "prompt_per_second": 327.7631952229203,
+      "predicted_n": 3653,
+      "predicted_ms": 74754.83,
+      "predicted_per_token_ms": 20.469559145673603,
+      "predicted_per_second": 48.85303063360588
+    }
+  },
+  "reasoning_chars": 7933,
+  "reasoning_sha256": "a5bd4876f8c0bc16c043572478c869ec14b037853ccad04903c72a1c6bb0a720"
+}

@@ -1,0 +1,35 @@
+{
+  "intercept_ms": 291.9075915850463,
+  "ms_per_token": 1.2223473011234918,
+  "ms_per_extra_field": 33.13751811192296,
+  "n": 277,
+  "rmse_ms": 56.0463338217567,
+  "core": {
+    "jobs": 3600,
+    "estimated_pair_seconds": 2016.5708914179932
+  },
+  "dev": {
+    "jobs": 2220,
+    "estimated_pair_seconds": 1285.5316425678493
+  },
+  "graph": {
+    "jobs": 7942,
+    "estimated_pair_seconds": 5869.023167157772
+  },
+  "naming": {
+    "jobs": 1000,
+    "estimated_pair_seconds": 703.0604536423605
+  },
+  "native": {
+    "jobs": 9306,
+    "estimated_pair_seconds": 5395.437452911084
+  },
+  "pilot": {
+    "jobs": 277,
+    "estimated_pair_seconds": 150.83332099999984
+  },
+  "twins": {
+    "jobs": 2592,
+    "estimated_pair_seconds": 1490.0591783099665
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "block": "dev",
+  "aliases": 2220,
+  "jobs": 2220,
+  "manifest": "9823e16c6098247b7a531cdcc4a38b6166676dafdcc7edb71e10c5f49cf5fd50",
+  "projection": "e2058b2376cc51450d127511e82c94a909d4468c07bef5cfaa7530b10c85892c",
+  "n_tokens": 1525079,
+  "max_tokens": 2177,
+  "max_questions": 2
+}

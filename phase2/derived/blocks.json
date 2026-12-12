@@ -1,0 +1,409 @@
+{
+  "engines": {
+    "build": "19f72999e4f5334f5b882b2d835b60c2bd6fb223e566f5f011b867ebf229d904",
+    "stock": "eb882b61b93ce9e1999f0ab02b3e980ce8986511de246069c241dadd624b27f6",
+    "lab/build": "09dc9e3a9366ff0b30781e6fae097864273b19467f859df7e1148cb60df6889f"
+  },
+  "blocks": {
+    "b1024": {
+      "start": "2026-12-11T23:02:32-08:00",
+      "end": "2026-12-11T23:03:29-08:00",
+      "seconds": 56.44151,
+      "requests": 24,
+      "warmup": 2,
+      "accepted": 24,
+      "engine": "build",
+      "launches": 1
+    },
+    "b2048": {
+      "start": "2026-12-11T23:03:40-08:00",
+      "end": "2026-12-11T23:06:00-08:00",
+      "seconds": 139.58476,
+      "requests": 36,
+      "warmup": 2,
+      "accepted": 36,
+      "engine": "build",
+      "launches": 1
+    },
+    "b4096": {
+      "start": "2026-12-11T23:06:00-08:00",
+      "end": "2026-12-11T23:10:52-08:00",
+      "seconds": 291.90089,
+      "requests": 36,
+      "warmup": 2,
+      "accepted": 36,
+      "engine": "build",
+      "launches": 1
+    },
+    "b512": {
+      "start": "2026-12-11T23:02:04-08:00",
+      "end": "2026-12-11T23:02:32-08:00",
+      "seconds": 28.07896,
+      "requests": 12,
+      "warmup": 2,
+      "accepted": 12,
+      "engine": "build",
+      "launches": 1
+    },
+    "baseline": {
+      "start": "2026-12-11T22:39:49-08:00",
+      "end": "2026-12-11T22:40:33-08:00",
+      "seconds": 43.88056,
+      "requests": 6,
+      "warmup": 2,
+      "accepted": 5,
+      "engine": "stock",
+      "launches": 1
+    },
+    "bridge": {
+      "start": "2026-12-11T23:12:23-08:00",
+      "end": "2026-12-11T23:14:22-08:00",
+      "seconds": 118.51272,
+      "requests": 19,
+      "warmup": 2,
+      "accepted": 19,
+      "engine": "lab/build",
+      "launches": 1
+    },
+    "c": {
+      "start": "2026-12-11T22:42:39-08:00",
+      "end": "2026-12-11T22:56:02-08:00",
+      "seconds": 803.30052,
+      "requests": 1100,
+      "warmup": 2,
+      "accepted": 1100,
+      "engine": "build",
+      "launches": 1
+    },
+    "compact_b16384": {
+      "start": "2026-12-11T23:33:26-08:00",
+      "end": "2026-12-11T23:59:09-08:00",
+      "seconds": 1543.33715,
+      "requests": 36,
+      "warmup": 2,
+      "accepted": 36,
+      "engine": "lab/build",
+      "launches": 1
+    },
+    "compact_b8192": {
+      "start": "2026-12-11T23:18:56-08:00",
+      "end": "2026-12-11T23:28:42-08:00",
+      "seconds": 585.96552,
+      "requests": 36,
+      "warmup": 2,
+      "accepted": 36,
+      "engine": "lab/build",
+      "launches": 1
+    },
+    "compact_stairs": {
+      "start": "2026-12-11T23:14:22-08:00",
+      "end": "2026-12-11T23:15:02-08:00",
+      "seconds": 39.94345,
+      "requests": 8,
+      "warmup": 2,
+      "accepted": 8,
+      "engine": "lab/build",
+      "launches": 1
+    },
+    "count": {
+      "start": "2026-12-11T22:57:31-08:00",
+      "end": "2026-12-11T23:00:17-08:00",
+      "seconds": 165.82459,
+      "requests": 63,
+      "warmup": 2,
+      "accepted": 63,
+      "engine": "build",
+      "launches": 1
+    },
+    "d1": {
+      "start": "2026-12-12T00:03:16-08:00",
+      "end": "2026-12-12T00:04:20-08:00",
+      "seconds": 64.3721,
+      "requests": 10,
+      "warmup": 2,
+      "accepted": 10,
+      "engine": "build",
+      "launches": 1
+    },
+    "d2": {
+      "start": "2026-12-11T23:59:42-08:00",
+      "end": "2026-12-12T00:00:13-08:00",
+      "seconds": 31.41405,
+      "requests": 20,
+      "warmup": 2,
+      "accepted": 20,
+      "engine": "build",
+      "launches": 1
+    },
+    "d22load": {
+      "start": "2026-12-12T00:01:06-08:00",
+      "end": "2026-12-12T00:01:54-08:00",
+      "seconds": 48.06714,
+      "requests": 40,
+      "warmup": 4,
+      "accepted": 40,
+      "engine": "build",
+      "launches": 2
+    },
+    "d22long": {
+      "start": "2026-12-12T00:04:24-08:00",
+      "end": "2026-12-12T00:06:04-08:00",
+      "seconds": 100.83226,
+      "requests": 160,
+      "warmup": 4,
+      "accepted": 160,
+      "engine": "build",
+      "launches": 2
+    },
+    "d2load": {
+      "start": "2026-12-12T00:01:54-08:00",
+      "end": "2026-12-12T00:02:43-08:00",
+      "seconds": 48.40766,
+      "requests": 40,
+      "warmup": 4,
+      "accepted": 40,
+      "engine": "build",
+      "launches": 1
+    },
+    "d4": {
+      "start": "2026-12-11T23:59:09-08:00",
+      "end": "2026-12-11T23:59:42-08:00",
+      "seconds": 32.38708,
+      "requests": 20,
+      "warmup": 2,
+      "accepted": 20,
+      "engine": "build",
+      "launches": 1
+    },
+    "d4load": {
+      "start": "2026-12-12T00:00:15-08:00",
+      "end": "2026-12-12T00:01:06-08:00",
+      "seconds": 50.55574,
+      "requests": 40,
+      "warmup": 4,
+      "accepted": 40,
+      "engine": "build",
+      "launches": 1
+    },
+    "d4long": {
+      "start": "2026-12-12T00:06:05-08:00",
+      "end": "2026-12-12T00:08:33-08:00",
+      "seconds": 148.2725,
+      "requests": 160,
+      "warmup": 4,
+      "accepted": 160,
+      "engine": "build",
+      "launches": 1
+    },
+    "e1": {
+      "start": "2026-12-12T00:08:33-08:00",
+      "end": "2026-12-12T00:09:56-08:00",
+      "seconds": 82.38166,
+      "requests": 80,
+      "warmup": 2,
+      "accepted": 80,
+      "engine": "build",
+      "launches": 1
+    },
+    "e2": {
+      "start": "2026-12-12T00:15:38-08:00",
+      "end": "2026-12-12T00:17:20-08:00",
+      "seconds": 102.27019,
+      "requests": 80,
+      "warmup": 2,
+      "accepted": 80,
+      "engine": "build",
+      "launches": 1
+    },
+    "e3": {
+      "start": "2026-12-12T00:18:27-08:00",
+      "end": "2026-12-12T00:19:46-08:00",
+      "seconds": 79.28844,
+      "requests": 80,
+      "warmup": 2,
+      "accepted": 80,
+      "engine": "build",
+      "launches": 1
+    },
+    "e4": {
+      "start": "2026-12-12T00:17:20-08:00",
+      "end": "2026-12-12T00:18:27-08:00",
+      "seconds": 66.5659,
+      "requests": 80,
+      "warmup": 2,
+      "accepted": 80,
+      "engine": "build",
+      "launches": 1
+    },
+    "e5": {
+      "start": "2026-12-12T00:19:47-08:00",
+      "end": "2026-12-12T00:20:47-08:00",
+      "seconds": 60.05432,
+      "requests": 80,
+      "warmup": 2,
+      "accepted": 80,
+      "engine": "build",
+      "launches": 1
+    },
+    "exact": {
+      "start": "2026-12-11T23:31:54-08:00",
+      "end": "2026-12-11T23:33:24-08:00",
+      "seconds": 90.21316,
+      "requests": 100,
+      "warmup": 2,
+      "accepted": 100,
+      "engine": "build",
+      "launches": 1
+    },
+    "fixed": {
+      "start": "2026-12-11T23:00:17-08:00",
+      "end": "2026-12-11T23:02:04-08:00",
+      "seconds": 106.44293,
+      "requests": 12,
+      "warmup": 2,
+      "accepted": 12,
+      "engine": "build",
+      "launches": 1
+    },
+    "flash16": {
+      "start": "2026-12-11T23:28:45-08:00",
+      "end": "2026-12-11T23:31:52-08:00",
+      "seconds": 187.21032,
+      "requests": 4,
+      "warmup": 2,
+      "accepted": 4,
+      "engine": "lab/build",
+      "launches": 1
+    },
+    "flash8": {
+      "start": "2026-12-11T23:17:01-08:00",
+      "end": "2026-12-11T23:18:22-08:00",
+      "seconds": 80.62935,
+      "requests": 4,
+      "warmup": 2,
+      "accepted": 4,
+      "engine": "lab/build",
+      "launches": 1
+    },
+    "guard": {
+      "start": "2026-12-11T23:12:06-08:00",
+      "end": "2026-12-11T23:12:23-08:00",
+      "seconds": 16.82938,
+      "requests": 1,
+      "warmup": 2,
+      "accepted": 0,
+      "engine": "lab/build",
+      "launches": 1
+    },
+    "highE1": {
+      "start": "2026-12-12T00:23:55-08:00",
+      "end": "2026-12-12T00:25:25-08:00",
+      "seconds": 90.13696,
+      "requests": 80,
+      "warmup": 8,
+      "accepted": 80,
+      "engine": "build",
+      "launches": 2
+    },
+    "highE3": {
+      "start": "2026-12-12T00:25:27-08:00",
+      "end": "2026-12-12T00:26:35-08:00",
+      "seconds": 67.48842,
+      "requests": 80,
+      "warmup": 8,
+      "accepted": 80,
+      "engine": "build",
+      "launches": 4
+    },
+    "highE4": {
+      "start": "2026-12-12T00:22:58-08:00",
+      "end": "2026-12-12T00:23:53-08:00",
+      "seconds": 54.28843,
+      "requests": 80,
+      "warmup": 8,
+      "accepted": 80,
+      "engine": "build",
+      "launches": 4
+    },
+    "historical": {
+      "start": "2026-12-11T22:56:27-08:00",
+      "end": "2026-12-11T22:56:47-08:00",
+      "seconds": 20.7273,
+      "requests": 6,
+      "warmup": 2,
+      "accepted": 6,
+      "engine": "build",
+      "launches": 1
+    },
+    "oneE3": {
+      "start": "2026-12-12T00:21:46-08:00",
+      "end": "2026-12-12T00:22:56-08:00",
+      "seconds": 70.01795,
+      "requests": 80,
+      "warmup": 2,
+      "accepted": 80,
+      "engine": "build",
+      "launches": 1
+    },
+    "oneE4": {
+      "start": "2026-12-12T00:20:50-08:00",
+      "end": "2026-12-12T00:21:45-08:00",
+      "seconds": 55.28496,
+      "requests": 80,
+      "warmup": 2,
+      "accepted": 80,
+      "engine": "build",
+      "launches": 1
+    },
+    "prefetch_off": {
+      "start": "2026-12-12T00:02:43-08:00",
+      "end": "2026-12-12T00:03:16-08:00",
+      "seconds": 32.89026,
+      "requests": 20,
+      "warmup": 2,
+      "accepted": 20,
+      "engine": "build",
+      "launches": 1
+    },
+    "profile1": {
+      "start": "2026-12-11T22:56:06-08:00",
+      "end": "2026-12-11T22:56:26-08:00",
+      "seconds": 20.48879,
+      "requests": 5,
+      "warmup": 2,
+      "accepted": 5,
+      "engine": "build",
+      "launches": 1
+    },
+    "short8": {
+      "start": "2026-12-11T23:15:04-08:00",
+      "end": "2026-12-11T23:16:40-08:00",
+      "seconds": 95.68113,
+      "requests": 4,
+      "warmup": 2,
+      "accepted": 4,
+      "engine": "lab/build",
+      "launches": 1
+    },
+    "stairs": {
+      "start": "2026-12-11T22:56:47-08:00",
+      "end": "2026-12-11T22:57:29-08:00",
+      "seconds": 41.92758,
+      "requests": 8,
+      "warmup": 2,
+      "accepted": 8,
+      "engine": "build",
+      "launches": 1
+    },
+    "trace": {
+      "start": "2026-12-11T22:41:39-08:00",
+      "end": "2026-12-11T22:42:22-08:00",
+      "seconds": 43.47298,
+      "requests": 6,
+      "warmup": 2,
+      "accepted": 5,
+      "engine": "build",
+      "launches": 1
+    }
+  }
+}

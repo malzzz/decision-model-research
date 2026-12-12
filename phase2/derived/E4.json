@@ -1,0 +1,35 @@
+{
+  "backbone": {
+    "bytes": 42055909888,
+    "counts": {
+      "F16": 1,
+      "F32": 324,
+      "Q4_K": 554,
+      "Q8_0": 3
+    },
+    "sha256": "7bf46994f660836fd5baf09b953d4aa980549b078c4d72c9264c5be0886e4635"
+  },
+  "bytes": 42503617664,
+  "elapsed_s": 191.85,
+  "engine": "1579b02545274244eb159d204218d8dfab37baf0",
+  "file_type": "MOSTLY_Q4_K_S",
+  "ggml_base_sha256": "f325105126c46bdf49ab72d27de5fd6533f667fe3a22540dd3a203fb92be50a7",
+  "head": {
+    "bytes": 436703248,
+    "counts": {
+      "F32": 160
+    },
+    "sha256": "97d82dd2747c59ec1a837a3cdfebaa870ee3c43ea671d9f508afd5a31dce8ee0"
+  },
+  "model": "E4",
+  "self_test_rmse": {
+    "Q4_K": 0.07132378965616226,
+    "Q6_K": 0.017719276249408722,
+    "Q8_0": 0.005351022817194462
+  },
+  "sha256": "2a83541eed02788e1c020a138adbef3e9380a7af06490d7eade26c926b016e1b",
+  "source": "0fe0dd34811ce7402715d7f37ea48ae3147394df",
+  "verified_block_bytes": 67108864,
+  "verified_block_count": 634,
+  "block_manifest_hash": "eb99367d7ca74f3d9853aa7cf7b46f80efcab58655805bbfc19f9d780dc1f374"
+}

@@ -1,0 +1,62 @@
+{
+  "start": "2026-12-12T09:18:10.788277+00:00",
+  "elapsed_s": 108.44554832699941,
+  "device": 0,
+  "request": {
+    "model": "stock-qwen4",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Be the primary research designer. Propose one new procedural experiment for this family, not examples or skins. You choose the algorithms. Keep each compact, creative and implementable. For EACH give its task, generative rules, actual parameterized pure Python (stdlib) generator make(rng,level,noise) and deterministic reference solve(case), renderer (explicit natural-language rules plus compact JSON case), questions, dependency graph, tests and possible ambiguities. Target ~900 final tokens per design. level=1/2/3 controls structural difficulty, noise=0/1/2 controls distractors. Expose all inputs and rules but no solutions in rendered case. Anchor and each prerequisite ask for one of four fixed meanings independent of solution. Use small finite domains where possible. State all rounding, timing, tie rules etc. Ensure labels can vary. Return useful intermediate states and actual parent dependencies (ideally 2+ steps), a complementary question for each genuine prerequisite, a topical unnecessary control, an anchor paraphrase and a one-leaf counterfactual changing the answer. No answer leakage by selecting candidate values from the solved trace. Independent second case and unrelated stamp control supplied externally. Task family follows.\nAssociative/compositional reasoning. Invent contrasting computational graphs over symbols, relations, structures or transformations. Vary required depth independently of irrelevant data.\nGive ONE new design only, starting with working Python. Develop a string-pattern inference task using term rewriting or matching with meaningful dependencies. Avoid permutation, folding symbols in a fixed order, DAG sums and pointer walks. Keep the final answer within 1100 tokens."
+      }
+    ],
+    "reasoning_effort": "high",
+    "reasoning_budget_tokens": 2048,
+    "max_tokens": 8200,
+    "temperature": 0.65,
+    "top_k": 20,
+    "top_p": 0.95,
+    "min_p": 0.0,
+    "seed": 37617,
+    "cache_prompt": false,
+    "stream": false
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\nimport random\n\nSYM = \"ABCDEFG\"\n\ndef _m(pat, s, i):\n    if i + len(pat) > len(s): return None\n    out = []\n    for pc, sc in zip(pat, s[i:i+len(pat)]):\n        if pc == '?': out.append(sc)\n        elif pc != sc: return None\n    return ''.join(out)\n\ndef _fire(rules, s, cap=24):\n    tr = []\n    for _ in range(cap):\n        done = True\n        for i in range(len(s)):\n            for k, (pat, rep) in enumerate(rules):\n                cap_ = _m(pat, s, i)\n                if cap_ is not None:\n                    tr.append({'step': len(tr)+1, 'rule': k, 'pos': i,\n                               'pattern': pat, 'before': s,\n                               'after': s[:i] + rep.replace('?', cap_).replace('#', '') + s[i+len(pat):]})\n                    s = tr[-1]['after']; done = False; break\n            if not done: break\n        if done: break\n    return s, tr\n\ndef make(rng, level, noise):\n    syms = rng.sample(SYM, 4 if level < 3 else 5)\n    pool = list(syms)\n    for _ in range(600):\n        nr = {1: 2, 2: 3, 3: 4}[level]\n        rules = []\n        for _ in range(nr):\n            L = rng.choice([3, 3, 4])\n            pat = ''.join(rng.choice(pool) if rng.random() < .6 else '?' for _ in range(L))\n            rep = rng.choice([rng.choice(pool), rng.choice(pool)+rng.choice(pool),\n                              rng.choice(pool)+'#', '#'+rng.choice(pool)])\n            if len(rep.replace('#','')) < L: rules.append((pat, rep))\n        if len(set(rules)) != len(rules): continue\n        rng.shuffle(rules)\n        core = ''.join(rng.choice(pool) for _ in range({1:4, 2:5, 3:6}[level]))\n        seed = core\n        if noise >= 1:\n            seed = ''.join(rng.choice(pool) for _ in range(rng.randint(1,3))) + seed\n        if noise >= 2:\n            seed += ''.join(rng.choice(pool) for _ in range(rng.randint(1,3)))\n        inert = []\n        for _ in range({0:0, 1:1, 2:2}[noise]):\n            p = ''.join(rng.choice(pool) for _ in range(3))\n            r = rng.choice(pool)\n            if (p, r) in rules: continue\n            inert.append((p, r))\n        allr = rules + inert\n        fin, tr = _fire(allr, seed)\n        if not (1 <= len(tr) <= {1:3, 2:4, 3:5}[level]): continue\n        st = [seed] + [t['after'] for t in tr]\n        if any(_m(p, x, i) is not None for p, _ in inert for x in st for i in range(len(x))): continue\n        return {'symbols': syms, 'rules': allr, 'seed': seed, 'final': fin,\n                'trace': tr, 'level': level, 'noise': noise}\n    raise RuntimeError('no case')\n\ndef solve(case):\n    fin, tr = _fire(case['rules'], case['seed'])\n    assert fin == case['final']\n    return {'final': fin, 'steps': len(tr), 'states': [case['seed']] + [t['after'] for t in tr]}\n```\n\n**Task — \"Cascade Rewriting\"**\nA string of symbols is rewritten by ordered rules. A rule `(P→R)` fires at position `i` iff `len(P)` symbols starting at `i` match `P`, where `?` matches exactly one symbol and literals must be equal. `R` may contain `?` (the symbol captured by the corresponding `?` in `P`, in order) and `#` (deletes that slot). **Timing/strategy:** restart the scan from position 0 after every firing; within one scan, rules are tried in listed order and the first match fires; stop when a full scan fires nothing, or at 24 steps. **Ties:** none exist — order is total. **No rounding.**\n\n**Generative rules.** 2/3/4 rules with `len(R without #) < len(P)` (guarantees termination). Seed = optional left decoys + core + optional right decoys. `noise≥1` appends inert rules (verified never to match any state); `noise≥2` adds decoy symbols. Symbol names are resampled per case, so labels vary. Depth = number of firings, targeted per level while string length carries irrelevant data.\n\n**Questions (fixed meanings M1 identity, M2 index, M3 count, M4 label).**\n- **P1 (M2):** state after step 2 (or step 1 if fewer).\n- **P1c (complementary, M3):** how many symbols did the step-2 rule delete?\n- **P2 (M4):** which rule index fired at step 3 (1-based listing)?\n- **P2c (M3):** which rule index never fired at all?\n- **A (anchor, M1):** the final stable string.\n- **A′ (paraphrase, M1):** \"Apply the rule list to the seed until nothing changes; what string results?\"\n- **C (control, M3, unnecessary):** how many seed symbols appear in no rule pattern?\n- **F (counterfactual, M1):** swap rules 1 and 2 in the list; give the new final string (answer differs).\n\n**Dependency graph.** A ← P2 ← P1 ← seed+rules; P2c ← full trace; C ← seed only; F ← rule list only. Two real parents feed A.\n\n**Renderer.** Rules: natural-language statement above, then JSON `{\"symbols\":[...],\"rules\":[[\"P\",\"R\"],...],\"seed\":\"...\"}`. Never include `final`, `trace`, or `states`.\n\n**MC options.** Distractors come from a fixed external pool of strings never produced by the derivation (assert disjoint from solved states) — no leakage from the trace.\n\n**Tests.** (1) determinism: two `make` calls with same seed agree; (2) `solve` reproduces `final`; (3) every inert rule matches no state; (4) step count within level band; (5) F's answer ≠ A for ≥95% of seeds; (6) label variation: symbol sets differ across 20 cases.\n\n**Ambiguities.** `?` in `R` ordering (fixed: order of `?` in `P`); `#` with multiple `?` (each deletes its own slot); whether restart is from 0 (yes, stated); inert rules placed before firing rules cannot alter behavior (verified); a seed symbol reused in a later state is not \"decoy\" for C, which counts only the seed. Externally supplied: an independent second case (different seed) and an unrelated stamp string, neither used here."
+        }
+      }
+    ],
+    "created": 1797067199,
+    "model": "stock-qwen4",
+    "system_fingerprint": "b1-1579b02",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 3669,
+      "prompt_tokens": 349,
+      "total_tokens": 4018,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-cclXTdHmZkvGfb9XgLMCnqdTlko8VKHf",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 349,
+      "prompt_ms": 1059.154,
+      "prompt_per_token_ms": 3.0348252148997132,
+      "prompt_per_second": 329.5082679194905,
+      "predicted_n": 3669,
+      "predicted_ms": 74375.712,
+      "predicted_per_token_ms": 20.27691166848419,
+      "predicted_per_second": 49.31717494012024
+    }
+  },
+  "reasoning_chars": 8811,
+  "reasoning_sha256": "4376efedac0257426db2632134163b3eff63c0633cc15c38d93bd65534c780d5"
+}

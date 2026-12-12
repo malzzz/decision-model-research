@@ -1,0 +1,10 @@
+{
+  "block": "graph",
+  "aliases": 8148,
+  "jobs": 7942,
+  "manifest": "d2d456a0f6de632160509a902f782a8c8b48663499d5ba250d7c80546abe046b",
+  "projection": "e75de9b05beaddba9b9c43f02439323e0ec2eb0656b9f1eca5d21d4f146fcedd",
+  "n_tokens": 7067438,
+  "max_tokens": 3012,
+  "max_questions": 23
+}

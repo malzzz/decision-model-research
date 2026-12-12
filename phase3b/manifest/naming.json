@@ -1,0 +1,10 @@
+{
+  "block": "naming",
+  "aliases": 1000,
+  "jobs": 1000,
+  "manifest": "9ed12b6945820cdfced70a5a1e916549a6cb31c1971054a6a0a9050e16399c25",
+  "projection": "1ea1eee58fa687423711dbb6ddd44b8812ba0c3056610274d709cd5b5e04e9b5",
+  "n_tokens": 889848,
+  "max_tokens": 2224,
+  "max_questions": 2
+}

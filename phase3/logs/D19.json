@@ -1,0 +1,62 @@
+{
+  "start": "2026-12-12T09:24:06.573871+00:00",
+  "elapsed_s": 67.2743452930008,
+  "device": 0,
+  "request": {
+    "model": "stock-qwen4",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Be the primary research designer. Propose one new procedural experiment for this family, not examples or skins. You choose the algorithms. Keep each compact, creative and implementable. For EACH give its task, generative rules, actual parameterized pure Python (stdlib) generator make(rng,level,noise) and deterministic reference solve(case), renderer (explicit natural-language rules plus compact JSON case), questions, dependency graph, tests and possible ambiguities. Target ~900 final tokens per design. level=1/2/3 controls structural difficulty, noise=0/1/2 controls distractors. Expose all inputs and rules but no solutions in rendered case. Anchor and each prerequisite ask for one of four fixed meanings independent of solution. Use small finite domains where possible. State all rounding, timing, tie rules etc. Ensure labels can vary. Return useful intermediate states and actual parent dependencies (ideally 2+ steps), a complementary question for each genuine prerequisite, a topical unnecessary control, an anchor paraphrase and a one-leaf counterfactual changing the answer. No answer leakage by selecting candidate values from the solved trace. Independent second case and unrelated stamp control supplied externally. Task family follows.\nSynthetic blockchain economic semantics from decoded EVM-like call trees, events, state changes or asset flows. Opaque IDs, counterfactual naming invariance, no answer-bearing method/event names. Infer an economic action from evidence. No security problems.\nWrite Python first, beginning with def make(rng, level, noise). Provide ONE design. Finish the mint, transfer, burn, custody classification by anonymous supply and flow evidence. No labels or truth in observations. Under 1100 final tokens."
+      }
+    ],
+    "reasoning_effort": "high",
+    "reasoning_budget_tokens": 2048,
+    "max_tokens": 8200,
+    "temperature": 0.65,
+    "top_k": 20,
+    "top_p": 0.95,
+    "min_p": 0.0,
+    "seed": 37919,
+    "cache_prompt": false,
+    "stream": false
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\nimport random\n\ndef make(rng, level, noise):\n    # Small finite domain: levels 1/2/3 -> 2/3/4 tokens; noise 0/1/2 -> 0/1/2 decoy tokens.\n    n_real = {1: 2, 2: 3, 3: 4}[level]\n    n_decoy = {0: 0, 1: 1, 2: 2}[noise]\n    tokens = [f\"T{i}\" for i in range(n_real + n_decoy)]\n    actors = [f\"A{i}\" for i in range(6)]\n    events = []\n    idx = 0\n    supply = {t: 0 for t in tokens}\n    bal = {t: {a: 0 for a in actors} for t in tokens}\n\n    def emit(t, actor, delta):\n        nonlocal idx\n        supply[t] += delta\n        bal[t][actor] += delta\n        events.append({\"i\": idx, \"t\": t, \"a\": actor, \"d\": delta})\n        idx += 1\n\n    # Real tokens: one hidden economic action each, shuffled.\n    actions = [\"mint\", \"transfer\", \"burn\", \"custody\"][:n_real]\n    rng.shuffle(actions)\n    for t, act in zip(tokens[:n_real], actions):\n        q = rng.choice([5, 10, 20])\n        if act == \"mint\":\n            emit(t, rng.choice(actors), q)\n        elif act == \"burn\":\n            emit(t, rng.choice(actors), -q)\n        elif act == \"transfer\":\n            src, dst = rng.sample(actors, 2)\n            emit(t, src, -q); emit(t, dst, q)\n        else:  # custody: round trip through a different actor\n            src, mid = rng.sample(actors, 2)\n            emit(t, src, -q); emit(t, mid, q); emit(t, src, q)\n\n    # Decoys: pure transfers among fresh actors; never change net supply or real-token round trips.\n    for t in tokens[n_real:]:\n        src, dst = rng.sample(actors, 2)\n        emit(t, src, -q); emit(t, dst, q)\n\n    rng.shuffle(events)\n    for k, e in enumerate(events): e[\"i\"] = k  # reindex after shuffle\n    start = {t: {a: 0 for a in actors} for t in tokens}\n    return {\"tokens\": tokens, \"actors\": actors, \"events\": events,\n            \"supply_start\": {t: 0 for t in tokens}, \"supply_end\": dict(supply),\n            \"balance_start\": start, \"balance_end\": {t: dict(bal[t]) for t in tokens}}\n\ndef solve(case):\n    out = {}\n    for t in case[\"tokens\"]:\n        ds = case[\"supply_end\"][t] - case[\"supply_start\"][t]\n        rt = [a for a in case[\"actors\"]\n              if case[\"balance_start\"][t][a] == case[\"balance_end\"][t][a]\n              and any(e[\"t\"] == t and e[\"a\"] == a and e[\"d\"] != 0 for e in case[\"events\"])]\n        out[t] = \"mint\" if ds > 0 else \"burn\" if ds < 0 else \"custody\" if rt else \"transfer\"\n    return out\n```\n\n**Task.** Classify each token's economic action (mint/transfer/burn/custody) from anonymous supply and flow evidence only.\n\n**Generative rules.** level sets real-token count (2/3/4); noise adds 0/1/2 decoy tokens. Each real token gets one hidden action. mint: single +q. burn: single −q. transfer: −q then +q between distinct actors (net balances differ). custody: −q, +q to a different actor, then +q back to the original (round trip). Decoys are pure transfers on their own tokens. Events are shuffled and reindexed; all IDs opaque.\n\n**Renderer.** Natural-language rules: (1) sum of deltas per event equals supply change; (2) classify by net supply change first, then by whether any actor's end balance equals its start balance after a nonzero event (round trip ⇒ custody, else transfer). JSON case exposes tokens, actors, events, supply_start/end, balance_start/end — no labels.\n\n**Questions & dependency graph.**\n- Anchor: \"Which meaning applies to T0?\" (4-way MC).\n- Prereq1 (parent): \"Net supply change sign for T0?\" Prereq2: \"Does T0 have a round-trip actor?\" Anchor depends on both (2+ steps).\n- Complementary for Prereq1: \"Which actor's balance strictly increased?\" Complementary for Prereq2: \"List actors with unchanged end balance.\"\n- Topical unnecessary control: \"Total number of events on decoy tokens.\"\n- Anchor paraphrase: \"Identify the economic action for T0.\"\n- One-leaf counterfactual: flip T0's last custody event sign ⇒ answer changes custody→transfer.\n\n**Tests.** solve(make(rng,1,0)) matches injected actions; conservation holds per event; decoys never alter real classifications; shuffle invariance.\n\n**Ambiguities.** custody vs transfer hinges on round-trip detection; ensure decoy actors never coincide with real-token round-trip actors (guaranteed by fresh-actor sampling). Rounding: integer deltas only. Ties: none (strict inequalities). Timing: event index order defines precedence."
+        }
+      }
+    ],
+    "created": 1797067513,
+    "model": "stock-qwen4",
+    "system_fingerprint": "b1-1579b02",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 3301,
+      "prompt_tokens": 368,
+      "total_tokens": 3669,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-GElCjnMPP5nU4IX7Fsyh4pnWsG0Dctw4",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 368,
+      "prompt_ms": 1075.98,
+      "prompt_per_token_ms": 2.923858695652174,
+      "prompt_per_second": 342.0137920779196,
+      "predicted_n": 3301,
+      "predicted_ms": 66185.334,
+      "predicted_per_token_ms": 20.05616181818182,
+      "predicted_per_second": 49.85998861923096
+    }
+  },
+  "reasoning_chars": 9135,
+  "reasoning_sha256": "6ab656127e6d8f4f5c823f5de75c888a788f23f72be1a719d4186d682f187a65"
+}

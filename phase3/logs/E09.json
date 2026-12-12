@@ -1,0 +1,62 @@
+{
+  "start": "2026-12-12T09:17:16.227853+00:00",
+  "elapsed_s": 87.56622382099158,
+  "device": 0,
+  "request": {
+    "model": "stock-qwen4",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Be the primary research designer. Propose TWO genuinely different procedural experiments for this family, not examples or skins. You choose the algorithms. Keep each compact, creative and implementable. For EACH give its task, generative rules, actual parameterized pure Python (stdlib) generator make(rng,level,noise) and deterministic reference solve(case), renderer (explicit natural-language rules plus compact JSON case), questions, dependency graph, tests and possible ambiguities. Target ~900 final tokens per design. level=1/2/3 controls structural difficulty, noise=0/1/2 controls distractors. Expose all inputs and rules but no solutions in rendered case. Anchor and each prerequisite ask for one of four fixed meanings independent of solution. Use small finite domains where possible. State all rounding, timing, tie rules etc. Ensure labels can vary. Return useful intermediate states and actual parent dependencies (ideally 2+ steps), a complementary question for each genuine prerequisite, a topical unnecessary control, an anchor paraphrase and a one-leaf counterfactual changing the answer. No answer leakage by selecting candidate values from the solved trace. Independent second case and unrelated stamp control supplied externally. Task family follows.\nConditional memory relevance. Multi-record context selection where individually insufficient records together enable inference. Lexical decoys. Define objective evidence sets or dependencies, account for redundant proofs.\nExplore uncommon memory-selection mechanisms such as compression or memory retrieval under a cost constraint. Require linked facts, avoid threshold sums, scans and simple matching.\nEnsure ALL four anchor classes can occur at each level. Do not ask a definition or invariant as anchor. Give the actual minimal parent calculations. Keep the cases small. Limit final code and prose to around 2000 tokens across both proposals."
+      }
+    ],
+    "reasoning_effort": "high",
+    "reasoning_budget_tokens": 2048,
+    "max_tokens": 8200,
+    "temperature": 0.65,
+    "top_k": 20,
+    "top_p": 0.95,
+    "min_p": 0.0,
+    "seed": 36909,
+    "cache_prompt": false,
+    "stream": false
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Design A — Budgeted Proof‑Chain Retrieval (compression / min‑cost path)\n\n**Task.** A memory holds directed *shards* `(i: from→to, cost, token)`. A **proof** for target `T` is a directed shard path `SOURCE→…→T` where consecutive shards link (`to==next.from`). The agent has budget `B`; it must find the **minimum‑cost** valid proof (tie → lexicographically smallest id sequence) and report the concatenated tokens. Individually insufficient: each shard reveals only one hop. Redundant proofs: several source→T paths exist; only the min‑cost one is the answer. Lexical decoys: shards whose tokens share surface words but dead‑end.\n\n**Generative rules.** `level` sets node count and required path length `L=level+1` (≥2 steps). `noise` adds dead‑end shards and same‑cost rival paths. Costs ∈{1,2,3}. Tokens drawn from a small finite lexicon; decoys reuse tokens of real edges.\n\n**Generator (pure stdlib):**\n```python\nimport random\ndef make(rng,level,noise):\n    n=5+2*level; L=level+1\n    nodes=list(range(n)); src=0; tgt=n-1\n    lex=[\"ash\",\"elm\",\"oak\",\"fig\",\"yew\",\"roe\"]\n    edges=[]; eid=0\n    # guarantee a source->tgt path of length L\n    chain=[src]+rng.sample(nodes[1:tgt],L-1)+[tgt]\n    for a,b in zip(chain,chain[1:]):\n        edges.append({\"id\":f\"e{eid}\",\"from\":a,\"to\":b,\n                      \"cost\":rng.randint(1,3),\"tok\":rng.choice(lex)}); eid+=1\n    # extra rival + decoy edges\n    for _ in range(2+noise):\n        a=rng.choice(nodes); b=rng.choice(nodes)\n        if a!=b: edges.append({\"id\":f\"e{eid}\",\"from\":a,\"to\":b,\n                   \"cost\":rng.randint(1,3),\"tok\":rng.choice(lex)}); eid+=1\n    for _ in range(noise):  # lexical decoy dead-ends\n        edges.append({\"id\":f\"e{eid}\",\"from\":rng.choice(nodes),\n                      \"to\":rng.choice(nodes),\"cost\":1,\"tok\":rng.choice(lex)}); eid+=1\n    rng.shuffle(edges)\n    B=sum(e[\"cost\"] for e in edges if e[\"from\"]==src)+2  # feasible but tight\n    return {\"nodes\":nodes,\"source\":src,\"target\":tgt,\"edges\":edges,\"budget\":B}\n```\n\n**Reference solve (Dijkstra + tie rule):**\n```python\ndef solve(c):\n    adj={}\n    for e in c[\"edges\"]: adj.setdefault(e[\"from\"],[]).append(e)\n    best={c[\"source\"]:(0,())}  # node -> (cost,(path ids))\n    frontier=[(0,(),c[\"source\"])]\n    import heapq; heapq.heapify(frontier)\n    while frontier:\n        cost,path,u=heapq.heappop(frontier)\n        if cost>best.get(u,(1e9,()))[0]: continue\n        for e in adj.get(u,[]):\n            v=e[\"to\"]; nc=cost+e[\"cost\"]; np=path+(e[\"id\"],)\n            if nc<=c[\"budget\"] and (v not in best or\n               (nc,np)<best[v]):\n                best[v]=(nc,np); heapq.heappush(frontier,(nc,np,v))\n    if c[\"target\"] not in best: return None\n    cost,path=best[c[\"target\"]]\n    toks=\"\".join(next(e[\"tok\"] for e in c[\"edges\"] if e[\"id\"]==pid) for pid in path)\n    return {\"cost\":cost,\"ids\":list(path),\"tokens\":toks}\n```\n\n**Renderer rules (exposed, no solution).** (1) Shards listed with id, from, to, cost, token. (2) A proof must start at `source`, end at `target`, links must match. (3) Total cost ≤ budget. (4) Among valid proofs choose minimum cost; ties → smallest id sequence lexicographically. (5) Report tokens in path order. Compact case JSON: `{\"source\":0,\"target\":6,\"budget\":7,\"edges\":[{\"id\":\"e0\",\"from\":0,\"to\":2,\"cost\":1,\"tok\":\"ash\"},…]}`.\n\n**Questions (four fixed anchor classes, all occur at every level).**\n- **Anchor (LABEL):** tokens of the chosen proof.\n- **Prereq‑1 (COUNT):** its minimum cost. *Complementary:* number of distinct valid proofs within budget.\n- **Prereq‑2 (SET):** the id sequence. *Complementary:* which edge is the unique bottleneck (highest cost on the path).\n- **Control (BOOLEAN, unnecessary):** “Is `source` directly linked to `target`?” (topical, not needed).\n- **Anchor paraphrase:** “What string results from reading the winning proof’s tokens?”\n- **Counterfactual (one leaf):** raise one rival edge’s cost by 2 → may change the min‑cost path and thus LABEL.\n\n**Dependency graph.** `target ← hop_L ← … ← hop_1 ← source` (≥2 edges). Minimal parent calc: cost(path)=Σ edge costs; validity=link match.\n\n**Tests.** `solve` None when no path≤budget; tie determinism (two equal paths → lexicographic); decoy edges never selected; budget feasibility. **Ambiguities:** rival same‑cost paths (resolved by tie rule); duplicate ids (forbidden by generator); self‑loops excluded.\n\n---\n\n## Design B — Parity‑Gated Masked Reconstruction (algebraic / XOR)\n\n**Task.** Memory stores fragments `f_i=(tag_i, mask_i)` over a finite domain `Z_p` (p=4). A hidden key fragment `f_0` decodes to `k`. The **active set** is `{i>0 : i ≡ k (mod m)}`; the message is the XOR of active masks. Redundant proofs: a zero‑XOR pair among candidates means two subsets yield the same message. Lexical decoys: fragments sharing symbol tokens but inactive.\n\n**Generative rules.** `level` sets fragment count `m` and whether a zero‑pair is planted. `noise` adds decoy fragments with overlapping tokens. All masks ∈{0..3}; XOR is bitwise.\n\n**Generator:**\n```python\nimport random\ndef make(rng,level,noise):\n    m=4+2*level; p=4\n    masks=[rng.randrange(p) for _ in range(m)]\n    k=rng.randrange(m)  # true key value (0..m-1) -> but tag domain small\n    # encode k in tag_0 via a revealed rule: tag_0 = k (finite, small)\n    tags=[k]+[rng.randrange(m) for _ in range(m-1)]\n    if level>=2 and noise>=1:  # plant zero-XOR redundant pair\n        i=rng.sample(range(1,m),2)[0]; j=[x for x in range(1,m) if x!=i][0]\n        masks[j]=masks[i]  # XOR zero pair\n    for _ in range(noise):\n        tags.append(rng.randrange(m)); masks.append(rng.randrange(p))\n    return {\"p\":p,\"m\":m,\"tags\":tags,\"masks\":masks}\n```\n\n**Reference solve:**\n```python\ndef solve(c):\n    k=c[\"tags\"][0]; m=c[\"m\"]\n    active=[i for i in range(1,len(c[\"masks\"])) if i%m==k%m]\n    msg=0\n    for i in active: msg^=c[\"masks\"][i]\n    return {\"k\":k,\"active\":active,\"msg\":msg}\n```\n\n**Renderer rules.** (1) `tag_0` is the revealed key `k`. (2) Fragment `i` is active iff `i mod m == k mod m`. (3) Message = bitwise XOR of active masks (state p=4, XOR on 2‑bit values). (4) Report active indices and message. Case JSON: `{\"p\":4,\"m\":6,\"tags\":[2,5,0,3,1,4,2],\"masks\":[3,1,2,0,3,1,2]}`.\n\n**Questions (four anchor classes).**\n- **Anchor (LABEL):** recovered message symbol.\n- **Prereq‑1 (SET):** active index list. *Complementary:* count of inactive fragments.\n- **Prereq‑2 (COUNT):** XOR of active masks (the message as integer). *Complementary:* which active fragment is the unique odd‑bit contributor.\n- **Control (BOOLEAN, unnecessary):** “Does fragment 1 carry the highest mask?”\n- **Anchor paraphrase:** “What 2‑bit value remains after combining the gated fragments?”\n- **Counterfactual:** flip `tag_0` by 1 → different `k` → different active set → different message.\n\n**Dependency graph.** `message ← active_set ← k=tag_0 ← fragment_0` (2+ steps; gating is a linked fact, not a scan). Minimal parent calc: active membership by modular rule; message by XOR fold.\n\n**Tests.** Zero‑pair redundancy yields identical message from two subsets; decoys excluded; `k mod m` correctness; XOR associativity. **Ambiguities:** planted zero‑pair makes SET non‑unique (message invariant, so LABEL stable); `m` vs list length mismatch (generator keeps equal); `k≥m` (reduced mod m, stated).\n\n**External supplies (both designs):** an independent second case (different rng seed) and an unrelated stamp control, provided out‑of‑band so they never leak candidate values from the solved trace."
+        }
+      }
+    ],
+    "created": 1797067123,
+    "model": "stock-qwen4",
+    "system_fingerprint": "b1-1579b02",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 4254,
+      "prompt_tokens": 380,
+      "total_tokens": 4634,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-mzdKcQ3rHzj9m0XYKEXEsnyyCad2WWnQ",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 380,
+      "prompt_ms": 1081.456,
+      "prompt_per_token_ms": 2.845936842105263,
+      "prompt_per_second": 351.3781420603335,
+      "predicted_n": 4254,
+      "predicted_ms": 86476.003,
+      "predicted_per_token_ms": 20.332942158476367,
+      "predicted_per_second": 49.18127402349991
+    }
+  },
+  "reasoning_chars": 9184,
+  "reasoning_sha256": "3f78bdad2f81860ad05cfb4d61ca72dff2dce98d5e22a8d7e3da0bbb7e55acfb"
+}

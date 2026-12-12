@@ -1,0 +1,297 @@
+diff --git a/src/clef-trace.h b/src/clef-trace.h
+new file mode 100644
+index 0000000..2cf305b
+--- /dev/null
++++ b/src/clef-trace.h
+@@ -0,0 +1,66 @@
++#pragma once
++
++// Optional diagnostics for local text-only SystemOne runs in the static build.
++// The active server loop performs decode and reads the head on the same thread.
++#include "ggml.h"
++
++#include <array>
++#include <cstdint>
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include <string>
++#include <vector>
++
++namespace clef_trace {
++inline bool enabled() {
++    static const bool yes = std::getenv("CLEF_TRACE") && std::strcmp(std::getenv("CLEF_TRACE"), "1") == 0;
++    return yes;
++}
++
++inline bool profile() {
++    static const bool yes = enabled() && std::getenv("CLEF_PROFILE") && std::strcmp(std::getenv("CLEF_PROFILE"), "1") == 0;
++    return yes;
++}
++
++// FNV-1a over the canonical little-endian uint32 token IDs.
++inline void mix(uint64_t & h, int32_t id) {
++    for (int i = 0; i < 32; i += 8) {
++        h ^= (uint32_t(id) >> i) & 255u;
++        h *= UINT64_C(1099511628211);
++    }
++}
++
++constexpr uint64_t seed = UINT64_C(14695981039346656037);
++
++inline std::string hex(uint64_t h) {
++    char buf[17];
++    std::snprintf(buf, sizeof(buf), "%016llx", (unsigned long long) h);
++    return buf;
++}
++
++struct sample {
++    int64_t start = 0, submitted = 0, done = 0, norm = 0, decision = 0;
++    int head_calls = 0;
++    int64_t head_tokens = 0;
++    uint64_t head_hash = seed;
++    size_t questions = 0, options = 0;
++    bool valid = false;
++    std::vector<std::array<int32_t, 2>> spans;
++};
++
++inline sample & current() {
++    static thread_local sample s;
++    return s;
++}
++
++// Profiling only. ggml synchronizes each scheduled split when using this callback.
++inline bool boundary(ggml_tensor * node, bool ask, void *) {
++    const bool norm = std::strcmp(node->name, "result_norm") == 0;
++    if (ask) {
++        return norm || std::strcmp(node->name, "result_decision") == 0;
++    }
++    (norm ? current().norm : current().decision) = ggml_time_us();
++    return true;
++}
++} // namespace clef_trace
+diff --git a/src/models/clef.cpp b/src/models/clef.cpp
+index 01d1589..81a3983 100644
+--- a/src/models/clef.cpp
++++ b/src/models/clef.cpp
+@@ -1,6 +1,7 @@
+ #include "models.h"
+ 
+ #include "llama-ext.h"
++#include "clef-trace.h"
+ 
+ #include <algorithm>
+ #include <cmath>
+@@ -205,6 +206,22 @@ public:
+         ggml_backend_tensor_set(tokens, ubatch->token ? ubatch->token : no_tokens.data(), 0, n_tokens * sizeof(llama_token));
+ 
+         auto spans = clef_get_spans(*ubatch);
++        if (clef_trace::enabled()) {
++            auto & s = clef_trace::current();
++            ++s.head_calls;
++            s.head_tokens += ubatch->n_tokens;
++            s.valid = spans.valid;
++            s.questions = spans.questions.size();
++            s.options = spans.options.size();
++            if (ubatch->token) {
++                for (uint32_t i = 0; i < ubatch->n_tokens; ++i) {
++                    clef_trace::mix(s.head_hash, ubatch->token[i]);
++                }
++            }
++            for (const auto & span : llama_ubatch_get_spans(*ubatch)) {
++                s.spans.push_back({int32_t(span.start), int32_t(span.end)});
++            }
++        }
+         const int32_t n_q_used = spans.questions.size();
+         GGML_ASSERT((size_t) n_q_used < n_questions && spans.options.size() <= n_options);
+         GGML_ASSERT(spans.span_option.size() <= (size_t) n_tokens);
+diff --git a/tools/server/server-context.cpp b/tools/server/server-context.cpp
+index 53809cf..73dbca7 100644
+--- a/tools/server/server-context.cpp
++++ b/tools/server/server-context.cpp
+@@ -1,4 +1,5 @@
+ #include "server-context.h"
++#include "../../src/clef-trace.h"
+ #include <atomic>
+ #include <thread>
+ #include "base64.hpp"
+@@ -1518,6 +1519,9 @@ private:
+             params_base.load_progress_callback_user_data = &load_progress_text;
+         }
+ 
++        if (clef_trace::profile() && !params_base.cb_eval) {
++            params_base.cb_eval = clef_trace::boundary;
++        }
+         llama_init = common_init_from_params(params_base);
+ 
+         model_tgt = llama_init->model();
+@@ -2843,6 +2847,25 @@ private:
+             }
+         }
+ 
++        if (!decision.clef_stats.is_null()) {
++            const auto & s = clef_trace::current();
++            auto & tr = res->clef_stats = decision.clef_stats;
++            tr["head_calls"] = s.head_calls;
++            tr["head_tokens"] = s.head_tokens;
++            tr["head_hash"] = clef_trace::hex(s.head_hash);
++            tr["valid"] = s.valid;
++            tr["spans"] = json::array(); for (const auto & span : s.spans) { tr["spans"].push_back(json::array({span[0], span[1]})); }
++            tr["questions"] = s.questions;
++            tr["options"] = s.options;
++            tr["logits"] = res->scores;
++            tr["decode_us"] = s.submitted - s.start;
++            tr["sync_us"] = s.done - s.submitted;
++            if (s.norm >= s.start && s.decision >= s.norm && s.decision <= s.submitted) {
++                tr["backbone_us"] = s.norm - s.start;
++                tr["head_us"] = s.decision - s.norm;
++                tr["tail_us"] = s.submitted - s.decision;
++            }
++        }
+         SLT_DBG(slot, "%s", "sending decision result\n");
+ 
+         queue_results.send(std::move(res));
+@@ -4974,10 +4997,17 @@ private:
+         // note: the sync is done here too, so that the wait is also covered by the yield
+         int ret = 0;
+         queue_tasks.yield_to_queue([&]() {
++            auto * stats = clef_trace::enabled() && decision.is_joint() ? &clef_trace::current() : nullptr;
++            if (stats) {
++                *stats = {};
++                stats->start = ggml_time_us();
++            }
+             ret = llama_process(ctx_tgt, LLAMA_PROCESS_TYPE_DECODE, batch.view.get());
++            if (stats) { stats->submitted = ggml_time_us(); }
+             if (ret == 0 && has_output) {
+                 llama_synchronize(ctx_tgt);
+             }
++            if (stats) { stats->done = ggml_time_us(); }
+         });
+ 
+         if (ret != 0) {
+@@ -6830,6 +6860,8 @@ void server_routes::init_routes() {
+     };
+ 
+     this->post_systemone = [this](const server_http_req & req) {
++        const int64_t begin = ggml_time_us();
++        int64_t encoded = 0;
+         auto res = create_response();
+         const auto & decision = ctx_server.decision;
+         if (decision.type == COMMON_DECISION_TYPE_NONE) {
+@@ -6857,6 +6889,7 @@ void server_routes::init_routes() {
+                 server_task task = server_task(SERVER_TASK_TYPE_DECISION);
+                 task.id = rd.get_new_id();
+                 decision.fill_task_joint(state, questions, files, ctx_server.mctx, ctx_server.init_opt, task);
++                encoded = ggml_time_us();
+                 tasks.push_back(std::move(task));
+             } else if (set_size > 0) {
+                 for (size_t i = 0; i < questions.size(); i += set_size) {
+@@ -6891,6 +6924,7 @@ void server_routes::init_routes() {
+             return res;
+         }
+ 
++        const int64_t delivered = ggml_time_us();
+         json answers = json::object();
+         int32_t n_tokens = 0;
+         size_t i_result = 0;
+@@ -6919,6 +6953,7 @@ void server_routes::init_routes() {
+             answers[question.id] = decision.format_answer(question, scores, !files.empty());
+         }
+ 
++        const int64_t answered = ggml_time_us();
+         res->ok(json{
+             {"model",   meta->model_name},
+             {"answers", answers},
+@@ -6927,6 +6962,21 @@ void server_routes::init_routes() {
+                 {"output_tokens", 0},
+             }},
+         });
++        if (encoded && clef_trace::enabled()) {
++            const int64_t serialized = ggml_time_us();
++            auto * result = dynamic_cast<server_task_result_decision *>(all_results.results[0].get());
++            if (result && !result->clef_stats.is_null()) {
++                auto & tr = result->clef_stats;
++                tr["encode_us"] = encoded - begin;
++                tr["wait_us"] = delivered - encoded;
++                tr["answer_us"] = answered - delivered;
++                tr["serialize_us"] = serialized - answered;
++                // Append only after timing serialization of the uninstrumented payload.
++                GGML_ASSERT(!res->data.empty() && res->data.back() == '}');
++                res->data.pop_back();
++                res->data += R"(,"trace":)" + safe_json_to_str(tr) + "}";
++            }
++        }
+         return res;
+     };
+ 
+diff --git a/tools/server/server-decision.cpp b/tools/server/server-decision.cpp
+index 54a8bca..07fb453 100644
+--- a/tools/server/server-decision.cpp
++++ b/tools/server/server-decision.cpp
+@@ -1,4 +1,5 @@
+ #include "server-decision.h"
++#include "../../src/clef-trace.h"
+ 
+ #include "../../src/llama-ext.h" // staging API: llama_pool_span_type
+ 
+@@ -1634,6 +1635,9 @@ void server_decision_context::fill_task_joint(
+ 
+     size_t i_question = 0;
+     size_t n_scores   = 0;
++    const bool trace = clef_trace::enabled() && media.empty();
++    uint64_t token_hash = clef_trace::seed, state_hash = clef_trace::seed;
++    size_t prefix = 0, state_length = 0, suffix = 0;
+     for (; i_piece < pieces.size(); i_piece++) {
+         std::string piece = pieces[i_piece];
+         int32_t type = LLAMA_POOL_SPAN_TYPE_DEFAULT;
+@@ -1654,6 +1658,16 @@ void server_decision_context::fill_task_joint(
+         }
+ 
+         const llama_tokens piece_tokens = common_tokenize(vocab, piece, false, true);
++        if (trace) {
++            // The pinned Clef template emits system prefix, state, schema pieces, assistant suffix.
++            if (i_piece == 0)                 { prefix = piece_tokens.size(); }
++            if (i_piece == 1)                 { state_length = piece_tokens.size(); }
++            if (i_piece + 1 == pieces.size()) { suffix = piece_tokens.size(); }
++            for (const auto id : piece_tokens) {
++                clef_trace::mix(token_hash, id);
++                if (i_piece == 1) { clef_trace::mix(state_hash, id); }
++            }
++        }
+         if (type != LLAMA_POOL_SPAN_TYPE_DEFAULT && piece_tokens.empty()) {
+             throw std::invalid_argument("the instructions and the options of a question must not be empty");
+         }
+@@ -1677,6 +1691,13 @@ void server_decision_context::fill_task_joint(
+     if (i_question != questions.size() || n_scores != n_options) {
+         throw invalid;
+     }
++    if (trace) {
++        task.decision.clef_stats = json{
++            {"prefix_tokens", prefix}, {"state_tokens", state_length}, {"suffix_tokens", suffix},
++            {"total_tokens", task.tokens.size()}, {"schema_tokens", task.tokens.size() - prefix - suffix - state_length},
++            {"token_hash", clef_trace::hex(token_hash)}, {"state_hash", clef_trace::hex(state_hash)}
++        };
++    }
+ }
+ 
+ //
+diff --git a/tools/server/server-task.h b/tools/server/server-task.h
+index 865b4c9..73de668 100644
+--- a/tools/server/server-task.h
++++ b/tools/server/server-task.h
+@@ -207,6 +207,7 @@ struct server_task {
+     // used by SERVER_TASK_TYPE_DECISION
+     // where to read the model output of each option, exactly one of the two lists is used
+     struct decision {
++        json clef_stats;
+         std::vector<llama_token> labels;       // logits of these tokens, at the last prompt token
+         std::vector<int32_t>     label_groups; // if set, number of labels per output, the output is their max
+         std::vector<int32_t>     label_pos;    // if set, prompt position of each output, else the last token
+@@ -593,6 +594,7 @@ struct server_task_result_rerank : server_task_result {
+ };
+ 
+ struct server_task_result_decision : server_task_result {
++    json clef_stats;
+     std::vector<float> scores; // one raw model output per option
+ 
+     int32_t n_tokens;

@@ -1,0 +1,13 @@
+{
+  "development": "pilot-v1-public-draws",
+  "commitment": "0a8eb5ea423874386fa47c7d57fd4ef56611e8a261b1f656f61364735338c66b",
+  "designs_01_to_08": [
+    "development:10",
+    "new_instances:10"
+  ],
+  "designs_09_to_10": [
+    "new_structures:20"
+  ],
+  "controls": "first 2 flippable primary draws per 10 allocated, naming on all D",
+  "selection": "all scheduled draws, no performance filter"
+}

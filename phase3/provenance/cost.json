@@ -1,0 +1,1169 @@
+{
+  "total": {
+    "sessions": 36,
+    "input_tokens": 12979,
+    "output_tokens": 178284,
+    "cumulative_seconds": 4038.64,
+    "per_device_count": {
+      "0": 9,
+      "2": 8,
+      "1": 9,
+      "3": 10
+    },
+    "decode_tokens_per_second": 48.74,
+    "terminations": {
+      "stop": 35,
+      "length": 1
+    }
+  },
+  "pilot": {
+    "sessions": 6,
+    "input_tokens": 1800,
+    "output_tokens": 35240,
+    "cumulative_seconds": 731.58,
+    "per_device_count": {
+      "0": 1,
+      "3": 3,
+      "1": 1,
+      "2": 1
+    },
+    "decode_tokens_per_second": 48.88,
+    "terminations": {
+      "stop": 6
+    }
+  },
+  "sessions": [
+    {
+      "file": "A01.json",
+      "sha256": "5f344ed158ed3e68e5d527dfd1d03681b2a21ff67a95049e0e52644b5737abfd",
+      "start": "2026-12-12T08:59:36.914051+00:00",
+      "device": 0,
+      "input": 295,
+      "output": 6371,
+      "seconds": 131.3886,
+      "finish": "stop",
+      "encoding_ms": 1213.623,
+      "generation_ms": 130156.624,
+      "output_per_second": 48.94103584001995,
+      "python_blocks": [
+        {
+          "definitions": [
+            "make"
+          ]
+        },
+        {
+          "definitions": [
+            "solve",
+            "is_inverse"
+          ]
+        },
+        {
+          "definitions": [
+            "test_solver"
+          ]
+        },
+        {
+          "definitions": [
+            "make"
+          ]
+        },
+        {
+          "definitions": [
+            "solve"
+          ]
+        },
+        {
+          "definitions": [
+            "test_solver"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "A03.json",
+      "sha256": "5a95a32592e5e9ea3cbe4906f2464cffa10702f44888f76db301ca6e0e855b3f",
+      "start": "2026-12-12T09:09:30.216288+00:00",
+      "device": 0,
+      "input": 370,
+      "output": 4487,
+      "seconds": 92.4322,
+      "finish": "stop",
+      "encoding_ms": 1091.564,
+      "generation_ms": 91323.703,
+      "output_per_second": 49.121967820336856,
+      "python_blocks": [
+        {
+          "definitions": [
+            "make"
+          ]
+        },
+        {
+          "definitions": [
+            "solve"
+          ]
+        },
+        {
+          "definitions": [
+            "make"
+          ]
+        },
+        {
+          "definitions": [
+            "solve"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "A05.json",
+      "sha256": "e59530f7cf5bf5ddef133ebb0fd0aefe93ec5094ada651f0287a6fee87d721cf",
+      "start": "2026-12-12T09:12:25.204024+00:00",
+      "device": 0,
+      "input": 367,
+      "output": 4269,
+      "seconds": 87.6961,
+      "finish": "stop",
+      "encoding_ms": 1087.906,
+      "generation_ms": 86599.437,
+      "output_per_second": 49.28438507054035,
+      "python_blocks": [
+        {
+          "definitions": [
+            "reduce_xor",
+            "make",
+            "solve"
+          ]
+        },
+        {
+          "definitions": [
+            "make",
+            "solve"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "A07.json",
+      "sha256": "18df66851ab71d8799cc196a36e08ea06474d019ee7f7bcf748ca6de0eb97242",
+      "start": "2026-12-12T09:15:58.283315+00:00",
+      "device": 2,
+      "input": 366,
+      "output": 3777,
+      "seconds": 78.5207,
+      "finish": "stop",
+      "encoding_ms": 1068.976,
+      "generation_ms": 77443.561,
+      "output_per_second": 48.75808848717584,
+      "python_blocks": [
+        {
+          "definitions": [
+            "make"
+          ]
+        },
+        {
+          "definitions": [
+            "solve"
+          ]
+        },
+        {
+          "definitions": [
+            "comp",
+            "make"
+          ]
+        },
+        {
+          "definitions": [
+            "solve"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "A09.json",
+      "sha256": "019d73b54f93f561fe6251f43f2f0162b97fddaa0efe44a9490f835bb3141aed",
+      "start": "2026-12-12T09:18:16.403884+00:00",
+      "device": 1,
+      "input": 375,
+      "output": 5205,
+      "seconds": 184.8818,
+      "finish": "stop",
+      "encoding_ms": 1087.033,
+      "generation_ms": 108245.175,
+      "output_per_second": 48.07604588380037,
+      "python_blocks": [
+        {
+          "definitions": [
+            "make",
+            "solve"
+          ]
+        },
+        {
+          "definitions": [
+            "make",
+            "solve"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "A15.json",
+      "sha256": "265071bf5580084b55925e90ef4d445f2a85f45df8e980d20e8c526395fcaca1",
+      "start": "2026-12-12T09:14:13.339603+00:00",
+      "device": 1,
+      "input": 345,
+      "output": 3233,
+      "seconds": 124.9734,
+      "finish": "stop",
+      "encoding_ms": 1075.924,
+      "generation_ms": 67078.687,
+      "output_per_second": 48.18221918982999,
+      "python_blocks": [
+        {
+          "definitions": [
+            "make",
+            "solve"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "A17.json",
+      "sha256": "677e0d131bd43f8c2b54a1cd8339fa831d5af19e9b3751ce2d1ad3d25a62ac72",
+      "start": "2026-12-12T09:18:10.788277+00:00",
+      "device": 0,
+      "input": 349,
+      "output": 3669,
+      "seconds": 108.4455,
+      "finish": "stop",
+      "encoding_ms": 1059.154,
+      "generation_ms": 74375.712,
+      "output_per_second": 49.31717494012024,
+      "python_blocks": [
+        {
+          "definitions": [
+            "_m",
+            "_fire",
+            "make",
+            "solve"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "B01.json",
+      "sha256": "1ab098260a83476b019ed58777459f495b3c9bd7b243d620ea6c05d03c2333dd",
+      "start": "2026-12-12T08:59:50.969630+00:00",
+      "device": 3,
+      "input": 292,
+      "output": 5226,
+      "seconds": 109.2217,
+      "finish": "stop",
+      "encoding_ms": 2536.227,
+      "generation_ms": 106668.865,
+      "output_per_second": 48.98336548345198,
+      "python_blocks": [
+        {
+          "definitions": [
+            "make",
+            "solve",
+            "render"
+          ]
+        },
+        {
+          "definitions": [
+            "make",
+            "solve",
+            "render"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "B03.json",
+      "sha256": "53e9fecc9aa5eae7bd3bb9553055e7e58a541c45ccd0066d7287855b2415815b",
+      "start": "2026-12-12T09:09:30.217009+00:00",
+      "device": 3,
+      "input": 364,
+      "output": 8200,
+      "seconds": 168.8883,
+      "finish": "length",
+      "encoding_ms": 1080.031,
+      "generation_ms": 167786.932,
+      "output_per_second": 48.86554573868721,
+      "python_blocks": []
+    },
+    {
+      "file": "B05.json",
+      "sha256": "00d49caf726e6d8f652954b35ce9077d9ffb488a602c4cd2f622ffff784340f4",
+      "start": "2026-12-12T09:13:15.203287+00:00",
+      "device": 1,
+      "input": 363,
+      "output": 5442,
+      "seconds": 114.9509,
+      "finish": "stop",
+      "encoding_ms": 1080.105,
+      "generation_ms": 113860.368,
+      "output_per_second": 47.7866012166762,
+      "python_blocks": [
+        {
+          "definitions": [
+            "make"
+          ]
+        },
+        {
+          "definitions": [
+            "solve"
+          ]
+        },
+        {
+          "definitions": [
+            "make"
+          ]
+        },
+        {
+          "definitions": [
+            "F",
+            "solve"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "B07.json",
+      "sha256": "f2802c91a29771d3b9fe27b32d13eb1ad77e62d74f93eb7596dfaa00234d7547",
+      "start": "2026-12-12T09:13:52.900530+00:00",
+      "device": 0,
+      "input": 370,
+      "output": 4819,
+      "seconds": 99.0844,
+      "finish": "stop",
+      "encoding_ms": 1072.286,
+      "generation_ms": 98002.723,
+      "output_per_second": 49.16189930763454,
+      "python_blocks": [
+        {
+          "definitions": [
+            "make"
+          ]
+        },
+        {
+          "definitions": [
+            "solve"
+          ]
+        },
+        {
+          "definitions": [
+            "make"
+          ]
+        },
+        {
+          "definitions": [
+            "solve"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "B09.json",
+      "sha256": "723833ba20b5baf2817ef29c071a2cb09164b02c6f8c9cd58c7e5902b706640f",
+      "start": "2026-12-12T09:18:55.804150+00:00",
+      "device": 2,
+      "input": 371,
+      "output": 4275,
+      "seconds": 88.7362,
+      "finish": "stop",
+      "encoding_ms": 1075.534,
+      "generation_ms": 87651.974,
+      "output_per_second": 48.76102391031148,
+      "python_blocks": [
+        {
+          "definitions": [
+            "make",
+            "solve"
+          ]
+        },
+        {
+          "definitions": [
+            "make",
+            "solve"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "B13.json",
+      "sha256": "a011b4cd854da530d8a7d00aa0cc6ff1e7dc1c2ef76d37e0371edf0d793ea407",
+      "start": "2026-12-12T09:12:41.289184+00:00",
+      "device": 2,
+      "input": 357,
+      "output": 3653,
+      "seconds": 97.2552,
+      "finish": "stop",
+      "encoding_ms": 1089.201,
+      "generation_ms": 74754.83,
+      "output_per_second": 48.85303063360588,
+      "python_blocks": [
+        {
+          "definitions": [
+            "make_ledger",
+            "solve_ledger"
+          ]
+        },
+        {
+          "definitions": [
+            "make_ladder",
+            "solve_ladder"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "C01.json",
+      "sha256": "93a719b22db3e8bd8526e27402240815919f003bdf947efc9d22c3723a3d9b83",
+      "start": "2026-12-12T08:59:50.970653+00:00",
+      "device": 1,
+      "input": 296,
+      "output": 5074,
+      "seconds": 108.5455,
+      "finish": "stop",
+      "encoding_ms": 2347.026,
+      "generation_ms": 106182.192,
+      "output_per_second": 47.77637289687898,
+      "python_blocks": [
+        {
+          "definitions": [
+            "make"
+          ]
+        },
+        {
+          "definitions": [
+            "solve"
+          ]
+        },
+        {
+          "definitions": [
+            "make"
+          ]
+        },
+        {
+          "definitions": [
+            "solve"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "C03.json",
+      "sha256": "a40b526c218457419884cbb34fbd00e0a7f837e7e8ba6a4092c4a72cd416f5a6",
+      "start": "2026-12-12T09:09:30.216564+00:00",
+      "device": 1,
+      "input": 369,
+      "output": 4655,
+      "seconds": 98.5903,
+      "finish": "stop",
+      "encoding_ms": 1104.755,
+      "generation_ms": 97468.9,
+      "output_per_second": 47.74856390089557,
+      "python_blocks": [
+        {
+          "definitions": [
+            "make",
+            "solve"
+          ]
+        },
+        {
+          "definitions": [
+            "_r",
+            "make",
+            "solve"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "C05.json",
+      "sha256": "9f13e823fbac759a0fd6f92f5ce7c85b575a0a3173e831b6ecbfab3e0cbc1e73",
+      "start": "2026-12-12T09:10:56.328581+00:00",
+      "device": 2,
+      "input": 373,
+      "output": 6071,
+      "seconds": 126.3674,
+      "finish": "stop",
+      "encoding_ms": 1076.58,
+      "generation_ms": 125279.263,
+      "output_per_second": 48.4517537431554,
+      "python_blocks": [
+        {
+          "definitions": [
+            "make"
+          ]
+        },
+        {
+          "definitions": [
+            "solve"
+          ]
+        },
+        {
+          "definitions": [
+            "make"
+          ]
+        },
+        {
+          "definitions": [
+            "solve"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "C07.json",
+      "sha256": "a4af3110c9bcc43edff3ebfea5d33cb91d5877a4072eb8dab36e786bc8755e62",
+      "start": "2026-12-12T09:15:26.753557+00:00",
+      "device": 3,
+      "input": 371,
+      "output": 4455,
+      "seconds": 91.5547,
+      "finish": "stop",
+      "encoding_ms": 1074.527,
+      "generation_ms": 90471.158,
+      "output_per_second": 49.23115939336158,
+      "python_blocks": [
+        {
+          "definitions": [
+            "make"
+          ]
+        },
+        {
+          "definitions": [
+            "solve"
+          ]
+        },
+        {
+          "definitions": [
+            "make"
+          ]
+        },
+        {
+          "definitions": [
+            "solve"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "C09.json",
+      "sha256": "102ad536a01b2fb8f2c95fa747bb73fbce186b4899b16ef2c8d7f127532704a4",
+      "start": "2026-12-12T09:15:31.985346+00:00",
+      "device": 0,
+      "input": 377,
+      "output": 5064,
+      "seconds": 104.2421,
+      "finish": "stop",
+      "encoding_ms": 1077.692,
+      "generation_ms": 103154.365,
+      "output_per_second": 49.08178146411933,
+      "python_blocks": [
+        {
+          "definitions": [
+            "make"
+          ]
+        },
+        {
+          "definitions": [
+            "solve"
+          ]
+        },
+        {
+          "definitions": [
+            "make"
+          ]
+        },
+        {
+          "definitions": [
+            "solve"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "C17.json",
+      "sha256": "49cee47f334999c3c53a06a40cd95ed055ad2ea187421af3a79427a42bbd4bdd",
+      "start": "2026-12-12T09:18:10.789552+00:00",
+      "device": 1,
+      "input": 348,
+      "output": 3570,
+      "seconds": 81.157,
+      "finish": "stop",
+      "encoding_ms": 1073.284,
+      "generation_ms": 74465.062,
+      "output_per_second": 47.92851713465302,
+      "python_blocks": [
+        {
+          "definitions": [
+            "make",
+            "solve"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "D01.json",
+      "sha256": "86a96ca7a85e88e42fffcb6d1f415ce36d96c3de0ebdbaebc7d99b6e02806666",
+      "start": "2026-12-12T09:01:40.191703+00:00",
+      "device": 3,
+      "input": 317,
+      "output": 6957,
+      "seconds": 141.8065,
+      "finish": "stop",
+      "encoding_ms": 1017.28,
+      "generation_ms": 140776.821,
+      "output_per_second": 49.411543396053816,
+      "python_blocks": [
+        {
+          "definitions": [
+            "make"
+          ]
+        },
+        {
+          "definitions": [
+            "solve"
+          ]
+        },
+        {
+          "definitions": [
+            "test_level1_is_collection",
+            "test_level2_is_fee",
+            "test_noise_preserves_delta_sum"
+          ]
+        },
+        {
+          "definitions": [
+            "make"
+          ]
+        },
+        {
+          "definitions": [
+            "solve"
+          ]
+        },
+        {
+          "definitions": [
+            "test_conservation",
+            "test_level1_withdrawal",
+            "test_level2_deposit",
+            "test_noise_preserves_conservation"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "D03.json",
+      "sha256": "075648d7db2427952c748141de52c4066ab8d346bfac8cb0c6ed00cbba891cb0",
+      "start": "2026-12-12T09:11:02.648953+00:00",
+      "device": 0,
+      "input": 393,
+      "output": 4002,
+      "seconds": 82.5547,
+      "finish": "stop",
+      "encoding_ms": 1218.351,
+      "generation_ms": 81328.289,
+      "output_per_second": 49.19567409072137,
+      "python_blocks": [
+        {
+          "definitions": [
+            "make",
+            "solve"
+          ]
+        },
+        {
+          "definitions": [
+            "pad",
+            "hd",
+            "make",
+            "solve"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "D05.json",
+      "sha256": "720d062d6b2332a3cf85604907b65bf04cd9de1325b662d53104ee170525024d",
+      "start": "2026-12-12T09:13:49.084314+00:00",
+      "device": 3,
+      "input": 396,
+      "output": 4737,
+      "seconds": 97.6688,
+      "finish": "stop",
+      "encoding_ms": 1335.785,
+      "generation_ms": 96323.284,
+      "output_per_second": 49.167758856726685,
+      "python_blocks": [
+        {
+          "definitions": [
+            "make",
+            "solve"
+          ]
+        },
+        {
+          "definitions": [
+            "make",
+            "solve"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "D07.json",
+      "sha256": "4d73f8eea2045dd12ced83460dd95d10b5dd92fd91d0d645ac7e5155b2038cd7",
+      "start": "2026-12-12T09:17:16.804428+00:00",
+      "device": 2,
+      "input": 398,
+      "output": 4746,
+      "seconds": 98.9993,
+      "finish": "stop",
+      "encoding_ms": 1289.102,
+      "generation_ms": 97700.378,
+      "output_per_second": 48.56685406068746,
+      "python_blocks": [
+        {
+          "definitions": [
+            "make",
+            "solve"
+          ]
+        },
+        {
+          "definitions": [
+            "make",
+            "solve"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "D09.json",
+      "sha256": "22cfca3267aa9a91624be0d9f66e89bd52136c1372c2b5ca505917cf25b18390",
+      "start": "2026-12-12T09:21:21.286118+00:00",
+      "device": 1,
+      "input": 399,
+      "output": 6773,
+      "seconds": 141.9652,
+      "finish": "stop",
+      "encoding_ms": 1301.147,
+      "generation_ms": 140651.711,
+      "output_per_second": 48.14729911106449,
+      "python_blocks": []
+    },
+    {
+      "file": "D19.json",
+      "sha256": "4ccb1b79cfde6762a60a0cd80af327b6047e55768a5006bfc7e40f6c87e20538",
+      "start": "2026-12-12T09:24:06.573871+00:00",
+      "device": 0,
+      "input": 368,
+      "output": 3301,
+      "seconds": 67.2743,
+      "finish": "stop",
+      "encoding_ms": 1075.98,
+      "generation_ms": 66185.334,
+      "output_per_second": 49.85998861923096,
+      "python_blocks": [
+        {
+          "definitions": [
+            "make",
+            "solve"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "D29.json",
+      "sha256": "7b496dd64b0be6b0ab6cd0749bcc8350147a94fb446bb596434987f05f570c9f",
+      "start": "2026-12-12T09:24:06.574795+00:00",
+      "device": 3,
+      "input": 374,
+      "output": 3735,
+      "seconds": 76.2707,
+      "finish": "stop",
+      "encoding_ms": 1084.997,
+      "generation_ms": 75172.221,
+      "output_per_second": 49.67260445850069,
+      "python_blocks": [
+        {
+          "definitions": [
+            "make",
+            "solve"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "E01.json",
+      "sha256": "d882ce818c342b6fe9cc3fffcb6d19078f40c06f94dd6a29c6830477d2a64e99",
+      "start": "2026-12-12T08:59:50.970024+00:00",
+      "device": 2,
+      "input": 299,
+      "output": 6101,
+      "seconds": 128.1754,
+      "finish": "stop",
+      "encoding_ms": 2484.381,
+      "generation_ms": 125673.073,
+      "output_per_second": 48.53863961773259,
+      "python_blocks": [
+        {
+          "definitions": [
+            "make"
+          ]
+        },
+        {
+          "definitions": [
+            "solve"
+          ]
+        },
+        {
+          "definitions": [
+            "make"
+          ]
+        },
+        {
+          "definitions": [
+            "solve"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "E03.json",
+      "sha256": "7196fd084030a231ecd7540a1fc8fdda14c03e418ec6f43337e03540cec2681e",
+      "start": "2026-12-12T09:09:30.216780+00:00",
+      "device": 2,
+      "input": 376,
+      "output": 4132,
+      "seconds": 86.1114,
+      "finish": "stop",
+      "encoding_ms": 1182.244,
+      "generation_ms": 84913.355,
+      "output_per_second": 48.64959110377867,
+      "python_blocks": [
+        {
+          "definitions": [
+            "make"
+          ]
+        },
+        {
+          "definitions": [
+            "solve"
+          ]
+        },
+        {
+          "definitions": [
+            "make"
+          ]
+        },
+        {
+          "definitions": [
+            "solve"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "E05.json",
+      "sha256": "c520cdad4a6dfddb9c1cc7e787d7ab64ad703cd3610264d422d9be130732bba4",
+      "start": "2026-12-12T09:11:08.807317+00:00",
+      "device": 1,
+      "input": 376,
+      "output": 5975,
+      "seconds": 126.3956,
+      "finish": "stop",
+      "encoding_ms": 1093.063,
+      "generation_ms": 125291.186,
+      "output_per_second": 47.68092785074283,
+      "python_blocks": [
+        {
+          "definitions": [
+            "make",
+            "solve",
+            "render"
+          ]
+        },
+        {
+          "definitions": [
+            "make",
+            "solve",
+            "render"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "E07.json",
+      "sha256": "30f8bd5aa50a741b492b66929b35cd9d59fa333f2cb098cd83e85973b7c8ada5",
+      "start": "2026-12-12T09:16:58.308609+00:00",
+      "device": 3,
+      "input": 378,
+      "output": 5167,
+      "seconds": 106.5899,
+      "finish": "stop",
+      "encoding_ms": 1074.882,
+      "generation_ms": 105505.244,
+      "output_per_second": 48.96439081265003,
+      "python_blocks": [
+        {
+          "definitions": [
+            "make"
+          ]
+        },
+        {
+          "definitions": [
+            "solve"
+          ]
+        },
+        {
+          "definitions": [
+            "make"
+          ]
+        },
+        {
+          "definitions": [
+            "solve"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "E09.json",
+      "sha256": "d0a14e5e079e51fb9e8bbbf60d5ba9576c52aed2c65a38aca4375cb2db9aeb24",
+      "start": "2026-12-12T09:17:16.227853+00:00",
+      "device": 0,
+      "input": 380,
+      "output": 4254,
+      "seconds": 87.5662,
+      "finish": "stop",
+      "encoding_ms": 1081.456,
+      "generation_ms": 86476.003,
+      "output_per_second": 49.18127402349991,
+      "python_blocks": [
+        {
+          "definitions": [
+            "make"
+          ]
+        },
+        {
+          "definitions": [
+            "solve"
+          ]
+        },
+        {
+          "definitions": [
+            "make"
+          ]
+        },
+        {
+          "definitions": [
+            "solve"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "F01.json",
+      "sha256": "7a94d1269c8f174d72c186006bedc8d8ce01fe3745661de9695486989271285d",
+      "start": "2026-12-12T09:04:01.998618+00:00",
+      "device": 3,
+      "input": 301,
+      "output": 5511,
+      "seconds": 112.4413,
+      "finish": "stop",
+      "encoding_ms": 1007.423,
+      "generation_ms": 111423.419,
+      "output_per_second": 49.45100455048862,
+      "python_blocks": [
+        {
+          "definitions": [
+            "make"
+          ]
+        },
+        {
+          "definitions": [
+            "solve"
+          ]
+        },
+        {
+          "definitions": [
+            "make"
+          ]
+        },
+        {
+          "definitions": [
+            "solve"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "F03.json",
+      "sha256": "c97a25121e65194b569845ae119340aefac1b291d7d9b33adb7b25e16e383321",
+      "start": "2026-12-12T09:12:19.105792+00:00",
+      "device": 3,
+      "input": 376,
+      "output": 4370,
+      "seconds": 89.9781,
+      "finish": "stop",
+      "encoding_ms": 1080.666,
+      "generation_ms": 88888.472,
+      "output_per_second": 49.15148052044364,
+      "python_blocks": [
+        {
+          "definitions": [
+            "make",
+            "eff",
+            "score",
+            "solve"
+          ]
+        },
+        {
+          "definitions": [
+            "make",
+            "truth",
+            "solve"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "F05.json",
+      "sha256": "113fca0c2eb92859cca8878d3aa282d1e622c497cddfe36db7e4a03558b2dce1",
+      "start": "2026-12-12T09:13:02.696569+00:00",
+      "device": 2,
+      "input": 373,
+      "output": 4795,
+      "seconds": 175.5863,
+      "finish": "stop",
+      "encoding_ms": 1078.677,
+      "generation_ms": 98653.164,
+      "output_per_second": 48.59448805919696,
+      "python_blocks": [
+        {
+          "definitions": [
+            "make"
+          ]
+        },
+        {
+          "definitions": [
+            "solve"
+          ]
+        },
+        {
+          "definitions": [
+            "make"
+          ]
+        },
+        {
+          "definitions": [
+            "solve"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "F07.json",
+      "sha256": "b3aa68ec40cf34fa97a7baf5cd61f3f6da2aba57d90e6a04c9c9b94d0a79da05",
+      "start": "2026-12-12T09:15:10.154699+00:00",
+      "device": 1,
+      "input": 373,
+      "output": 5578,
+      "seconds": 186.2488,
+      "finish": "stop",
+      "encoding_ms": 1085.024,
+      "generation_ms": 116997.656,
+      "output_per_second": 47.667621648761916,
+      "python_blocks": [
+        {
+          "definitions": [
+            "make"
+          ]
+        },
+        {
+          "definitions": [
+            "solve"
+          ]
+        },
+        {
+          "definitions": [
+            "_t"
+          ]
+        },
+        {
+          "definitions": [
+            "make"
+          ]
+        },
+        {
+          "definitions": [
+            "solve"
+          ]
+        },
+        {
+          "definitions": [
+            "_t"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "F09.json",
+      "sha256": "2c5ead6ec7756ca9110ae10a9497888f9835b45c5a6dfbcae586383bc4e0936b",
+      "start": "2026-12-12T09:18:44.898966+00:00",
+      "device": 3,
+      "input": 384,
+      "output": 6635,
+      "seconds": 136.0753,
+      "finish": "stop",
+      "encoding_ms": 1087.791,
+      "generation_ms": 134975.413,
+      "output_per_second": 49.14969217393689,
+      "python_blocks": [
+        {
+          "definitions": [
+            "make"
+          ]
+        },
+        {
+          "definitions": [
+            "solve"
+          ]
+        },
+        {
+          "definitions": [
+            "test_solver"
+          ]
+        },
+        {
+          "definitions": [
+            "make"
+          ]
+        },
+        {
+          "definitions": [
+            "solve"
+          ]
+        },
+        {
+          "definitions": [
+            "test_solver"
+          ]
+        }
+      ]
+    }
+  ],
+  "server_releases": 36,
+  "telemetry": {
+    "first_utc": "2026-12-12T09:00:32.886258+00:00",
+    "last_utc": "2026-12-12T09:25:37.677090+00:00",
+    "samples": 486,
+    "active_samples": 404,
+    "peak_rss_bytes": 101995409408,
+    "peak_device_use_bytes": 94065946880,
+    "minimum_free_device_bytes": 8663719872,
+    "max_utilization": 99
+  }
+}

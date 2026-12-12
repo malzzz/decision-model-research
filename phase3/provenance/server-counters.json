@@ -1,0 +1,218 @@
+[
+  {
+    "device": 0,
+    "task": 0,
+    "processed": 6665,
+    "truncated": 0
+  },
+  {
+    "device": 0,
+    "task": 6374,
+    "processed": 4856,
+    "truncated": 0
+  },
+  {
+    "device": 0,
+    "task": 10862,
+    "processed": 4394,
+    "truncated": 0
+  },
+  {
+    "device": 0,
+    "task": 14865,
+    "processed": 4635,
+    "truncated": 0
+  },
+  {
+    "device": 0,
+    "task": 19135,
+    "processed": 5188,
+    "truncated": 0
+  },
+  {
+    "device": 0,
+    "task": 23955,
+    "processed": 5440,
+    "truncated": 0
+  },
+  {
+    "device": 0,
+    "task": 29020,
+    "processed": 4633,
+    "truncated": 0
+  },
+  {
+    "device": 0,
+    "task": 31671,
+    "processed": 4017,
+    "truncated": 0
+  },
+  {
+    "device": 0,
+    "task": 36945,
+    "processed": 3668,
+    "truncated": 0
+  },
+  {
+    "device": 1,
+    "task": 0,
+    "processed": 5369,
+    "truncated": 0
+  },
+  {
+    "device": 1,
+    "task": 5075,
+    "processed": 5023,
+    "truncated": 0
+  },
+  {
+    "device": 1,
+    "task": 9731,
+    "processed": 6350,
+    "truncated": 0
+  },
+  {
+    "device": 1,
+    "task": 15707,
+    "processed": 5804,
+    "truncated": 0
+  },
+  {
+    "device": 1,
+    "task": 18464,
+    "processed": 3577,
+    "truncated": 0
+  },
+  {
+    "device": 1,
+    "task": 21152,
+    "processed": 5950,
+    "truncated": 0
+  },
+  {
+    "device": 1,
+    "task": 29699,
+    "processed": 3917,
+    "truncated": 0
+  },
+  {
+    "device": 1,
+    "task": 29965,
+    "processed": 5579,
+    "truncated": 0
+  },
+  {
+    "device": 1,
+    "task": 38740,
+    "processed": 7171,
+    "truncated": 0
+  },
+  {
+    "device": 2,
+    "task": 0,
+    "processed": 6399,
+    "truncated": 0
+  },
+  {
+    "device": 2,
+    "task": 6102,
+    "processed": 4507,
+    "truncated": 0
+  },
+  {
+    "device": 2,
+    "task": 10235,
+    "processed": 6443,
+    "truncated": 0
+  },
+  {
+    "device": 2,
+    "task": 15284,
+    "processed": 4009,
+    "truncated": 0
+  },
+  {
+    "device": 2,
+    "task": 16309,
+    "processed": 5167,
+    "truncated": 0
+  },
+  {
+    "device": 2,
+    "task": 24757,
+    "processed": 4142,
+    "truncated": 0
+  },
+  {
+    "device": 2,
+    "task": 28535,
+    "processed": 5143,
+    "truncated": 0
+  },
+  {
+    "device": 2,
+    "task": 33282,
+    "processed": 4645,
+    "truncated": 0
+  },
+  {
+    "device": 3,
+    "task": 0,
+    "processed": 5517,
+    "truncated": 0
+  },
+  {
+    "device": 3,
+    "task": 5227,
+    "processed": 7273,
+    "truncated": 0
+  },
+  {
+    "device": 3,
+    "task": 12185,
+    "processed": 5811,
+    "truncated": 0
+  },
+  {
+    "device": 3,
+    "task": 17697,
+    "processed": 8563,
+    "truncated": 0
+  },
+  {
+    "device": 3,
+    "task": 25898,
+    "processed": 4745,
+    "truncated": 0
+  },
+  {
+    "device": 3,
+    "task": 30269,
+    "processed": 5132,
+    "truncated": 0
+  },
+  {
+    "device": 3,
+    "task": 35007,
+    "processed": 4825,
+    "truncated": 0
+  },
+  {
+    "device": 3,
+    "task": 39463,
+    "processed": 5544,
+    "truncated": 0
+  },
+  {
+    "device": 3,
+    "task": 44631,
+    "processed": 7018,
+    "truncated": 0
+  },
+  {
+    "device": 3,
+    "task": 51267,
+    "processed": 4108,
+    "truncated": 0
+  }
+]

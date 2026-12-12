@@ -1,0 +1,10 @@
+{
+  "identical_c3_requests": 29,
+  "identical_c3_answers": 29,
+  "all_anchor_offsets_matched": 100,
+  "c3t_sha256": "b3fbb9aedcc4c520a2b32867663117982608bcadb46d6d6fcb06a7b289a3e0d7",
+  "raw_sha256": "07bb15662d86a2db366aae6263a9832941bdea87d4ae3e5472494dc74230bd05",
+  "engine_match": true,
+  "bootstrap_seed": 20261211,
+  "draws": 20000
+}

@@ -1,0 +1,54 @@
+--- a/src/clef-trace.h
++++ b/src/clef-trace.h
+@@ -13,6 +13,14 @@
+ #include <vector>
+ 
+ namespace clef_trace {
++// Opt-in ceiling on unused head rows, never on token memory or actual fields.
++// Reserve one spare question for masked option rows.
++constexpr size_t question_rows = 96;
++constexpr size_t option_rows = 192;
++inline bool bounded() {
++    static const bool yes = std::getenv("CLEF_BOUNDED") && std::strcmp(std::getenv("CLEF_BOUNDED"), "1") == 0;
++    return yes;
++}
+ inline bool enabled() {
+     static const bool yes = std::getenv("CLEF_TRACE") && std::strcmp(std::getenv("CLEF_TRACE"), "1") == 0;
+     return yes;
+--- a/src/models/clef.cpp
++++ b/src/models/clef.cpp
+@@ -191,8 +191,14 @@
+ 
+ // the head always has the max number of spans, so its graph depends only on n_tokens
+ // each span has 1 token or more and each question has an option, so there is always a spare question for the padding options
+-static size_t clef_n_questions(int64_t n_tokens) { return n_tokens / 2 + 1; }
+-static size_t clef_n_options  (int64_t n_tokens) { return std::max<int64_t>(n_tokens - 1, 1); }
++static size_t clef_n_questions(int64_t n_tokens) {
++    const size_t full = n_tokens / 2 + 1;
++    return clef_trace::bounded() ? std::min(full, clef_trace::question_rows) : full;
++}
++static size_t clef_n_options(int64_t n_tokens) {
++    const size_t full = std::max<int64_t>(n_tokens - 1, 1);
++    return clef_trace::bounded() ? std::min(full, clef_trace::option_rows) : full;
++}
+ 
+ // pooling matrices and indices computed from the spans
+ class llama_clef_head::input_decision : public llm_graph_input_i {
+--- a/tools/server/server-decision.cpp
++++ b/tools/server/server-decision.cpp
+@@ -1564,6 +1564,15 @@
+         mtmd_context * mctx,
+         const mtmd_helper_init_opt & init_opt,
+         server_task & task) const {
++    if (clef_trace::bounded()) {
++        size_t count = 0;
++        for (const auto & q : questions) {
++            count += q.options.size();
++        }
++        if (questions.size() >= clef_trace::question_rows || count > clef_trace::option_rows) {
++            throw std::invalid_argument("bounded head batch supports 95 questions and 192 total options");
++        }
++    }
+     // The joint schema head supports one complete sequence per batch.
+     task.decision.no_batching = true;
+     json inp_questions = json::array();

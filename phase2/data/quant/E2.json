@@ -1,0 +1,32 @@
+{
+  "backbone": {
+    "bytes": 59054768640,
+    "counts": {
+      "F16": 1,
+      "F32": 324,
+      "Q8_0": 557
+    },
+    "sha256": "a5ca185bdcdb60333e9d283094a294cc155f900ec87a351d0fe2234adbf23a2c"
+  },
+  "bytes": 59502476416,
+  "elapsed_s": 146.84,
+  "engine": "1579b02545274244eb159d204218d8dfab37baf0",
+  "file_type": "MOSTLY_Q8_0",
+  "ggml_base_sha256": "f325105126c46bdf49ab72d27de5fd6533f667fe3a22540dd3a203fb92be50a7",
+  "head": {
+    "bytes": 436703248,
+    "counts": {
+      "F32": 160
+    },
+    "sha256": "97d82dd2747c59ec1a837a3cdfebaa870ee3c43ea671d9f508afd5a31dce8ee0"
+  },
+  "model": "E2",
+  "reconstructed_E1": "8e078afd7cf9e18c4b646e3934777f781a4ef24825369b18871a4c95e94bb36b",
+  "self_test_rmse": {
+    "Q4_K": 0.07132378965616226,
+    "Q6_K": 0.017719276249408722,
+    "Q8_0": 0.005351022817194462
+  },
+  "sha256": "f66d91b4db09db230f3a972d4f09d5e764c21b682a53b95be48ed464c77ca438",
+  "source": "0fe0dd34811ce7402715d7f37ea48ae3147394df"
+}

@@ -1,0 +1,10 @@
+{
+  "block": "native",
+  "aliases": 9600,
+  "jobs": 9306,
+  "manifest": "24981935276abb557666d7eb5d1ff6ee4c45cb8a0eb0607bd0c8d73b701e2a84",
+  "projection": "fa8c2853cc1b4faa7dbc383877f9528a14d1c03b4642ea738aff73c3a2b5e673",
+  "n_tokens": 6353354,
+  "max_tokens": 2191,
+  "max_questions": 2
+}

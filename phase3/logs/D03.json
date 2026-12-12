@@ -1,0 +1,62 @@
+{
+  "start": "2026-12-12T09:11:02.648953+00:00",
+  "elapsed_s": 82.55467700300505,
+  "device": 0,
+  "request": {
+    "model": "stock-qwen4",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Be the primary research designer. Propose TWO genuinely different procedural experiments for this family, not examples or skins. You choose the algorithms. Keep each compact, creative and implementable. For EACH give its task, generative rules, actual parameterized pure Python (stdlib) generator make(rng,level,noise) and deterministic reference solve(case), renderer (explicit natural-language rules plus compact JSON case), questions, dependency graph, tests and possible ambiguities. Target ~900 final tokens per design. level=1/2/3 controls structural difficulty, noise=0/1/2 controls distractors. Expose all inputs and rules but no solutions in rendered case. Anchor and each prerequisite ask for one of four fixed meanings independent of solution. Use small finite domains where possible. State all rounding, timing, tie rules etc. Ensure labels can vary. Return useful intermediate states and actual parent dependencies (ideally 2+ steps), a complementary question for each genuine prerequisite, a topical unnecessary control, an anchor paraphrase and a one-leaf counterfactual changing the answer. No answer leakage by selecting candidate values from the solved trace. Independent second case and unrelated stamp control supplied externally. Task family follows.\nSynthetic blockchain economic semantics from decoded EVM-like call trees, events, state changes or asset flows. Opaque IDs, counterfactual naming invariance, no answer-bearing method/event names. Infer an economic action from evidence. No security problems.\nExplore protocol lifecycle stages and comparisons to a behavioral baseline. Avoid pure netting, signed reserve changes or direct label lookup.\nEnsure ALL four anchor classes can occur at each level. Do not ask a definition or invariant as anchor. Give the actual minimal parent calculations. Keep the cases small. Limit final code and prose to around 2000 tokens across both proposals."
+      }
+    ],
+    "reasoning_effort": "high",
+    "reasoning_budget_tokens": 2048,
+    "max_tokens": 8200,
+    "temperature": 0.65,
+    "top_k": 20,
+    "top_p": 0.95,
+    "min_p": 0.0,
+    "seed": 36803,
+    "cache_prompt": false,
+    "stream": false
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Design 1 — LADDER: quorum‑and‑deadline stage inference over a flat event log\n\n**Task.** Given an opaque event log for one claim, infer which protocol lifecycle stage the claim occupies at query tick `T`. Answer alphabet is fixed and given in the prompt: `S1` recorded‑awaiting, `S2` attesting‑open, `S3` escalated‑closed, `S4` finalized.\n\n**Generative rules.** Events are `(t, actor, code, amt)`. Attestation predicate is structural, not a label: `amt ≥ 2` **and** `code` is in the case's `acode` set. `fcode` marks finalize. Stage function (exposed): `S1` if 0 attestations; `S4` if ≥Q attestations and a finalize event with `t ≤ T`; `S3` if ≥Q attestations with no finalize, or if attestations `< Q` at any tick `≥ D`; else `S2`. Baseline: expected mean inter‑attestation gap is `g`; `slow` iff observed mean gap `> g` (exact rationals, no rounding). All four stages are constructible at every level by varying (count vs Q, finalize present, T vs D).\n\n**Dependency.** `q1` = attestation count (minimal), `q2` = `T` vs `D` (minimal), `q3` = mean gap vs baseline (prerequisite of `q4`), `q4` = slow/fast flag, anchor `q5` consumes `q1,q2,q4`. Two‑step chain exists.\n\n```python\nimport itertools\nSTAGES=(\"S1\",\"S2\",\"S3\",\"S4\")\ndef make(rng,level,noise):\n    Q=2 if level==1 else 3\n    D=8+3*level\n    claimant=\"c0\"; actors=[\"c0\",\"c1\",\"c2\",\"c3\"]\n    acode=[\"k7\",\"m2\"]; fcode=\"z9\"; ncode=\"w4\"\n    n=Q if level<3 else Q+1\n    ts=sorted(rng.sample(range(1,D+2),n)) if level>1 else list(range(1,n+1))\n    ev=[(0,claimant,\"k7\",0)]\n    for i,t in enumerate(ts):\n        ev.append((t,actors[1+i%3],acode[i%2],2+i%3))\n    if level==3: ev.append((D+1,actors[0],fcode,5))\n    if noise: ev+= [(ts[0]+1,actors[0],ncode,9),(D,actors[2],ncode,1)]\n    rng.shuffle(ev)\n    return dict(Q=Q,D=D,claimant=claimant,T=D+3 if level==3 else D-2,\n                gap=3,acode=acode,fcode=fcode,events=ev)\ndef solve(case):\n    ev=case[\"events\"]; T=case[\"T\"]; Q=case[\"Q\"]; D=case[\"D\"]\n    att=sorted(t for t,a,c,m in ev if m>=2 and c in case[\"acode\"])\n    fin=any(c==case[\"fcode\"] and t<=T for t,a,c,m in ev)\n    k=len(att)\n    if k>=Q and fin: return \"S4\"\n    if k>=Q: return \"S3\"\n    if any(t>=D for t,a,c,m in ev) and k<Q: return \"S3\"\n    return \"S1\" if k==0 else \"S2\"\n```\n\n**Renderer.** NL rules block states the attestation predicate, stage function, baseline `g`, tie rule (earliest tick wins), and that `T` is the observation tick. JSON case is the dict above, verbatim, with no derived fields.\n\n**Questions.** `q1` attestation count (integer, minimal parent). `q2` `T<D`? → one of `S1..S4`‑free boolean mapped onto the fixed alphabet via a stated key. `q3` observed mean gap (integer, exact). `q4` slow/fast → fixed alphabet. `q5` anchor: stage at `T`.\n\n**Tests.** Assert all four stages produced across ≥20 seeds per level; assert `solve` idempotent under event shuffle; assert noise events never change the anchor.\n\n**Ambiguities.** Whether a finalize after `T` counts (rules say no); whether `amt≥2` includes the claimant's own record event (rules exclude `t=0`).\n\n**Extras.** Anchor paraphrase: \"At tick `T`, is the claim awaiting, open, escalated, or finalized?\" Unnecessary topical control: \"Which actor emitted the last event?\" (irrelevant to stage). One‑leaf counterfactual: delete the single `fcode` event → `S4` becomes `S3`. Second independent case + unrelated stamp control supplied externally.\n\n---\n\n## Design 2 — GLYPH: tree‑structured baseline‑match stage inference\n\n**Task.** Given a nested call tree of opaque glyph emissions, infer which lifecycle stage the root frame is in, by matching each leaf's glyph string against four baseline patterns under a stated tolerance.\n\n**Generative rules.** Each node: `(id, parent, glyphs, depth)`. Leaves emit strings over `{u,d,s}`. Baselines: `B1=\"u\"`, `B2=\"ud\"`, `B3=\"udd\"`, `B4=\"udds\"`. Match rule: Hamming distance on the *padded* string (pad right with `-`), stage `Si` iff `B_i` is the unique baseline with minimal distance; ties broken by lowest `i`. Noise substitutes one glyph in a leaf, never changing the argmin at levels 1–2. Levels control tree width/depth and which baseline is targeted, so all four stages occur at every level.\n\n**Dependency.** `q1` = leaf glyph string of a named leaf (minimal). `q2` = Hamming distance of `q1` to `B3` (parent of `q3`). `q3` = which baseline is minimal (parent of anchor). Anchor `q4` = stage.\n\n```python\nB={\"S1\":\"u\",\"S2\":\"ud\",\"S3\":\"udd\",\"S4\":\"udds\"}\ndef pad(s,n): return s+\"-\"*(n-len(s))\ndef hd(a,b): return sum(1 for x,y in zip(a,b) if x!=y)\ndef make(rng,level,noise):\n    stage=rng.choice([\"S1\",\"S2\",\"S3\",\"S4\"])\n    tgt=B[stage]; n=4\n    leaves=[pad(tgt,n)]\n    for i in range(level):  # extra depth/branches\n        leaves.append(pad(rng.choice(list(B.values())),n))\n    if noise:\n        l=leaves[0]; i=rng.randrange(n)\n        leaves[0]=l[:i]+rng.choice(\"uds\")+l[i+1:]\n    nodes=[{\"id\":\"r0\",\"parent\":None,\"g\":\"\"}]\n    for i,g in enumerate(leaves):\n        nodes.append({\"id\":f\"n{i}\",\"parent\":\"r0\" if level<3 else f\"n0\",\"g\":g})\n    rng.shuffle(nodes)\n    return dict(nodes=nodes,query=\"n0\",tol=1)\ndef solve(case):\n    g=next(x[\"g\"] for x in case[\"nodes\"] if x[\"id\"]==case[\"query\"])\n    best=None\n    for s,b in B.items():\n        d=hd(g,pad(b,4))\n        if best is None or d<best[0]: best=(d,s)\n    return best[1]\n```\n\n**Renderer.** NL rules list the glyph alphabet, the four baselines, padding, Hamming definition, tie‑break (lowest index), and the query leaf id. JSON case contains only `nodes`, `query`, `tol`. No solved distances appear.\n\n**Questions.** `q1` the query leaf's glyph string. `q2` distance to `B3` (integer). `q3` minimal‑distance baseline id. `q4` anchor stage.\n\n**Tests.** For each level, sweep seeds and assert all four stages appear; assert noise at level ≤2 preserves the anchor; assert `solve` invariant to node order.\n\n**Ambiguities.** Whether padding `-` counts toward distance (rules: yes); whether a leaf at depth >1 still counts (rules: only the named query leaf).\n\n**Extras.** Anchor paraphrase: \"Which baseline pattern does the queried leaf most closely realize?\" Unnecessary control: \"How many nodes are in the tree?\" One‑leaf counterfactual: change query leaf `\"udd\"`→`\"udds\"` flips `S3`→`S4`. Second independent case and unrelated stamp control supplied externally."
+        }
+      }
+    ],
+    "created": 1797066745,
+    "model": "stock-qwen4",
+    "system_fingerprint": "b1-1579b02",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 4002,
+      "prompt_tokens": 393,
+      "total_tokens": 4395,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-WFjj9k2R2YHJ49RjiZS7IkevW7SUzv8J",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 393,
+      "prompt_ms": 1218.351,
+      "prompt_per_token_ms": 3.1001297709923668,
+      "prompt_per_second": 322.56714198125167,
+      "predicted_n": 4002,
+      "predicted_ms": 81328.289,
+      "predicted_per_token_ms": 20.326990502374407,
+      "predicted_per_second": 49.19567409072137
+    }
+  },
+  "reasoning_chars": 8838,
+  "reasoning_sha256": "fc51955c562046f8447df91076d52b303cdb69b52c3542908e0926988b735717"
+}
