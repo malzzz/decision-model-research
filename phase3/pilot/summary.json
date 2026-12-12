@@ -1,0 +1,1829 @@
+{
+  "primary": {
+    "rows": 120,
+    "slots": {
+      "B": 29,
+      "D": 31,
+      "A": 31,
+      "C": 29
+    },
+    "levels": {
+      "1": 40,
+      "2": 40,
+      "3": 40
+    },
+    "noise": {
+      "0": 40,
+      "1": 40,
+      "2": 40
+    },
+    "depths": {
+      "3": 76,
+      "4": 18,
+      "5": 12,
+      "6": 4,
+      "2": 10
+    },
+    "splits": {
+      "development": 120
+    },
+    "state_tokens": {
+      "min": 188,
+      "p50": 393,
+      "p95": 615,
+      "max": 812,
+      "mean": 407.68
+    },
+    "schema_tokens": {
+      "min": 108,
+      "p50": 225,
+      "p95": 834,
+      "max": 1099,
+      "mean": 354.73
+    },
+    "total_tokens": {
+      "min": 350,
+      "p50": 744,
+      "p95": 1340,
+      "max": 1725,
+      "mean": 814.53
+    },
+    "conditions": {
+      "S0": 120,
+      "S1": 240,
+      "S9": 1860,
+      "S2": 220,
+      "S3": 240,
+      "S4": 240,
+      "S5": 240,
+      "S6": 220,
+      "S7": 220,
+      "S8": 240
+    },
+    "unavailable": {
+      "S2": 10,
+      "S6": 10,
+      "S7": 10
+    },
+    "order": {
+      "solo": 120,
+      "first": 1860,
+      "last": 1860
+    },
+    "roles": {
+      "anchor": 120,
+      "shared-input sibling": 120,
+      "independent branch": 120,
+      "paraphrase": 120,
+      "distant ancestor": 284,
+      "immediate ancestor": 252,
+      "computationally irrelevant node": 2158
+    },
+    "paired_controls": 1860,
+    "exact": 1860,
+    "delta_tokens": {
+      "0": 1860
+    },
+    "requests": 3840,
+    "repeat_requests": 266,
+    "checked_nodes": 1552
+  },
+  "by_family": {
+    "A": {
+      "rows": 20,
+      "slots": {
+        "B": 4,
+        "D": 6,
+        "A": 5,
+        "C": 5
+      },
+      "levels": {
+        "1": 7,
+        "2": 7,
+        "3": 6
+      },
+      "noise": {
+        "0": 7,
+        "1": 7,
+        "2": 6
+      },
+      "depths": {
+        "3": 7,
+        "4": 7,
+        "5": 6
+      },
+      "splits": {
+        "development": 20
+      },
+      "state_tokens": {
+        "min": 188,
+        "p50": 266,
+        "p95": 339,
+        "max": 348,
+        "mean": 271.15
+      },
+      "schema_tokens": {
+        "min": 108,
+        "p50": 221,
+        "p95": 954,
+        "max": 954,
+        "mean": 382.85
+      },
+      "total_tokens": {
+        "min": 350,
+        "p50": 583,
+        "p95": 1314,
+        "max": 1356,
+        "mean": 708.0
+      },
+      "conditions": {
+        "S0": 20,
+        "S1": 40,
+        "S9": 320,
+        "S2": 40,
+        "S3": 40,
+        "S4": 40,
+        "S5": 40,
+        "S6": 40,
+        "S7": 40,
+        "S8": 40
+      },
+      "unavailable": {},
+      "order": {
+        "solo": 20,
+        "first": 320,
+        "last": 320
+      },
+      "roles": {
+        "anchor": 20,
+        "shared-input sibling": 20,
+        "independent branch": 20,
+        "paraphrase": 20,
+        "distant ancestor": 68,
+        "immediate ancestor": 40,
+        "computationally irrelevant node": 424
+      },
+      "paired_controls": 320,
+      "exact": 320,
+      "delta_tokens": {
+        "0": 320
+      },
+      "requests": 660,
+      "repeat_requests": 72,
+      "checked_nodes": 296
+    },
+    "B": {
+      "rows": 20,
+      "slots": {
+        "D": 5,
+        "B": 5,
+        "C": 4,
+        "A": 6
+      },
+      "levels": {
+        "2": 7,
+        "3": 7,
+        "1": 6
+      },
+      "noise": {
+        "1": 7,
+        "2": 7,
+        "0": 6
+      },
+      "depths": {
+        "4": 7,
+        "5": 6,
+        "3": 3,
+        "6": 4
+      },
+      "splits": {
+        "development": 20
+      },
+      "state_tokens": {
+        "min": 293,
+        "p50": 442,
+        "p95": 541,
+        "max": 572,
+        "mean": 442.3
+      },
+      "schema_tokens": {
+        "min": 111,
+        "p50": 223,
+        "p95": 1099,
+        "max": 1099,
+        "mean": 380.5
+      },
+      "total_tokens": {
+        "min": 460,
+        "p50": 782,
+        "p95": 1682,
+        "max": 1725,
+        "mean": 876.8
+      },
+      "conditions": {
+        "S0": 20,
+        "S1": 40,
+        "S9": 320,
+        "S2": 40,
+        "S3": 40,
+        "S4": 40,
+        "S5": 40,
+        "S6": 40,
+        "S7": 40,
+        "S8": 40
+      },
+      "unavailable": {},
+      "order": {
+        "solo": 20,
+        "first": 320,
+        "last": 320
+      },
+      "roles": {
+        "anchor": 20,
+        "shared-input sibling": 20,
+        "independent branch": 20,
+        "paraphrase": 20,
+        "distant ancestor": 72,
+        "immediate ancestor": 30,
+        "computationally irrelevant node": 406
+      },
+      "paired_controls": 320,
+      "exact": 320,
+      "delta_tokens": {
+        "0": 320
+      },
+      "requests": 660,
+      "repeat_requests": 62,
+      "checked_nodes": 284
+    },
+    "C": {
+      "rows": 20,
+      "slots": {
+        "C": 5,
+        "D": 4,
+        "A": 5,
+        "B": 6
+      },
+      "levels": {
+        "3": 7,
+        "1": 7,
+        "2": 6
+      },
+      "noise": {
+        "2": 7,
+        "0": 7,
+        "1": 6
+      },
+      "depths": {
+        "4": 4,
+        "3": 16
+      },
+      "splits": {
+        "development": 20
+      },
+      "state_tokens": {
+        "min": 273,
+        "p50": 342,
+        "p95": 441,
+        "max": 494,
+        "mean": 354.9
+      },
+      "schema_tokens": {
+        "min": 108,
+        "p50": 222,
+        "p95": 988,
+        "max": 988,
+        "mean": 399.92
+      },
+      "total_tokens": {
+        "min": 435,
+        "p50": 660,
+        "p95": 1434,
+        "max": 1536,
+        "mean": 808.82
+      },
+      "conditions": {
+        "S0": 20,
+        "S1": 40,
+        "S9": 320,
+        "S2": 40,
+        "S3": 40,
+        "S4": 40,
+        "S5": 40,
+        "S6": 40,
+        "S7": 40,
+        "S8": 40
+      },
+      "unavailable": {},
+      "order": {
+        "solo": 20,
+        "first": 320,
+        "last": 320
+      },
+      "roles": {
+        "anchor": 20,
+        "shared-input sibling": 20,
+        "independent branch": 20,
+        "paraphrase": 20,
+        "distant ancestor": 64,
+        "immediate ancestor": 52,
+        "computationally irrelevant node": 448
+      },
+      "paired_controls": 320,
+      "exact": 320,
+      "delta_tokens": {
+        "0": 320
+      },
+      "requests": 660,
+      "repeat_requests": 40,
+      "checked_nodes": 312
+    },
+    "D": {
+      "rows": 20,
+      "slots": {
+        "C": 6,
+        "A": 4,
+        "B": 5,
+        "D": 5
+      },
+      "levels": {
+        "1": 7,
+        "2": 7,
+        "3": 6
+      },
+      "noise": {
+        "0": 7,
+        "1": 7,
+        "2": 6
+      },
+      "depths": {
+        "3": 10,
+        "2": 10
+      },
+      "splits": {
+        "development": 20
+      },
+      "state_tokens": {
+        "min": 310,
+        "p50": 534,
+        "p95": 723,
+        "max": 812,
+        "mean": 551.8
+      },
+      "schema_tokens": {
+        "min": 109,
+        "p50": 221,
+        "p95": 671,
+        "max": 671,
+        "mean": 323.5
+      },
+      "total_tokens": {
+        "min": 473,
+        "p50": 882,
+        "p95": 1441,
+        "max": 1537,
+        "mean": 948.03
+      },
+      "conditions": {
+        "S0": 20,
+        "S1": 40,
+        "S9": 260,
+        "S2": 20,
+        "S3": 40,
+        "S4": 40,
+        "S5": 40,
+        "S6": 20,
+        "S7": 20,
+        "S8": 40
+      },
+      "unavailable": {
+        "S2": 10,
+        "S6": 10,
+        "S7": 10
+      },
+      "order": {
+        "solo": 20,
+        "first": 260,
+        "last": 260
+      },
+      "roles": {
+        "anchor": 20,
+        "shared-input sibling": 20,
+        "independent branch": 20,
+        "paraphrase": 20,
+        "distant ancestor": 30,
+        "immediate ancestor": 40,
+        "computationally irrelevant node": 260
+      },
+      "paired_controls": 260,
+      "exact": 260,
+      "delta_tokens": {
+        "0": 260
+      },
+      "requests": 540,
+      "repeat_requests": 24,
+      "checked_nodes": 220
+    },
+    "E": {
+      "rows": 20,
+      "slots": {
+        "D": 6,
+        "B": 4,
+        "C": 5,
+        "A": 5
+      },
+      "levels": {
+        "2": 7,
+        "3": 7,
+        "1": 6
+      },
+      "noise": {
+        "1": 7,
+        "2": 7,
+        "0": 6
+      },
+      "depths": {
+        "3": 20
+      },
+      "splits": {
+        "development": 20
+      },
+      "state_tokens": {
+        "min": 301,
+        "p50": 406,
+        "p95": 537,
+        "max": 584,
+        "mean": 415.6
+      },
+      "schema_tokens": {
+        "min": 116,
+        "p50": 237,
+        "p95": 562,
+        "max": 562,
+        "mean": 341.71
+      },
+      "total_tokens": {
+        "min": 471,
+        "p50": 754,
+        "p95": 1077,
+        "max": 1170,
+        "mean": 811.31
+      },
+      "conditions": {
+        "S0": 20,
+        "S1": 40,
+        "S9": 320,
+        "S2": 40,
+        "S3": 40,
+        "S4": 40,
+        "S5": 40,
+        "S6": 40,
+        "S7": 40,
+        "S8": 40
+      },
+      "unavailable": {},
+      "order": {
+        "solo": 20,
+        "first": 320,
+        "last": 320
+      },
+      "roles": {
+        "anchor": 20,
+        "shared-input sibling": 20,
+        "independent branch": 20,
+        "paraphrase": 20,
+        "distant ancestor": 30,
+        "immediate ancestor": 50,
+        "computationally irrelevant node": 340
+      },
+      "paired_controls": 320,
+      "exact": 320,
+      "delta_tokens": {
+        "0": 320
+      },
+      "requests": 660,
+      "repeat_requests": 28,
+      "checked_nodes": 240
+    },
+    "F": {
+      "rows": 20,
+      "slots": {
+        "A": 6,
+        "D": 5,
+        "B": 5,
+        "C": 4
+      },
+      "levels": {
+        "3": 7,
+        "1": 7,
+        "2": 6
+      },
+      "noise": {
+        "2": 7,
+        "0": 7,
+        "1": 6
+      },
+      "depths": {
+        "3": 20
+      },
+      "splits": {
+        "development": 20
+      },
+      "state_tokens": {
+        "min": 306,
+        "p50": 412,
+        "p95": 484,
+        "max": 508,
+        "mean": 410.3
+      },
+      "schema_tokens": {
+        "min": 112,
+        "p50": 222,
+        "p95": 436,
+        "max": 436,
+        "mean": 294.21
+      },
+      "total_tokens": {
+        "min": 472,
+        "p50": 743,
+        "p95": 953,
+        "max": 998,
+        "mean": 758.51
+      },
+      "conditions": {
+        "S0": 20,
+        "S1": 40,
+        "S9": 320,
+        "S2": 40,
+        "S3": 40,
+        "S4": 40,
+        "S5": 40,
+        "S6": 40,
+        "S7": 40,
+        "S8": 40
+      },
+      "unavailable": {},
+      "order": {
+        "solo": 20,
+        "first": 320,
+        "last": 320
+      },
+      "roles": {
+        "anchor": 20,
+        "shared-input sibling": 20,
+        "independent branch": 20,
+        "paraphrase": 20,
+        "distant ancestor": 20,
+        "immediate ancestor": 40,
+        "computationally irrelevant node": 280
+      },
+      "paired_controls": 320,
+      "exact": 320,
+      "delta_tokens": {
+        "0": 320
+      },
+      "requests": 660,
+      "repeat_requests": 40,
+      "checked_nodes": 200
+    }
+  },
+  "by_split": {
+    "development": {
+      "rows": 120,
+      "slots": {
+        "B": 29,
+        "D": 31,
+        "A": 31,
+        "C": 29
+      },
+      "levels": {
+        "1": 40,
+        "2": 40,
+        "3": 40
+      },
+      "noise": {
+        "0": 40,
+        "1": 40,
+        "2": 40
+      },
+      "depths": {
+        "3": 76,
+        "4": 18,
+        "5": 12,
+        "6": 4,
+        "2": 10
+      },
+      "splits": {
+        "development": 120
+      },
+      "state_tokens": {
+        "min": 188,
+        "p50": 393,
+        "p95": 615,
+        "max": 812,
+        "mean": 407.68
+      },
+      "schema_tokens": {
+        "min": 108,
+        "p50": 225,
+        "p95": 834,
+        "max": 1099,
+        "mean": 354.73
+      },
+      "total_tokens": {
+        "min": 350,
+        "p50": 744,
+        "p95": 1340,
+        "max": 1725,
+        "mean": 814.53
+      },
+      "conditions": {
+        "S0": 120,
+        "S1": 240,
+        "S9": 1860,
+        "S2": 220,
+        "S3": 240,
+        "S4": 240,
+        "S5": 240,
+        "S6": 220,
+        "S7": 220,
+        "S8": 240
+      },
+      "unavailable": {
+        "S2": 10,
+        "S6": 10,
+        "S7": 10
+      },
+      "order": {
+        "solo": 120,
+        "first": 1860,
+        "last": 1860
+      },
+      "roles": {
+        "anchor": 120,
+        "shared-input sibling": 120,
+        "independent branch": 120,
+        "paraphrase": 120,
+        "distant ancestor": 284,
+        "immediate ancestor": 252,
+        "computationally irrelevant node": 2158
+      },
+      "paired_controls": 1860,
+      "exact": 1860,
+      "delta_tokens": {
+        "0": 1860
+      },
+      "requests": 3840,
+      "repeat_requests": 266,
+      "checked_nodes": 1552
+    }
+  },
+  "by_generator": {
+    "A01": {
+      "rows": 10,
+      "slots": {
+        "B": 2,
+        "D": 3,
+        "A": 2,
+        "C": 3
+      },
+      "levels": {
+        "1": 4,
+        "2": 3,
+        "3": 3
+      },
+      "noise": {
+        "0": 4,
+        "1": 3,
+        "2": 3
+      },
+      "depths": {
+        "3": 4,
+        "4": 3,
+        "5": 3
+      },
+      "splits": {
+        "development": 10
+      },
+      "state_tokens": {
+        "min": 188,
+        "p50": 238,
+        "p95": 339,
+        "max": 339,
+        "mean": 252.5
+      },
+      "schema_tokens": {
+        "min": 108,
+        "p50": 217,
+        "p95": 850,
+        "max": 850,
+        "mean": 357.76
+      },
+      "total_tokens": {
+        "min": 350,
+        "p50": 581,
+        "p95": 1222,
+        "max": 1243,
+        "mean": 664.26
+      },
+      "conditions": {
+        "S0": 10,
+        "S1": 20,
+        "S9": 160,
+        "S2": 20,
+        "S3": 20,
+        "S4": 20,
+        "S5": 20,
+        "S6": 20,
+        "S7": 20,
+        "S8": 20
+      },
+      "unavailable": {},
+      "order": {
+        "solo": 10,
+        "first": 160,
+        "last": 160
+      },
+      "roles": {
+        "anchor": 10,
+        "shared-input sibling": 10,
+        "independent branch": 10,
+        "paraphrase": 10,
+        "distant ancestor": 28,
+        "immediate ancestor": 20,
+        "computationally irrelevant node": 194
+      },
+      "paired_controls": 160,
+      "exact": 160,
+      "delta_tokens": {
+        "0": 160
+      },
+      "requests": 330,
+      "repeat_requests": 32,
+      "checked_nodes": 136,
+      "meanings": {
+        "0": 4,
+        "2": 3,
+        "1": 1,
+        "3": 2
+      }
+    },
+    "A02": {
+      "rows": 10,
+      "slots": {
+        "D": 3,
+        "B": 2,
+        "C": 2,
+        "A": 3
+      },
+      "levels": {
+        "2": 4,
+        "3": 3,
+        "1": 3
+      },
+      "noise": {
+        "1": 4,
+        "2": 3,
+        "0": 3
+      },
+      "depths": {
+        "4": 4,
+        "5": 3,
+        "3": 3
+      },
+      "splits": {
+        "development": 10
+      },
+      "state_tokens": {
+        "min": 234,
+        "p50": 288,
+        "p95": 348,
+        "max": 348,
+        "mean": 289.8
+      },
+      "schema_tokens": {
+        "min": 114,
+        "p50": 221,
+        "p95": 954,
+        "max": 954,
+        "mean": 407.94
+      },
+      "total_tokens": {
+        "min": 402,
+        "p50": 585,
+        "p95": 1336,
+        "max": 1356,
+        "mean": 751.74
+      },
+      "conditions": {
+        "S0": 10,
+        "S1": 20,
+        "S9": 160,
+        "S2": 20,
+        "S3": 20,
+        "S4": 20,
+        "S5": 20,
+        "S6": 20,
+        "S7": 20,
+        "S8": 20
+      },
+      "unavailable": {},
+      "order": {
+        "solo": 10,
+        "first": 160,
+        "last": 160
+      },
+      "roles": {
+        "anchor": 10,
+        "shared-input sibling": 10,
+        "independent branch": 10,
+        "paraphrase": 10,
+        "distant ancestor": 40,
+        "immediate ancestor": 20,
+        "computationally irrelevant node": 230
+      },
+      "paired_controls": 160,
+      "exact": 160,
+      "delta_tokens": {
+        "0": 160
+      },
+      "requests": 330,
+      "repeat_requests": 40,
+      "checked_nodes": 160,
+      "meanings": {
+        "bottom left": 1,
+        "bottom right": 2,
+        "top right": 2,
+        "top left": 5
+      }
+    },
+    "B01": {
+      "rows": 10,
+      "slots": {
+        "D": 3,
+        "B": 2,
+        "C": 2,
+        "A": 3
+      },
+      "levels": {
+        "2": 4,
+        "3": 3,
+        "1": 3
+      },
+      "noise": {
+        "1": 4,
+        "2": 3,
+        "0": 3
+      },
+      "depths": {
+        "4": 4,
+        "5": 3,
+        "3": 3
+      },
+      "splits": {
+        "development": 10
+      },
+      "state_tokens": {
+        "min": 293,
+        "p50": 405,
+        "p95": 541,
+        "max": 541,
+        "mean": 412.2
+      },
+      "schema_tokens": {
+        "min": 115,
+        "p50": 223,
+        "p95": 543,
+        "max": 543,
+        "mean": 296.94
+      },
+      "total_tokens": {
+        "min": 462,
+        "p50": 705,
+        "p95": 1114,
+        "max": 1138,
+        "mean": 763.14
+      },
+      "conditions": {
+        "S0": 10,
+        "S1": 20,
+        "S9": 160,
+        "S2": 20,
+        "S3": 20,
+        "S4": 20,
+        "S5": 20,
+        "S6": 20,
+        "S7": 20,
+        "S8": 20
+      },
+      "unavailable": {},
+      "order": {
+        "solo": 10,
+        "first": 160,
+        "last": 160
+      },
+      "roles": {
+        "anchor": 10,
+        "shared-input sibling": 10,
+        "independent branch": 10,
+        "paraphrase": 10,
+        "distant ancestor": 20,
+        "immediate ancestor": 10,
+        "computationally irrelevant node": 140
+      },
+      "paired_controls": 160,
+      "exact": 160,
+      "delta_tokens": {
+        "0": 160
+      },
+      "requests": 330,
+      "repeat_requests": 36,
+      "checked_nodes": 100,
+      "meanings": {
+        "C": 4,
+        "A": 3,
+        "B": 2,
+        "empty": 1
+      }
+    },
+    "B02": {
+      "rows": 10,
+      "slots": {
+        "B": 3,
+        "A": 3,
+        "C": 2,
+        "D": 2
+      },
+      "levels": {
+        "3": 4,
+        "1": 3,
+        "2": 3
+      },
+      "noise": {
+        "2": 4,
+        "0": 3,
+        "1": 3
+      },
+      "depths": {
+        "6": 4,
+        "4": 3,
+        "5": 3
+      },
+      "splits": {
+        "development": 10
+      },
+      "state_tokens": {
+        "min": 295,
+        "p50": 457,
+        "p95": 572,
+        "max": 572,
+        "mean": 472.4
+      },
+      "schema_tokens": {
+        "min": 111,
+        "p50": 222,
+        "p95": 1099,
+        "max": 1099,
+        "mean": 464.07
+      },
+      "total_tokens": {
+        "min": 460,
+        "p50": 802,
+        "p95": 1686,
+        "max": 1725,
+        "mean": 990.47
+      },
+      "conditions": {
+        "S0": 10,
+        "S1": 20,
+        "S9": 160,
+        "S2": 20,
+        "S3": 20,
+        "S4": 20,
+        "S5": 20,
+        "S6": 20,
+        "S7": 20,
+        "S8": 20
+      },
+      "unavailable": {},
+      "order": {
+        "solo": 10,
+        "first": 160,
+        "last": 160
+      },
+      "roles": {
+        "anchor": 10,
+        "shared-input sibling": 10,
+        "independent branch": 10,
+        "paraphrase": 10,
+        "distant ancestor": 52,
+        "immediate ancestor": 20,
+        "computationally irrelevant node": 266
+      },
+      "paired_controls": 160,
+      "exact": 160,
+      "delta_tokens": {
+        "0": 160
+      },
+      "requests": 330,
+      "repeat_requests": 26,
+      "checked_nodes": 184,
+      "meanings": {
+        "3": 5,
+        "0": 3,
+        "2": 1,
+        "1": 1
+      }
+    },
+    "C01": {
+      "rows": 10,
+      "slots": {
+        "C": 2,
+        "D": 2,
+        "A": 3,
+        "B": 3
+      },
+      "levels": {
+        "3": 4,
+        "1": 3,
+        "2": 3
+      },
+      "noise": {
+        "2": 4,
+        "0": 3,
+        "1": 3
+      },
+      "depths": {
+        "4": 4,
+        "3": 6
+      },
+      "splits": {
+        "development": 10
+      },
+      "state_tokens": {
+        "min": 273,
+        "p50": 342,
+        "p95": 393,
+        "max": 393,
+        "mean": 342.2
+      },
+      "schema_tokens": {
+        "min": 108,
+        "p50": 214,
+        "p95": 834,
+        "max": 834,
+        "mean": 389.54
+      },
+      "total_tokens": {
+        "min": 435,
+        "p50": 642,
+        "p95": 1280,
+        "max": 1281,
+        "mean": 785.74
+      },
+      "conditions": {
+        "S0": 10,
+        "S1": 20,
+        "S9": 160,
+        "S2": 20,
+        "S3": 20,
+        "S4": 20,
+        "S5": 20,
+        "S6": 20,
+        "S7": 20,
+        "S8": 20
+      },
+      "unavailable": {},
+      "order": {
+        "solo": 10,
+        "first": 160,
+        "last": 160
+      },
+      "roles": {
+        "anchor": 10,
+        "shared-input sibling": 10,
+        "independent branch": 10,
+        "paraphrase": 10,
+        "distant ancestor": 35,
+        "immediate ancestor": 23,
+        "computationally irrelevant node": 224
+      },
+      "paired_controls": 160,
+      "exact": 160,
+      "delta_tokens": {
+        "0": 160
+      },
+      "requests": 330,
+      "repeat_requests": 20,
+      "checked_nodes": 156,
+      "meanings": {
+        "1": 2,
+        "2": 2,
+        "3": 5,
+        "0": 1
+      }
+    },
+    "C02": {
+      "rows": 10,
+      "slots": {
+        "C": 3,
+        "A": 2,
+        "B": 3,
+        "D": 2
+      },
+      "levels": {
+        "1": 4,
+        "2": 3,
+        "3": 3
+      },
+      "noise": {
+        "0": 4,
+        "1": 3,
+        "2": 3
+      },
+      "depths": {
+        "3": 10
+      },
+      "splits": {
+        "development": 10
+      },
+      "state_tokens": {
+        "min": 283,
+        "p50": 338,
+        "p95": 494,
+        "max": 494,
+        "mean": 367.6
+      },
+      "schema_tokens": {
+        "min": 114,
+        "p50": 224,
+        "p95": 988,
+        "max": 988,
+        "mean": 410.29
+      },
+      "total_tokens": {
+        "min": 451,
+        "p50": 696,
+        "p95": 1483,
+        "max": 1536,
+        "mean": 831.89
+      },
+      "conditions": {
+        "S0": 10,
+        "S1": 20,
+        "S9": 160,
+        "S2": 20,
+        "S3": 20,
+        "S4": 20,
+        "S5": 20,
+        "S6": 20,
+        "S7": 20,
+        "S8": 20
+      },
+      "unavailable": {},
+      "order": {
+        "solo": 10,
+        "first": 160,
+        "last": 160
+      },
+      "roles": {
+        "anchor": 10,
+        "shared-input sibling": 10,
+        "independent branch": 10,
+        "paraphrase": 10,
+        "distant ancestor": 29,
+        "immediate ancestor": 29,
+        "computationally irrelevant node": 224
+      },
+      "paired_controls": 160,
+      "exact": 160,
+      "delta_tokens": {
+        "0": 160
+      },
+      "requests": 330,
+      "repeat_requests": 20,
+      "checked_nodes": 156,
+      "meanings": {
+        "3": 3,
+        "2": 5,
+        "1": 1,
+        "0": 1
+      }
+    },
+    "D01": {
+      "rows": 10,
+      "slots": {
+        "C": 3,
+        "A": 2,
+        "B": 3,
+        "D": 2
+      },
+      "levels": {
+        "1": 4,
+        "2": 3,
+        "3": 3
+      },
+      "noise": {
+        "0": 4,
+        "1": 3,
+        "2": 3
+      },
+      "depths": {
+        "3": 10
+      },
+      "splits": {
+        "development": 10
+      },
+      "state_tokens": {
+        "min": 486,
+        "p50": 615,
+        "p95": 812,
+        "max": 812,
+        "mean": 636.1
+      },
+      "schema_tokens": {
+        "min": 111,
+        "p50": 224,
+        "p95": 671,
+        "max": 671,
+        "mean": 380.84
+      },
+      "total_tokens": {
+        "min": 651,
+        "p50": 992,
+        "p95": 1448,
+        "max": 1537,
+        "mean": 1070.94
+      },
+      "conditions": {
+        "S0": 10,
+        "S1": 20,
+        "S9": 160,
+        "S2": 20,
+        "S3": 20,
+        "S4": 20,
+        "S5": 20,
+        "S6": 20,
+        "S7": 20,
+        "S8": 20
+      },
+      "unavailable": {},
+      "order": {
+        "solo": 10,
+        "first": 160,
+        "last": 160
+      },
+      "roles": {
+        "anchor": 10,
+        "shared-input sibling": 10,
+        "independent branch": 10,
+        "paraphrase": 10,
+        "distant ancestor": 30,
+        "immediate ancestor": 20,
+        "computationally irrelevant node": 200
+      },
+      "paired_controls": 160,
+      "exact": 160,
+      "delta_tokens": {
+        "0": 160
+      },
+      "requests": 330,
+      "repeat_requests": 24,
+      "checked_nodes": 140,
+      "meanings": {
+        "collection": 4,
+        "distribution": 3,
+        "fee-bearing": 1,
+        "rebalance": 2
+      }
+    },
+    "D02": {
+      "rows": 10,
+      "slots": {
+        "B": 2,
+        "D": 3,
+        "A": 2,
+        "C": 3
+      },
+      "levels": {
+        "2": 4,
+        "3": 3,
+        "1": 3
+      },
+      "noise": {
+        "1": 4,
+        "2": 3,
+        "0": 3
+      },
+      "depths": {
+        "2": 10
+      },
+      "splits": {
+        "development": 10
+      },
+      "state_tokens": {
+        "min": 310,
+        "p50": 472,
+        "p95": 615,
+        "max": 615,
+        "mean": 467.5
+      },
+      "schema_tokens": {
+        "min": 109,
+        "p50": 218,
+        "p95": 327,
+        "max": 327,
+        "mean": 233.38
+      },
+      "total_tokens": {
+        "min": 473,
+        "p50": 752,
+        "p95": 952,
+        "max": 996,
+        "mean": 754.88
+      },
+      "conditions": {
+        "S0": 10,
+        "S1": 20,
+        "S9": 100,
+        "S3": 20,
+        "S4": 20,
+        "S5": 20,
+        "S8": 20
+      },
+      "unavailable": {
+        "S2": 10,
+        "S6": 10,
+        "S7": 10
+      },
+      "order": {
+        "solo": 10,
+        "first": 100,
+        "last": 100
+      },
+      "roles": {
+        "anchor": 10,
+        "shared-input sibling": 10,
+        "independent branch": 10,
+        "paraphrase": 10,
+        "immediate ancestor": 20,
+        "computationally irrelevant node": 60
+      },
+      "paired_controls": 100,
+      "exact": 100,
+      "delta_tokens": {
+        "0": 100
+      },
+      "requests": 210,
+      "repeat_requests": 0,
+      "checked_nodes": 80,
+      "meanings": {
+        "withdrawal": 2,
+        "deposit": 3,
+        "swap": 1,
+        "transfer": 4
+      }
+    },
+    "E01": {
+      "rows": 10,
+      "slots": {
+        "D": 3,
+        "B": 2,
+        "C": 3,
+        "A": 2
+      },
+      "levels": {
+        "2": 4,
+        "3": 3,
+        "1": 3
+      },
+      "noise": {
+        "1": 4,
+        "2": 3,
+        "0": 3
+      },
+      "depths": {
+        "3": 10
+      },
+      "splits": {
+        "development": 10
+      },
+      "state_tokens": {
+        "min": 301,
+        "p50": 442,
+        "p95": 584,
+        "max": 584,
+        "mean": 443.1
+      },
+      "schema_tokens": {
+        "min": 116,
+        "p50": 225,
+        "p95": 532,
+        "max": 532,
+        "mean": 332.24
+      },
+      "total_tokens": {
+        "min": 471,
+        "p50": 777,
+        "p95": 1123,
+        "max": 1170,
+        "mean": 829.34
+      },
+      "conditions": {
+        "S0": 10,
+        "S1": 20,
+        "S9": 160,
+        "S2": 20,
+        "S3": 20,
+        "S4": 20,
+        "S5": 20,
+        "S6": 20,
+        "S7": 20,
+        "S8": 20
+      },
+      "unavailable": {},
+      "order": {
+        "solo": 10,
+        "first": 160,
+        "last": 160
+      },
+      "roles": {
+        "anchor": 10,
+        "shared-input sibling": 10,
+        "independent branch": 10,
+        "paraphrase": 10,
+        "distant ancestor": 20,
+        "immediate ancestor": 20,
+        "computationally irrelevant node": 170
+      },
+      "paired_controls": 160,
+      "exact": 160,
+      "delta_tokens": {
+        "0": 160
+      },
+      "requests": 330,
+      "repeat_requests": 20,
+      "checked_nodes": 120,
+      "meanings": {
+        "neither": 3,
+        "S1": 2,
+        "S2": 3,
+        "S1 and S2": 2
+      }
+    },
+    "E02": {
+      "rows": 10,
+      "slots": {
+        "C": 2,
+        "B": 2,
+        "D": 3,
+        "A": 3
+      },
+      "levels": {
+        "3": 4,
+        "1": 3,
+        "2": 3
+      },
+      "noise": {
+        "2": 4,
+        "0": 3,
+        "1": 3
+      },
+      "depths": {
+        "3": 10
+      },
+      "splits": {
+        "development": 10
+      },
+      "state_tokens": {
+        "min": 302,
+        "p50": 380,
+        "p95": 459,
+        "max": 459,
+        "mean": 388.1
+      },
+      "schema_tokens": {
+        "min": 124,
+        "p50": 243,
+        "p95": 562,
+        "max": 562,
+        "mean": 351.18
+      },
+      "total_tokens": {
+        "min": 480,
+        "p50": 731,
+        "p95": 1074,
+        "max": 1075,
+        "mean": 793.28
+      },
+      "conditions": {
+        "S0": 10,
+        "S1": 20,
+        "S9": 160,
+        "S2": 20,
+        "S3": 20,
+        "S4": 20,
+        "S5": 20,
+        "S6": 20,
+        "S7": 20,
+        "S8": 20
+      },
+      "unavailable": {},
+      "order": {
+        "solo": 10,
+        "first": 160,
+        "last": 160
+      },
+      "roles": {
+        "anchor": 10,
+        "shared-input sibling": 10,
+        "independent branch": 10,
+        "paraphrase": 10,
+        "distant ancestor": 10,
+        "immediate ancestor": 30,
+        "computationally irrelevant node": 170
+      },
+      "paired_controls": 160,
+      "exact": 160,
+      "delta_tokens": {
+        "0": 160
+      },
+      "requests": 330,
+      "repeat_requests": 8,
+      "checked_nodes": 120,
+      "meanings": {
+        "no proof contains it": 5,
+        "every proof": 2,
+        "some but not every proof": 2,
+        "no proof exists": 1
+      }
+    },
+    "F01": {
+      "rows": 10,
+      "slots": {
+        "A": 3,
+        "D": 3,
+        "B": 2,
+        "C": 2
+      },
+      "levels": {
+        "3": 4,
+        "1": 3,
+        "2": 3
+      },
+      "noise": {
+        "2": 4,
+        "0": 3,
+        "1": 3
+      },
+      "depths": {
+        "3": 10
+      },
+      "splits": {
+        "development": 10
+      },
+      "state_tokens": {
+        "min": 361,
+        "p50": 418,
+        "p95": 472,
+        "max": 472,
+        "mean": 422.0
+      },
+      "schema_tokens": {
+        "min": 114,
+        "p50": 222,
+        "p95": 427,
+        "max": 427,
+        "mean": 293.15
+      },
+      "total_tokens": {
+        "min": 529,
+        "p50": 743,
+        "p95": 951,
+        "max": 953,
+        "mean": 769.15
+      },
+      "conditions": {
+        "S0": 10,
+        "S1": 20,
+        "S9": 160,
+        "S2": 20,
+        "S3": 20,
+        "S4": 20,
+        "S5": 20,
+        "S6": 20,
+        "S7": 20,
+        "S8": 20
+      },
+      "unavailable": {},
+      "order": {
+        "solo": 10,
+        "first": 160,
+        "last": 160
+      },
+      "roles": {
+        "anchor": 10,
+        "shared-input sibling": 10,
+        "independent branch": 10,
+        "paraphrase": 10,
+        "distant ancestor": 10,
+        "immediate ancestor": 20,
+        "computationally irrelevant node": 140
+      },
+      "paired_controls": 160,
+      "exact": 160,
+      "delta_tokens": {
+        "0": 160
+      },
+      "requests": 330,
+      "repeat_requests": 12,
+      "checked_nodes": 100,
+      "meanings": {
+        "insufficient": 2,
+        "negative alone": 5,
+        "negative override": 1,
+        "affirmed": 2
+      }
+    },
+    "F02": {
+      "rows": 10,
+      "slots": {
+        "D": 2,
+        "C": 2,
+        "B": 3,
+        "A": 3
+      },
+      "levels": {
+        "1": 4,
+        "2": 3,
+        "3": 3
+      },
+      "noise": {
+        "0": 4,
+        "1": 3,
+        "2": 3
+      },
+      "depths": {
+        "3": 10
+      },
+      "splits": {
+        "development": 10
+      },
+      "state_tokens": {
+        "min": 306,
+        "p50": 379,
+        "p95": 508,
+        "max": 508,
+        "mean": 398.6
+      },
+      "schema_tokens": {
+        "min": 112,
+        "p50": 221,
+        "p95": 436,
+        "max": 436,
+        "mean": 295.27
+      },
+      "total_tokens": {
+        "min": 472,
+        "p50": 727,
+        "p95": 974,
+        "max": 998,
+        "mean": 747.87
+      },
+      "conditions": {
+        "S0": 10,
+        "S1": 20,
+        "S9": 160,
+        "S2": 20,
+        "S3": 20,
+        "S4": 20,
+        "S5": 20,
+        "S6": 20,
+        "S7": 20,
+        "S8": 20
+      },
+      "unavailable": {},
+      "order": {
+        "solo": 10,
+        "first": 160,
+        "last": 160
+      },
+      "roles": {
+        "anchor": 10,
+        "shared-input sibling": 10,
+        "independent branch": 10,
+        "paraphrase": 10,
+        "distant ancestor": 10,
+        "immediate ancestor": 20,
+        "computationally irrelevant node": 140
+      },
+      "paired_controls": 160,
+      "exact": 160,
+      "delta_tokens": {
+        "0": 160
+      },
+      "requests": 330,
+      "repeat_requests": 28,
+      "checked_nodes": 100,
+      "meanings": {
+        "negative": 5,
+        "positive report": 1,
+        "positive assertion": 3,
+        "insufficient": 1
+      }
+    }
+  },
+  "controls": {
+    "counterfactual": 24,
+    "naming": 20
+  },
+  "supplemental": {
+    "rows": 44,
+    "slots": {
+      "A": 12,
+      "C": 12,
+      "B": 12,
+      "D": 8
+    },
+    "levels": {
+      "1": 15,
+      "2": 15,
+      "3": 14
+    },
+    "noise": {
+      "0": 15,
+      "1": 15,
+      "2": 14
+    },
+    "depths": {
+      "3": 24,
+      "4": 5,
+      "5": 2,
+      "6": 1,
+      "2": 12
+    },
+    "splits": {
+      "development": 44
+    },
+    "state_tokens": {
+      "min": 188,
+      "p50": 469,
+      "p95": 735,
+      "max": 785,
+      "mean": 474.14
+    },
+    "schema_tokens": {
+      "min": 108,
+      "p50": 223,
+      "p95": 671,
+      "max": 1099,
+      "mean": 340.54
+    },
+    "total_tokens": {
+      "min": 350,
+      "p50": 811,
+      "p95": 1365,
+      "max": 1686,
+      "mean": 868.67
+    },
+    "conditions": {
+      "S0": 44,
+      "S1": 88,
+      "S9": 632,
+      "S2": 64,
+      "S3": 88,
+      "S4": 88,
+      "S5": 88,
+      "S6": 64,
+      "S7": 64,
+      "S8": 88
+    },
+    "unavailable": {
+      "S2": 12,
+      "S6": 12,
+      "S7": 12
+    },
+    "order": {
+      "solo": 44,
+      "first": 632,
+      "last": 632
+    },
+    "roles": {
+      "anchor": 44,
+      "shared-input sibling": 44,
+      "independent branch": 44,
+      "paraphrase": 44,
+      "distant ancestor": 87,
+      "immediate ancestor": 89,
+      "computationally irrelevant node": 688
+    },
+    "paired_controls": 632,
+    "exact": 632,
+    "delta_tokens": {
+      "0": 632
+    },
+    "requests": 1308,
+    "repeat_requests": 82,
+    "checked_nodes": 528
+  }
+}
