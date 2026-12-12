@@ -1,0 +1,32 @@
+{
+  "blocks": [
+    {
+      "block": "pilot",
+      "warm": 4,
+      "repeated_bodies": 6,
+      "test": 277,
+      "sentinel": 2,
+      "max_repeat_deviation": 0.0
+    },
+    {
+      "block": "dev",
+      "warm": 4,
+      "repeated_bodies": 26,
+      "test": 2220,
+      "sentinel": 22,
+      "max_repeat_deviation": 0.0
+    },
+    {
+      "block": "core",
+      "warm": 8,
+      "repeated_bodies": 42,
+      "test": 3600,
+      "sentinel": 34,
+      "invalid_attempts": 1,
+      "max_repeat_deviation": 0.0
+    }
+  ],
+  "alias_cells": 6098,
+  "requests": 6097,
+  "b2_primaries": 0
+}

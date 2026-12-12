@@ -1,0 +1,15 @@
+{
+  "blocks": [
+    {
+      "block": "pilot",
+      "warm": 4,
+      "repeated_bodies": 6,
+      "test": 277,
+      "sentinel": 2,
+      "max_repeat_deviation": 0.0
+    }
+  ],
+  "alias_cells": 278,
+  "requests": 277,
+  "b2_primaries": 0
+}
