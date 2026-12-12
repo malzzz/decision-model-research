@@ -1,0 +1,10 @@
+{
+  "block": "pilot",
+  "aliases": 278,
+  "jobs": 277,
+  "manifest": "8c3157ff41f3e8dfc0cce7388a7f8d953011b32a52769df22113d0b600c84574",
+  "projection": "3e8f9843e6dae64bc606eb3a9b691893183e493bab5b0e87b7202e4fd6b94218",
+  "n_tokens": 172293,
+  "max_tokens": 3012,
+  "max_questions": 23
+}

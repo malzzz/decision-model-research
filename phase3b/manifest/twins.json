@@ -1,0 +1,10 @@
+{
+  "block": "twins",
+  "aliases": 2876,
+  "jobs": 2592,
+  "manifest": "3477911e104a7911c9462b4e60a5fa047c5be02d08120796bded93a701895f68",
+  "projection": "ab7064d12c779c51092c3fdbd2fd232afa53b6a8252efaadfb5b4940d396be8d",
+  "n_tokens": 1755274,
+  "max_tokens": 2177,
+  "max_questions": 2
+}

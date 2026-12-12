@@ -1,0 +1,26 @@
+{
+  "four": {
+    "block": "four",
+    "warm": 2,
+    "repeated_bodies": 3,
+    "test": 7,
+    "negative": 1,
+    "max_repeat_deviation": 0.0
+  },
+  "pairs": {
+    "block": "pairs",
+    "warm": 4,
+    "repeated_bodies": 12,
+    "test": 14,
+    "negative": 2,
+    "max_repeat_deviation": 0.0
+  },
+  "cross": {
+    "fa241583d21376036cd8eb8cdf4544f116b93fdfb339f6187c8e36d84ff5a8f2": 0.0,
+    "0ae8b703d4fbe1fff56751319c507e5f95d380424b2110df4747667d4cf8adb4": 0.0,
+    "82855f12486b316f37067235c8a65a4216301cfa53a12157b80417b04b749ec9": 0.0,
+    "b82c548754c41f2b3720df8806884832da1afde1ab1d04a906f3cbaf2ef535c6": 0.0,
+    "ae77a67dd674d0997c89446a159075ac4b23afc73aaa45aa82fe0f7eba7c7e83": 0.0,
+    "0a5e0d1d89a3b7523a2918a71586125b6f513f2dd820f533d5ab4283c16520b4": 0.0
+  }
+}

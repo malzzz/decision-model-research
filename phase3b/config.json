@@ -1,0 +1,19 @@
+{
+  "source_commit": "ade4eede0c028b21368e074ebd8fb082546f3e01",
+  "corpus_version": "1.0.0",
+  "hardware": {"system": "Intel Mac Pro 2019", "memory_bytes":188978561024, "devices":"4 AMD Radeon Pro Vega II, 32 GB each", "metal_device_lists":["0,1","2,3"]},
+  "checkpoint": {"file":"Clef-2-Q8_0.gguf","sha256":"8e078afd7cf9e18c4b646e3934777f781a4ef24825369b18871a4c95e94bb36b","source":"Cloudflare/clef-2","revision":"0fe0dd34811ce7402715d7f37ea48ae3147394df","head":"Phase II E1 mixed"},
+  "engine":{"llama_cpp":"1579b02545274244eb159d204218d8dfab37baf0","tosh":"0.89.0","sha256":"09dc9e3a9366ff0b30781e6fae097864273b19467f859df7e1148cb60df6889f","patches":["tosh-v1.1.1.patch","clef2.patch","phase2/instrument.patch","phase2/bounded.patch"],"context":4096,"batch":4096,"microbatch":4096,"parallel":1,"bounded":true,"trace":true,"max_fields":95,"max_options":192},
+  "encoder":{"file_sha256":"3f701277df6448ab0dcbd927488e1b87edaf3275ca2353d2a5938a8b9540145e","tokenizer_sha256":"acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e"},
+  "blocks":["four","pairs","pilot","dev","core","native","graph","twins","naming"],
+  "development_only":["four","pairs","pilot","dev"],
+  "port_base":19440,
+  "warm_per_replica":2,
+  "sentinel_interval_per_replica":100,
+  "graph_per_design":{"development":2,"new_instances":4,"new_structures":8},
+  "position_weights":{"first":0.5,"last":0.5},
+  "confirmatory":{"new_instances":480,"new_structures":240},
+  "primary":"S1c-S5c","direction":"NLL(S5 common) minus NLL(S1 common)",
+  "probability_floor":1e-12,"practical_margin_nats":0.02,"high_confidence":0.9,"ece_bins":10,
+  "bootstrap_draws":12000,"bootstrap_seed":202612125,"secondary_bonferroni":12
+}

@@ -1,0 +1,4 @@
+raw/**/rows.jsonl -text -diff
+raw/**/samples.jsonl -text -diff
+*.gz -text -diff
+preflight/fit.log -whitespace

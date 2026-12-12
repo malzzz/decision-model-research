@@ -1,0 +1,316 @@
+{
+  "uniform": {
+    "accuracy": 0.25,
+    "nll": 1.3862943611198906,
+    "brier": 0.75,
+    "p_gold": 0.25
+  },
+  "dev_counts": {
+    "A01": {
+      "0": 4,
+      "2": 3,
+      "1": 1,
+      "3": 2
+    },
+    "A02": {
+      "bottom left": 1,
+      "bottom right": 2,
+      "top right": 2,
+      "top left": 5
+    },
+    "A03": {
+      "ring": 5,
+      "diamond": 2,
+      "cross": 1,
+      "square": 2
+    },
+    "A04": {
+      "wave": 1,
+      "snow": 1,
+      "cloud": 6,
+      "flame": 2
+    },
+    "A05": {
+      "B": 3,
+      "A": 4,
+      "C": 1,
+      "D": 2
+    },
+    "A06": {
+      "0": 3,
+      "1": 4,
+      "3": 1,
+      "2": 2
+    },
+    "A07": {
+      "2": 6,
+      "3": 2,
+      "4": 2
+    },
+    "A08": {
+      "C": 2,
+      "B": 5,
+      "A": 1,
+      "D": 2
+    },
+    "B01": {
+      "C": 4,
+      "A": 3,
+      "B": 2,
+      "empty": 1
+    },
+    "B02": {
+      "3": 5,
+      "0": 3,
+      "2": 1,
+      "1": 1
+    },
+    "B03": {
+      "1": 4,
+      "2": 6
+    },
+    "B04": {
+      "K": 2,
+      "J": 4,
+      "L": 2,
+      "M": 2
+    },
+    "B05": {
+      "0": 4,
+      "2": 3,
+      "1": 1,
+      "3": 2
+    },
+    "B06": {
+      "b": 4,
+      "a": 3,
+      "c": 3
+    },
+    "B07": {
+      "CONFLICT": 4,
+      "blue": 2,
+      "EMPTY": 1,
+      "red": 3
+    },
+    "B08": {
+      "gold": 2,
+      "blue": 4,
+      "WAIT": 2,
+      "MISS": 2
+    },
+    "C01": {
+      "1": 2,
+      "2": 2,
+      "3": 5,
+      "0": 1
+    },
+    "C02": {
+      "3": 3,
+      "2": 5,
+      "1": 1,
+      "0": 1
+    },
+    "C03": {
+      "0": 3,
+      "1": 2,
+      "3": 4,
+      "2": 1
+    },
+    "C04": {
+      "calibrated": 3,
+      "interpolated": 3,
+      "primary": 2,
+      "imputed": 2
+    },
+    "C05": {
+      "more pooled": 5,
+      "neither": 3,
+      "more FIFO": 2
+    },
+    "C06": {
+      "D": 3,
+      "C": 1,
+      "A": 4,
+      "B": 2
+    },
+    "C07": {
+      "risk": 3,
+      "claim": 4,
+      "origin": 2,
+      "custody": 1
+    },
+    "C08": {
+      "5": 2,
+      "7": 7,
+      "3": 1
+    },
+    "D01": {
+      "collection": 4,
+      "distribution": 3,
+      "fee-bearing": 1,
+      "rebalance": 2
+    },
+    "D02": {
+      "withdrawal": 2,
+      "deposit": 3,
+      "swap": 1,
+      "transfer": 4
+    },
+    "D03": {
+      "escalated": 3,
+      "open": 2,
+      "finalized": 4,
+      "awaiting": 1
+    },
+    "D04": {
+      "funding": 4,
+      "transit": 3,
+      "rebalance": 3
+    },
+    "D05": {
+      "route": 4,
+      "redeem": 2,
+      "stake": 4
+    },
+    "D06": {
+      "insufficient": 6,
+      "order failure": 2,
+      "round trip": 1,
+      "equivalent to a single net exchange": 1
+    },
+    "D07": {
+      "neither": 3,
+      "both": 1,
+      "unsupported books only": 4,
+      "unbooked movement only": 2
+    },
+    "D08": {
+      "1": 2,
+      "2": 4,
+      "4": 3,
+      "3": 1
+    },
+    "E01": {
+      "neither": 3,
+      "S1": 2,
+      "S2": 3,
+      "S1 and S2": 2
+    },
+    "E02": {
+      "no proof contains it": 5,
+      "every proof": 2,
+      "some but not every proof": 2,
+      "no proof exists": 1
+    },
+    "E03": {
+      "Ada": 3,
+      "Dev": 3,
+      "Bea": 3,
+      "Cal": 1
+    },
+    "E04": {
+      "1": 3,
+      "3": 5,
+      "2": 1,
+      "none": 1
+    },
+    "E05": {
+      "neither": 3,
+      "Lake": 2,
+      "Lake and Hill": 4,
+      "Hill": 1
+    },
+    "E06": {
+      "XIL": 2,
+      "XIM": 5,
+      "VIM": 3
+    },
+    "E07": {
+      "oak": 5,
+      "fir": 2,
+      "ash": 2,
+      "elm": 1
+    },
+    "E08": {
+      "0 now unknown": 4,
+      "1 still known": 3,
+      "1 now unknown": 1,
+      "0 still known": 2
+    },
+    "F01": {
+      "insufficient": 2,
+      "negative alone": 5,
+      "negative override": 1,
+      "affirmed": 2
+    },
+    "F02": {
+      "negative": 5,
+      "positive report": 1,
+      "positive assertion": 3,
+      "insufficient": 1
+    },
+    "F03": {
+      "accepted": 3,
+      "tied": 3,
+      "insufficient": 4
+    },
+    "F04": {
+      "insufficient": 2,
+      "tied": 1,
+      "eliminated": 5,
+      "accepted": 2
+    },
+    "F05": {
+      "X and Y": 3,
+      "Y": 2,
+      "X": 2,
+      "neither": 3
+    },
+    "F06": {
+      "inactive": 4,
+      "0": 4,
+      "1": 2
+    },
+    "F07": {
+      "true": 4,
+      "false": 3,
+      "conflict": 1,
+      "unknown": 2
+    },
+    "F08": {
+      "reject": 3,
+      "balanced": 2,
+      "accept": 3,
+      "insufficient": 2
+    }
+  },
+  "structure_fallback": {
+    "accuracy": 0.25,
+    "nll": 1.3862943611198906,
+    "brier": 0.75,
+    "p_gold": 0.25
+  },
+  "ablations": {
+    "S0.solo": {
+      "n": 36,
+      "accuracy": 0.2777777777777778,
+      "nll": 1.7023335074620967,
+      "brier": 0.8764455274851941,
+      "p_gold": 0.3308819911723967
+    },
+    "rules": {
+      "n": 36,
+      "accuracy": 0.25,
+      "nll": 1.5117649351084796,
+      "brier": 0.8075117484759625,
+      "p_gold": 0.24387658023303246
+    },
+    "empty": {
+      "n": 36,
+      "accuracy": 0.2222222222222222,
+      "nll": 1.6342902043735044,
+      "brier": 0.8787667866490952,
+      "p_gold": 0.22590048033178675
+    }
+  }
+}
