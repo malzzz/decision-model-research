@@ -1,0 +1,6 @@
+* text=auto eol=lf
+# Preserve exact checksums for generated CSV and engine patches.
+*.csv -text whitespace=cr-at-eol
+*.patch -text -whitespace
+LICENSE-* -text -whitespace
+results/*-server.log -whitespace

@@ -1,0 +1,14 @@
+general.architecture qwen4exp
+general.type model
+general.name Cloudflare Clef-2
+qwen4exp.block_count 40
+qwen4exp.embedding_length 2048
+qwen4exp.attention.head_count 16
+qwen4exp.attention.indexer.head_count 4
+qwen4exp.decision.type clef
+qwen4exp.decision.block_count 4
+qwen4exp.decision.head_count 16
+qwen4exp.attention.layer_norm_epsilon 9.999999747378752e-06
+tokenizer.ggml.pre qwen4
+tensors 1042 Counter({'Q8_0': 616, 'F32': 424, 'F16': 1, 'BF16': 1})
+head Counter({'F32': 100, 'Q8_0': 59, 'BF16': 1})

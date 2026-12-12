@@ -1,0 +1,115 @@
+diff --git a/src/models/models.h b/src/models/models.h
+index 194e630..37447ef 100644
+--- a/src/models/models.h
++++ b/src/models/models.h
+@@ -3158,6 +3158,7 @@ struct llama_model_clef_omni : public llama_model_qwen3vlmoe {
+ struct llama_model_qwen4exp : public llama_model_base {
+     llama_model_qwen4exp(const struct llama_model_params & params) : llama_model_base(params) {}
+ 
++    std::unique_ptr<llama_clef_head> clef_head;
+     class llm_graph_input_kpool;
+ 
+     void load_arch_hparams(llama_model_loader & ml) override;
+diff --git a/src/models/qwen4exp.cpp b/src/models/qwen4exp.cpp
+index ee2200f..4ecd54a 100644
+--- a/src/models/qwen4exp.cpp
++++ b/src/models/qwen4exp.cpp
+@@ -176,6 +176,12 @@ void llama_model_qwen4exp::load_arch_hparams(llama_model_loader & ml) {
+         case 48: type = LLM_TYPE_A3B; break;
+         default: type = LLM_TYPE_UNKNOWN;
+     }
++
++    std::string decision;
++    if (ml.get_key("qwen4exp.decision.type", decision, false) && decision == "clef") {
++        clef_head = std::make_unique<llama_clef_head>();
++        clef_head->load_hparams(ml, hparams);
++    }
+ }
+ 
+ void llama_model_qwen4exp::load_arch_tensors(llama_model_loader & ml) {
+@@ -198,9 +204,16 @@ void llama_model_qwen4exp::load_arch_tensors(llama_model_loader & ml) {
+     hc_head_down = create_tensor(tn(LLM_TENSOR_HC_HEAD_DOWN, "weight"), { hc_dim, hc_lr }, trunk_flags);
+     hc_head_up   = create_tensor(tn(LLM_TENSOR_HC_HEAD_UP,   "weight"), { hc_lr, hc_dim }, trunk_flags);
+ 
+-    output = create_tensor(tn(LLM_TENSOR_OUTPUT, "weight"), { n_embd, n_vocab }, TENSOR_NOT_REQUIRED);
+-    if (output == NULL && tok_embd != NULL) {
+-        output = create_tensor(tn(LLM_TENSOR_TOKEN_EMBD, "weight"), { n_embd, n_vocab }, TENSOR_DUPLICATED);
++    if (clef_head) {
++        // Clef uses output.weight for lexical row lookup, never for LM logits.
++        clef_head->load_tensors(ml, *this);
++        // A null output identifies an MTP-only file borrowing a target's weights.
++        output = clef_head->output_lexical;
++    } else {
++        output = create_tensor(tn(LLM_TENSOR_OUTPUT, "weight"), { n_embd, n_vocab }, TENSOR_NOT_REQUIRED);
++        if (output == NULL && tok_embd != NULL) {
++            output = create_tensor(tn(LLM_TENSOR_TOKEN_EMBD, "weight"), { n_embd, n_vocab }, TENSOR_DUPLICATED);
++        }
+     }
+ 
+     // flat [ple_head_dim, n_rows] gather target
+@@ -500,8 +513,9 @@ llama_model_qwen4exp::graph::graph(const llm_graph_params & params) :
+         inp_kpool = build_inp_kpool(mctx_hyb);
+     }
+ 
++    const auto & clef_head = static_cast<const llama_model_qwen4exp &>(model).clef_head;
+     ggml_tensor * inp_pos     = build_inp_pos();
+-    ggml_tensor * inp_out_ids = build_inp_out_ids();
++    ggml_tensor * inp_out_ids = clef_head ? nullptr : build_inp_out_ids();
+ 
+     // the wide residual starts as hc identical copies of the embedding
+     ggml_tensor * res_hc = ggml_repeat_4d(ctx0,
+@@ -570,9 +584,11 @@ llama_model_qwen4exp::graph::graph(const llm_graph_params & params) :
+     }
+ 
+     // the MTP head reads the hc-wide residual, before the final mixer
+-    res->t_h_nextn = ggml_reshape_2d(ctx0, res_hc, n_embd*hc, res_hc->ne[2]);
+-    cb(res->t_h_nextn, "h_nextn", -1);
+-    ggml_build_forward_expand(gf, res->t_h_nextn);
++    if (!clef_head) {
++        res->t_h_nextn = ggml_reshape_2d(ctx0, res_hc, n_embd*hc, res_hc->ne[2]);
++        cb(res->t_h_nextn, "h_nextn", -1);
++        ggml_build_forward_expand(gf, res->t_h_nextn);
++    }
+ 
+     if (crop_after_nextn(inp_out_ids)) {
+         res_hc = ggml_reshape_2d(ctx0, res_hc, n_embd*hc, res_hc->ne[2]);
+@@ -587,6 +603,10 @@ llama_model_qwen4exp::graph::graph(const llm_graph_params & params) :
+     ggml_tensor * cur = head_mix.cur;
+ 
+     cb(cur, "result_norm", -1);
++    if (clef_head) {
++        res->t_embd = clef_head->build(*this, cur);
++        return;
++    }
+     res->t_embd = cur;
+ 
+     cur = build_lora_mm(model.output, cur);
+diff --git a/tools/server/server-context.cpp b/tools/server/server-context.cpp
+index cf1e005..53809cf 100644
+--- a/tools/server/server-context.cpp
++++ b/tools/server/server-context.cpp
+@@ -587,8 +587,9 @@ struct server_slot {
+ 
+     bool can_split() const {
+         GGML_ASSERT(task);
+-        // a decision over a non-causal context reads the whole prompt in one batch
+-        if (task->type == SERVER_TASK_TYPE_DECISION && !llama_get_causal_attn(ctx_tgt)) {
++        // A joint head needs all state and schema rows, even on a causal backbone.
++        if (task->type == SERVER_TASK_TYPE_DECISION &&
++                (!task->decision.span.empty() || !llama_get_causal_attn(ctx_tgt))) {
+             return false;
+         }
+         // MTP supports splitting - uses task->need_embd() not need_embd()
+diff --git a/tools/server/server-decision.cpp b/tools/server/server-decision.cpp
+index bfe4b4a..54a8bca 100644
+--- a/tools/server/server-decision.cpp
++++ b/tools/server/server-decision.cpp
+@@ -1563,6 +1563,8 @@ void server_decision_context::fill_task_joint(
+         mtmd_context * mctx,
+         const mtmd_helper_init_opt & init_opt,
+         server_task & task) const {
++    // The joint schema head supports one complete sequence per batch.
++    task.decision.no_batching = true;
+     json inp_questions = json::array();
+     for (const auto & question : questions) {
+         json options = json::array();

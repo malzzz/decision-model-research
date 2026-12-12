@@ -1,0 +1,100 @@
+{
+  "clef": {
+    "fields": {
+      "choice": 28,
+      "noul": 33,
+      "score": 38
+    },
+    "categories": {
+      "inventory": 15,
+      "support": 24,
+      "returns": 22,
+      "scheduling": 15,
+      "entailment": 23
+    },
+    "correct": 99,
+    "perfect": 24,
+    "count": 40,
+    "median_ms": 2860.103102051653,
+    "mean_ms": 2804.8682185064536,
+    "p95_ms": 3114.3626398406923,
+    "min_tokens": 365,
+    "max_tokens": 406,
+    "mean_tokens": 387.225,
+    "records_s": 0.35652298863883297,
+    "decisions_s": 1.0695689659164989,
+    "input_tps": 138.0546142756721,
+    "mean_multiclass_brier": 0.2342041068617648,
+    "repeat_agreement": 15,
+    "repeat_fields": 15,
+    "solo_seconds": 26.416272721253335,
+    "joint_seconds": 13.739592375000939,
+    "solo_to_joint_ratio": 1.922638750864072,
+    "metal_model_gib": 25.490605468749997,
+    "mapped_model_gib": 1.258095703125
+  },
+  "clef-2": {
+    "fields": {
+      "choice": 31,
+      "noul": 37,
+      "score": 38
+    },
+    "categories": {
+      "inventory": 18,
+      "support": 24,
+      "returns": 23,
+      "scheduling": 18,
+      "entailment": 23
+    },
+    "correct": 106,
+    "perfect": 29,
+    "count": 40,
+    "median_ms": 836.5562424296513,
+    "mean_ms": 846.8078376434278,
+    "p95_ms": 989.687966182828,
+    "min_tokens": 365,
+    "max_tokens": 406,
+    "mean_tokens": 387.225,
+    "records_s": 1.1809054611290433,
+    "decisions_s": 3.5427163833871296,
+    "input_tps": 457.27611718569375,
+    "mean_multiclass_brier": 0.19705923240856144,
+    "repeat_agreement": 15,
+    "repeat_fields": 15,
+    "solo_seconds": 8.61584298685193,
+    "joint_seconds": 4.054182965075597,
+    "solo_to_joint_ratio": 2.1251736937065626,
+    "metal_model_gib": 34.33806640625,
+    "mapped_model_gib": 20.7693359375
+  },
+  "paired_delta_pp": {
+    "field": [
+      5.833333333333334,
+      -0.8333333333333334,
+      12.500000000000002
+    ],
+    "record": [
+      12.5,
+      0.0,
+      27.5
+    ]
+  },
+  "reference": {
+    "fields": 120,
+    "match": 119,
+    "median_max_abs_probability_diff": 0.002667962451013306,
+    "max_abs_probability_diff": 0.6885852133398984,
+    "correct": 105,
+    "perfect": 28,
+    "disagreements": [
+      {
+        "id": "scheduling-05",
+        "field": "noul",
+        "reference": "true",
+        "mac": "false",
+        "gold": "false"
+      }
+    ]
+  },
+  "pilot_check": 120
+}

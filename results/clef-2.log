@@ -1,0 +1,65 @@
+2026-12-11T22:01:03-08:00 ready 15.12
+2026-12-11T22:01:04-08:00 warmup invoice 260 720.86 {'status': 'overdue', 'large': 'true'}
+2026-12-11T22:01:05-08:00 warmup invoice 260 659.04 {'status': 'overdue', 'large': 'true'}
+2026-12-11T22:01:05-08:00 warmup invoice-reversed 258 656.24 {'status': 'paid', 'large': 'false'}
+2026-12-11T22:01:06-08:00 paired inventory-07 387 993.87 {'choice': 'split', 'noul': 'true', 'score': '2'}
+2026-12-11T22:01:07-08:00 paired support-08 367 829.13 {'choice': 'product', 'noul': 'true', 'score': '2'}
+2026-12-11T22:01:08-08:00 paired returns-08 398 989.69 {'choice': 'credit', 'noul': 'false', 'score': '1'}
+2026-12-11T22:01:09-08:00 paired scheduling-02 406 1033.65 {'choice': 'neither', 'noul': 'true', 'score': '0'}
+2026-12-11T22:01:10-08:00 paired entailment-03 372 767.9 {'choice': 'first', 'noul': 'true', 'score': '2'}
+2026-12-11T22:01:11-08:00 paired inventory-04 385 858.7 {'choice': 'split', 'noul': 'false', 'score': '0'}
+2026-12-11T22:01:12-08:00 paired returns-06 399 940.72 {'choice': 'decline', 'noul': 'true', 'score': '0'}
+2026-12-11T22:01:13-08:00 paired scheduling-05 406 851.76 {'choice': 'neither', 'noul': 'false', 'score': '1'}
+2026-12-11T22:01:14-08:00 paired support-03 368 823.11 {'choice': 'profile', 'noul': 'false', 'score': '0'}
+2026-12-11T22:01:14-08:00 paired entailment-04 383 816.25 {'choice': 'second', 'noul': 'false', 'score': '1'}
+2026-12-11T22:01:15-08:00 paired scheduling-06 406 922.16 {'choice': 'gold', 'noul': 'false', 'score': '1'}
+2026-12-11T22:01:16-08:00 paired entailment-05 374 794.87 {'choice': 'both', 'noul': 'true', 'score': '0'}
+2026-12-11T22:01:17-08:00 paired support-04 367 791.35 {'choice': 'product', 'noul': 'true', 'score': '1'}
+2026-12-11T22:01:18-08:00 paired inventory-06 386 892.52 {'choice': 'split', 'noul': 'true', 'score': '1'}
+2026-12-11T22:01:19-08:00 paired returns-02 402 821.42 {'choice': 'credit', 'noul': 'false', 'score': '1'}
+2026-12-11T22:01:19-08:00 paired scheduling-01 406 850.59 {'choice': 'both', 'noul': 'true', 'score': '1'}
+2026-12-11T22:01:20-08:00 paired support-01 365 813.38 {'choice': 'delivery', 'noul': 'true', 'score': '2'}
+2026-12-11T22:01:21-08:00 paired inventory-05 385 811.58 {'choice': 'east', 'noul': 'false', 'score': '2'}
+2026-12-11T22:01:22-08:00 paired returns-01 405 848.53 {'choice': 'exchange', 'noul': 'true', 'score': '0'}
+2026-12-11T22:01:23-08:00 paired entailment-02 373 788.12 {'choice': 'neither', 'noul': 'false', 'score': '1'}
+2026-12-11T22:01:24-08:00 paired scheduling-08 406 872.48 {'choice': 'blue', 'noul': 'true', 'score': '1'}
+2026-12-11T22:01:24-08:00 paired inventory-02 387 876.11 {'choice': 'east', 'noul': 'true', 'score': '2'}
+2026-12-11T22:01:25-08:00 paired returns-05 403 864.85 {'choice': 'exchange', 'noul': 'true', 'score': '2'}
+2026-12-11T22:01:26-08:00 paired support-07 370 792.46 {'choice': 'delivery', 'noul': 'false', 'score': '1'}
+2026-12-11T22:01:27-08:00 paired entailment-01 384 834.81 {'choice': 'both', 'noul': 'true', 'score': '0'}
+2026-12-11T22:01:28-08:00 paired entailment-08 375 765.57 {'choice': 'first', 'noul': 'false', 'score': '1'}
+2026-12-11T22:01:29-08:00 paired inventory-08 385 838.31 {'choice': 'split', 'noul': 'false', 'score': '1'}
+2026-12-11T22:01:29-08:00 paired scheduling-07 406 843.65 {'choice': 'both', 'noul': 'false', 'score': '0'}
+2026-12-11T22:01:30-08:00 paired support-02 367 792.92 {'choice': 'billing', 'noul': 'false', 'score': '1'}
+2026-12-11T22:01:31-08:00 paired returns-03 397 860.44 {'choice': 'refund', 'noul': 'false', 'score': '1'}
+2026-12-11T22:01:32-08:00 paired inventory-03 386 809.18 {'choice': 'split', 'noul': 'false', 'score': '1'}
+2026-12-11T22:01:33-08:00 paired support-05 369 819.49 {'choice': 'profile', 'noul': 'false', 'score': '2'}
+2026-12-11T22:01:34-08:00 paired scheduling-03 406 872.27 {'choice': 'neither', 'noul': 'false', 'score': '2'}
+2026-12-11T22:01:34-08:00 paired returns-07 398 890.99 {'choice': 'refund', 'noul': 'true', 'score': '0'}
+2026-12-11T22:01:35-08:00 paired entailment-06 373 789.53 {'choice': 'neither', 'noul': 'false', 'score': '2'}
+2026-12-11T22:01:36-08:00 paired scheduling-04 406 843.72 {'choice': 'neither', 'noul': 'false', 'score': '0'}
+2026-12-11T22:01:37-08:00 paired inventory-01 385 829.55 {'choice': 'east', 'noul': 'true', 'score': '0'}
+2026-12-11T22:01:38-08:00 paired support-06 366 798.58 {'choice': 'billing', 'noul': 'true', 'score': '0'}
+2026-12-11T22:01:39-08:00 paired entailment-07 375 787.1 {'choice': 'second', 'noul': 'true', 'score': '2'}
+2026-12-11T22:01:39-08:00 paired returns-04 405 851.0 {'choice': 'exchange', 'noul': 'false', 'score': '2'}
+2026-12-11T22:01:40-08:00 repeat inventory-07 387 856.23 {'choice': 'split', 'noul': 'true', 'score': '2'}
+2026-12-11T22:01:41-08:00 single inventory-07 206 627.61 {'choice': 'split'}
+2026-12-11T22:01:41-08:00 single inventory-07 181 584.59 {'noul': 'true'}
+2026-12-11T22:01:42-08:00 single inventory-07 178 560.57 {'score': '2'}
+2026-12-11T22:01:43-08:00 repeat support-08 367 769.41 {'choice': 'product', 'noul': 'true', 'score': '2'}
+2026-12-11T22:01:43-08:00 single support-08 189 575.34 {'choice': 'product'}
+2026-12-11T22:01:44-08:00 single support-08 172 537.34 {'noul': 'true'}
+2026-12-11T22:01:44-08:00 single support-08 178 580.53 {'score': '2'}
+2026-12-11T22:01:45-08:00 repeat returns-08 398 816.38 {'choice': 'credit', 'noul': 'false', 'score': '1'}
+2026-12-11T22:01:46-08:00 single returns-08 207 604.01 {'choice': 'credit'}
+2026-12-11T22:01:46-08:00 single returns-08 173 576.46 {'noul': 'false'}
+2026-12-11T22:01:47-08:00 single returns-08 160 531.12 {'score': '1'}
+2026-12-11T22:01:48-08:00 repeat scheduling-02 406 824.12 {'choice': 'neither', 'noul': 'true', 'score': '0'}
+2026-12-11T22:01:48-08:00 single scheduling-02 216 626.3 {'choice': 'neither'}
+2026-12-11T22:01:49-08:00 single scheduling-02 208 611.06 {'noul': 'false'}
+2026-12-11T22:01:50-08:00 single scheduling-02 196 569.98 {'score': '0'}
+2026-12-11T22:01:50-08:00 repeat entailment-03 372 788.04 {'choice': 'first', 'noul': 'true', 'score': '2'}
+2026-12-11T22:01:51-08:00 single entailment-03 195 560.39 {'choice': 'first'}
+2026-12-11T22:01:52-08:00 single entailment-03 171 535.96 {'noul': 'true'}
+2026-12-11T22:01:52-08:00 single entailment-03 172 534.58 {'score': '2'}
+2026-12-11T22:01:53-08:00 server exit 0

@@ -1,0 +1,61 @@
+{
+  "models": [
+    {
+      "name": "clef-2",
+      "model": "clef-2",
+      "modified_at": "",
+      "size": "",
+      "digest": "",
+      "type": "model",
+      "description": "",
+      "tags": [
+        ""
+      ],
+      "capabilities": [
+        "completion"
+      ],
+      "parameters": "",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "",
+        "families": [
+          ""
+        ],
+        "parameter_size": "",
+        "quantization_level": ""
+      }
+    }
+  ],
+  "object": "list",
+  "data": [
+    {
+      "id": "clef-2",
+      "aliases": [
+        "clef-2"
+      ],
+      "tags": [],
+      "object": "model",
+      "architecture": {
+        "input_modalities": [
+          "text"
+        ],
+        "output_modalities": [
+          "decisions"
+        ]
+      },
+      "created": 1797055263,
+      "owned_by": "llamacpp",
+      "meta": {
+        "vocab_type": 2,
+        "n_vocab": 248320,
+        "n_ctx": 2048,
+        "n_ctx_train": 1048576,
+        "n_embd": 2048,
+        "n_params": 55627241604,
+        "size": 59171129872,
+        "ftype": "Q8_0"
+      }
+    }
+  ]
+}

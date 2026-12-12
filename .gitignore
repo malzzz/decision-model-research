@@ -1,0 +1,18 @@
+# Local engines, build products and downloaded checkpoints
+/llama.cpp/
+/build/
+/build-quant/
+/clef/
+/clef-2/
+/models/
+*.gguf
+*.safetensors
+*.part
+/repeat-*/
+/.venv*/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.DS_Store
+/graft/
