@@ -1,0 +1,350 @@
+ggml_metal: device 0: AMD Radeon Pro Vega II Duo (peer group A, bridged) probed SIMD-group width = 64 (32 = Apple/AMD RDNA, 64 = AMD GCN/Vega)
+ggml_metal: wave64 mode (SIMD width 64): GPU prefill matmul, CPU decode/reductions for correct output
+ggml_metal: aligned mat-vec reads off by amdgpu_gfx906 (override with TOSH_MV_ALIGN=1 or =0)
+ggml_metal: wave64 decode ON: quantized/f16/bf16 mat-vec on GPU (see the allowlist in ggml_metal_library_get_pipeline_mul_mv)
+ggml_metal: device 1: AMD Radeon Pro Vega II Duo (peer group A, bridged) probed SIMD-group width = 64 (32 = Apple/AMD RDNA, 64 = AMD GCN/Vega)
+ggml_metal: wave64 mode (SIMD width 64): GPU prefill matmul, CPU decode/reductions for correct output
+ggml_metal: aligned mat-vec reads off by amdgpu_gfx906 (override with TOSH_MV_ALIGN=1 or =0)
+ggml_metal: wave64 decode ON: quantized/f16/bf16 mat-vec on GPU (see the allowlist in ggml_metal_library_get_pipeline_mul_mv)
+ggml_metal: device 2: AMD Radeon Pro Vega II Duo (peer group B, bridged) probed SIMD-group width = 64 (32 = Apple/AMD RDNA, 64 = AMD GCN/Vega)
+ggml_metal: wave64 mode (SIMD width 64): GPU prefill matmul, CPU decode/reductions for correct output
+ggml_metal: aligned mat-vec reads off by amdgpu_gfx906 (override with TOSH_MV_ALIGN=1 or =0)
+ggml_metal: wave64 decode ON: quantized/f16/bf16 mat-vec on GPU (see the allowlist in ggml_metal_library_get_pipeline_mul_mv)
+ggml_metal: device 3: AMD Radeon Pro Vega II Duo (peer group B, bridged) probed SIMD-group width = 64 (32 = Apple/AMD RDNA, 64 = AMD GCN/Vega)
+ggml_metal: wave64 mode (SIMD width 64): GPU prefill matmul, CPU decode/reductions for correct output
+ggml_metal: aligned mat-vec reads off by amdgpu_gfx906 (override with TOSH_MV_ALIGN=1 or =0)
+ggml_metal: wave64 decode ON: quantized/f16/bf16 mat-vec on GPU (see the allowlist in ggml_metal_library_get_pipeline_mul_mv)
+0.00.414.529 I srv  llama_server: initializing ...
+0.00.414.542 I cmn  common_param: common_params_print_info: build 1 (1579b02) with AppleClang 21.0.0.21000101 for Darwin x86_64
+0.00.414.542 I cmn  common_param: common_params_print_info: ToshLLM engine 0.89.0 (app standalone)
+0.00.414.543 I cmn  common_param: common_params_print_info: verbosity = 4 (adjust with the `-lv N` CLI arg)
+0.00.414.543 I cmn  common_param: device_info:
+0.00.415.115 I cmn  common_param:   - MTL0    : AMD Radeon Pro Vega II Duo (dev p0/v0) (32752 MiB, 31938 MiB free)
+0.00.415.593 I cmn  common_param:   - MTL1    : AMD Radeon Pro Vega II Duo (dev p0/v1) (32752 MiB, 31565 MiB free)
+0.00.415.999 I cmn  common_param:   - MTL2    : AMD Radeon Pro Vega II Duo (dev p0/v2) (32752 MiB, 30312 MiB free)
+0.00.416.406 I cmn  common_param:   - MTL3    : AMD Radeon Pro Vega II Duo (dev p0/v3) (32752 MiB, 32474 MiB free)
+0.00.416.418 I cmn  common_param:   - BLAS    : Accelerate (0 MiB, 0 MiB free)
+0.00.416.431 I cmn  common_param:   - CPU     : Intel(R) Xeon(R) W-3245 CPU @ 3.20GHz (180224 MiB, 180224 MiB free)
+0.00.416.496 I cmn  common_param: system_info: n_threads = 16 (n_threads_batch = 16) / 32 | MTL : EMBED_LIBRARY = 1 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | ACCELERATE = 1 | REPACK = 1 | 
+0.00.416.669 I srv  init_listene: The UI is disabled
+0.00.416.671 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.416.687 I srv          init: using 31 threads for HTTP server
+0.00.416.761 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.418.633 I srv    load_model: loading model '~/models/Clef-2-Q8_0.gguf'
+0.00.418.636 I srv    load_model: local path '~/models/Clef-2-Q8_0.gguf'
+0.00.418.696 I Tosh MoE: standard
+0.00.505.075 I llama_model_loader: loaded meta data with 66 key-value pairs and 1042 tensors from ~/models/Clef-2-Q8_0.gguf (version GGUF V3 (latest))
+0.00.505.100 I llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+0.00.505.103 I llama_model_loader: - kv   0:                       general.architecture str              = qwen4exp
+0.00.505.104 I llama_model_loader: - kv   1:                               general.type str              = model
+0.00.505.107 I llama_model_loader: - kv   2:                     general.sampling.top_k i32              = 20
+0.00.505.110 I llama_model_loader: - kv   3:                     general.sampling.top_p f32              = 0.950000
+0.00.505.111 I llama_model_loader: - kv   4:                      general.sampling.temp f32              = 1.000000
+0.00.505.111 I llama_model_loader: - kv   5:                               general.name str              = Cloudflare Clef-2
+0.00.505.112 I llama_model_loader: - kv   6:                            general.version str              = 2
+0.00.505.112 I llama_model_loader: - kv   7:                           general.basename str              = clef
+0.00.505.113 I llama_model_loader: - kv   8:                         general.size_label str              = 256x24B
+0.00.505.115 I llama_model_loader: - kv   9:                       qwen4exp.block_count u32              = 40
+0.00.505.116 I llama_model_loader: - kv  10:                    qwen4exp.context_length u32              = 1048576
+0.00.505.116 I llama_model_loader: - kv  11:                  qwen4exp.embedding_length u32              = 2048
+0.00.505.117 I llama_model_loader: - kv  12:              qwen4exp.attention.head_count u32              = 16
+0.00.505.117 I llama_model_loader: - kv  13:           qwen4exp.attention.head_count_kv u32              = 2
+0.00.505.119 I llama_model_loader: - kv  14:           qwen4exp.rope.dimension_sections arr[i32,4]       = [11, 11, 10, 0]
+0.00.505.120 I llama_model_loader: - kv  15:                    qwen4exp.rope.freq_base f32              = 10000000.000000
+0.00.505.121 I llama_model_loader: - kv  16:  qwen4exp.attention.layer_norm_rms_epsilon f32              = 0.000001
+0.00.505.122 I llama_model_loader: - kv  17:                      qwen4exp.expert_count u32              = 256
+0.00.505.122 I llama_model_loader: - kv  18:                 qwen4exp.expert_used_count u32              = 8
+0.00.505.123 I llama_model_loader: - kv  19:              qwen4exp.attention.key_length u32              = 256
+0.00.505.123 I llama_model_loader: - kv  20:            qwen4exp.attention.value_length u32              = 256
+0.00.505.146 I llama_model_loader: - kv  21:                          general.file_type u32              = 7
+0.00.505.147 I llama_model_loader: - kv  22:        qwen4exp.expert_feed_forward_length u32              = 512
+0.00.505.147 I llama_model_loader: - kv  23: qwen4exp.expert_shared_feed_forward_length u32              = 512
+0.00.505.148 I llama_model_loader: - kv  24:                   qwen4exp.ssm.conv_kernel u32              = 4
+0.00.505.148 I llama_model_loader: - kv  25:                    qwen4exp.ssm.state_size u32              = 128
+0.00.505.149 I llama_model_loader: - kv  26:                   qwen4exp.ssm.group_count u32              = 16
+0.00.505.149 I llama_model_loader: - kv  27:                qwen4exp.ssm.time_step_rank u32              = 32
+0.00.505.150 I llama_model_loader: - kv  28:                    qwen4exp.ssm.inner_size u32              = 4096
+0.00.505.153 I llama_model_loader: - kv  29:        qwen4exp.attention.recurrent_layers arr[bool,40]     = [true, true, true, false, true, true,...
+0.00.505.154 I llama_model_loader: - kv  30:           qwen4exp.full_attention_interval u32              = 4
+0.00.505.155 I llama_model_loader: - kv  31:              qwen4exp.rope.dimension_count u32              = 64
+0.00.505.155 I llama_model_loader: - kv  32:            qwen4exp.hyper_connection.count u32              = 4
+0.00.505.156 I llama_model_loader: - kv  33:         qwen4exp.hyper_connection.low_rank u32              = 256
+0.00.505.156 I llama_model_loader: - kv  34:      qwen4exp.attention.indexer.head_count u32              = 4
+0.00.505.156 I llama_model_loader: - kv  35:      qwen4exp.attention.indexer.key_length u32              = 128
+0.00.505.157 I llama_model_loader: - kv  36:           qwen4exp.attention.indexer.top_k u32              = 2048
+0.00.505.159 I llama_model_loader: - kv  37:         qwen4exp.attention.compress_ratios arr[i32,40]      = [0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 4, ...
+0.00.505.160 I llama_model_loader: - kv  38:                        qwen4exp.ple.layers arr[i32,1]       = [1]
+0.00.505.161 I llama_model_loader: - kv  39:                    qwen4exp.ple.ngram_size u32              = 3
+0.00.505.161 I llama_model_loader: - kv  40:               qwen4exp.ple.heads_per_ngram u32              = 8
+0.00.505.162 I llama_model_loader: - kv  41:                   qwen4exp.ple.conv_kernel u32              = 4
+0.00.505.162 I llama_model_loader: - kv  42:                  qwen4exp.ple.eos_token_id u32              = 248044
+0.00.505.163 I llama_model_loader: - kv  43:                qwen4exp.ple.image_token_id u32              = 248056
+0.00.505.163 I llama_model_loader: - kv  44:  qwen4exp.embedding_length_per_layer_input u32              = 128
+0.00.505.166 I llama_model_loader: - kv  45:             qwen4exp.ple.layer_multipliers arr[u64,3]       = [23703573157769, 20109073645365, 8052...
+0.00.505.168 I llama_model_loader: - kv  46:                  qwen4exp.ple.head_offsets arr[u64,16]      = [0, 10000019, 20000098, 30000201, 400...
+0.00.505.170 I llama_model_loader: - kv  47:              qwen4exp.ple.head_vocab_sizes arr[u64,16]      = [10000019, 10000079, 10000103, 100001...
+0.00.505.171 I llama_model_loader: - kv  48:                     qwen4exp.decision.type str              = clef
+0.00.505.171 I llama_model_loader: - kv  49:      qwen4exp.decision.routing_block_count u32              = 2
+0.00.505.172 I llama_model_loader: - kv  50:              qwen4exp.decision.block_count u32              = 4
+0.00.505.172 I llama_model_loader: - kv  51:               qwen4exp.decision.head_count u32              = 16
+0.00.505.173 I llama_model_loader: - kv  52:      qwen4exp.attention.layer_norm_epsilon f32              = 0.000010
+0.00.505.173 I llama_model_loader: - kv  53:               general.quantization_version u32              = 2
+0.00.505.174 I llama_model_loader: - kv  54:                       tokenizer.ggml.model str              = gpt2
+0.00.505.174 I llama_model_loader: - kv  55:                         tokenizer.ggml.pre str              = qwen4
+0.00.505.176 I llama_model_loader: - kv  56:                      tokenizer.ggml.tokens arr[str,248320]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+0.00.505.179 I llama_model_loader: - kv  57:                  tokenizer.ggml.token_type arr[i32,248320]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+0.00.505.181 I llama_model_loader: - kv  58:                      tokenizer.ggml.merges arr[str,247587]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+0.00.505.181 I llama_model_loader: - kv  59:                tokenizer.ggml.eos_token_id u32              = 248046
+0.00.505.182 I llama_model_loader: - kv  60:            tokenizer.ggml.padding_token_id u32              = 248044
+0.00.505.183 I llama_model_loader: - kv  61:               tokenizer.ggml.add_bos_token bool             = false
+0.00.505.183 I llama_model_loader: - kv  62:               tokenizer.ggml.add_eos_token bool             = false
+0.00.505.183 I llama_model_loader: - kv  63:                tokenizer.ggml.clean_spaces bool             = false
+0.00.505.186 I llama_model_loader: - kv  64:          tokenizer.chat_template.systemone str              = {{ "<|im_start|>system\nRead the comp...
+0.00.505.187 I llama_model_loader: - kv  65:                   tokenizer.chat_templates arr[str,1]       = ["systemone"]
+0.00.505.187 I llama_model_loader: - type  f32:  424 tensors
+0.00.505.188 I llama_model_loader: - type  f16:    1 tensors
+0.00.505.188 I llama_model_loader: - type q8_0:  616 tensors
+0.00.505.189 I llama_model_loader: - type bf16:    1 tensors
+0.00.505.190 I print_info: file format = GGUF V3 (latest)
+0.00.505.192 I print_info: file type   = Q8_0
+0.00.505.196 I print_info: file size   = 55.11 GiB (8.51 BPW) 
+0.00.509.805 I llama_prepare_model_devices: using device MTL0 (AMD Radeon Pro Vega II Duo (dev p0/v0)) (unknown id) - 31938 MiB free
+0.00.510.176 I llama_prepare_model_devices: using device MTL1 (AMD Radeon Pro Vega II Duo (dev p0/v1)) (unknown id) - 31565 MiB free
+0.00.510.544 I llama_prepare_model_devices: using device MTL2 (AMD Radeon Pro Vega II Duo (dev p0/v2)) (unknown id) - 30312 MiB free
+0.00.510.907 I llama_prepare_model_devices: using device MTL3 (AMD Radeon Pro Vega II Duo (dev p0/v3)) (unknown id) - 32474 MiB free
+0.00.642.023 I load: 0 unused tokens
+0.00.671.015 I load: printing all EOG tokens:
+0.00.671.021 I load:   - 248044 ('<|endoftext|>')
+0.00.671.021 I load:   - 248046 ('<|im_end|>')
+0.00.671.022 I load:   - 248063 ('<|fim_pad|>')
+0.00.671.022 I load:   - 248064 ('<|repo_name|>')
+0.00.671.022 I load:   - 248065 ('<|file_sep|>')
+0.00.671.534 I load: special tokens cache size = 33
+0.00.717.285 I load: token to piece cache size = 1.7581 MB
+0.00.717.304 I print_info: arch                  = qwen4exp
+0.00.717.305 I print_info: vocab_only            = 0
+0.00.717.305 I print_info: no_alloc              = 0
+0.00.717.305 I print_info: n_ctx_train           = 1048576
+0.00.717.306 I print_info: n_embd_inp            = 2048
+0.00.717.306 I print_info: n_embd                = 2048
+0.00.717.306 I print_info: n_embd_out            = 1
+0.00.717.307 I print_info: n_layer               = 40
+0.00.717.307 I print_info: n_layer_all           = 40
+0.00.717.318 I print_info: n_head                = 16
+0.00.717.319 I print_info: n_head_kv             = 2
+0.00.717.320 I print_info: n_rot                 = 64
+0.00.717.320 I print_info: n_swa                 = 0
+0.00.717.321 I print_info: is_swa_any            = 0
+0.00.717.321 I print_info: non_causal_type       = 0
+0.00.717.321 I print_info: n_embd_head_k         = 256
+0.00.717.322 I print_info: n_embd_head_v         = 256
+0.00.717.323 I print_info: n_gqa                 = 8
+0.00.717.326 I print_info: n_embd_k_gqa          = 512
+0.00.717.327 I print_info: n_embd_v_gqa          = 512
+0.00.717.328 I print_info: f_norm_eps            = 1.0e-05
+0.00.717.329 I print_info: f_norm_rms_eps        = 1.0e-06
+0.00.717.329 I print_info: f_clamp_kqv           = 0.0e+00
+0.00.717.329 I print_info: f_max_alibi_bias      = 0.0e+00
+0.00.717.330 I print_info: f_logit_scale         = 0.0e+00
+0.00.717.330 I print_info: f_attn_scale          = 0.0e+00
+0.00.717.330 I print_info: f_attn_value_scale    = 0.0000
+0.00.717.332 I print_info: n_ff                  = 0
+0.00.717.332 I print_info: n_expert              = 256
+0.00.717.332 I print_info: n_expert_used         = 8
+0.00.717.333 I print_info: n_expert_groups       = 0
+0.00.717.333 I print_info: n_group_used          = 0
+0.00.717.333 I print_info: causal attn           = 1
+0.00.717.334 I print_info: pooling type          = -1
+0.00.717.334 I print_info: rope type             = 40
+0.00.717.334 I print_info: rope scaling          = linear
+0.00.717.335 I print_info: freq_base_train       = 10000000.0
+0.00.717.335 I print_info: freq_scale_train      = 1
+0.00.717.336 I print_info: n_ctx_orig_yarn       = 1048576
+0.00.717.336 I print_info: rope_yarn_log_mul     = 0.0000
+0.00.717.336 I print_info: rope_finetuned        = unknown
+0.00.717.337 I print_info: mrope sections        = [11, 11, 10, 0]
+0.00.717.338 I print_info: model type            = 35B.A3B
+0.00.717.339 I print_info: model params          = 55.63 B
+0.00.717.339 I print_info: general.name          = Cloudflare Clef-2
+0.00.717.347 I print_info: vocab type            = BPE
+0.00.717.347 I print_info: n_vocab               = 248320
+0.00.717.348 I print_info: n_merges              = 247587
+0.00.717.348 I print_info: BOS token             = 11 ','
+0.00.717.348 I print_info: EOS token             = 248046 '<|im_end|>'
+0.00.717.349 I print_info: EOT token             = 248044 '<|endoftext|>'
+0.00.717.349 I print_info: PAD token             = 248044 '<|endoftext|>'
+0.00.717.350 I print_info: LF token              = 198 'Ċ'
+0.00.717.350 I print_info: FIM PRE token         = 248060 '<|fim_prefix|>'
+0.00.717.350 I print_info: FIM SUF token         = 248062 '<|fim_suffix|>'
+0.00.717.350 I print_info: FIM MID token         = 248061 '<|fim_middle|>'
+0.00.717.351 I print_info: FIM PAD token         = 248063 '<|fim_pad|>'
+0.00.717.351 I print_info: FIM REP token         = 248064 '<|repo_name|>'
+0.00.717.351 I print_info: FIM SEP token         = 248065 '<|file_sep|>'
+0.00.717.352 I print_info: EOG token             = 248044 '<|endoftext|>'
+0.00.717.352 I print_info: EOG token             = 248046 '<|im_end|>'
+0.00.717.352 I print_info: EOG token             = 248063 '<|fim_pad|>'
+0.00.717.352 I print_info: EOG token             = 248064 '<|repo_name|>'
+0.00.717.353 I print_info: EOG token             = 248065 '<|file_sep|>'
+0.00.717.353 I print_info: max token length      = 256
+0.00.719.594 I load_tensors: loading model tensors, this can take a while... (load_mode = mmap)
+0.00.723.250 I add: tensor per_layer_token_embd.weight (size = 20752 MiB) lazy read enabled
+0.00.738.933 I load_tensors: enabling prefetch for 'per_layer_token_embd.weight'
+0.05.212.000 I load_tensors: offloading output layer to GPU
+0.05.212.008 I load_tensors: offloading 39 repeating layers to GPU
+0.05.212.008 I load_tensors: offloaded 41/41 layers to GPU
+0.05.212.015 I load_tensors:   CPU_Mapped model buffer size =   515.31 MiB
+0.05.212.016 I load_tensors:   CPU_Mapped model buffer size =     0.06 MiB
+0.05.212.017 I load_tensors:   CPU_Mapped model buffer size =     0.01 MiB
+0.05.212.018 I load_tensors: MTL0_Private model buffer size =  9609.56 MiB
+0.05.212.019 I load_tensors: MTL1_Private model buffer size =  8624.92 MiB
+0.05.212.019 I load_tensors: MTL2_Private model buffer size =  8630.22 MiB
+0.05.212.020 I load_tensors: MTL3_Private model buffer size =  8297.48 MiB
+0.05.212.020 I load_tensors:   CPU_Mapped model buffer size = 20752.42 MiB
+0.13.287.909 I decision model reads the embeddings output, enabling embedding mode
+0.13.289.347 I cmn  common_init_: added <|endoftext|> logit bias = -inf
+0.13.289.349 I cmn  common_init_: added <|im_end|> logit bias = -inf
+0.13.289.349 I cmn  common_init_: added <|fim_pad|> logit bias = -inf
+0.13.289.350 I cmn  common_init_: added <|repo_name|> logit bias = -inf
+0.13.289.350 I cmn  common_init_: added <|file_sep|> logit bias = -inf
+0.13.289.414 W llama_init_from_model: model default pooling_type is [-1], but [0] was specified
+0.13.289.441 I llama_context: constructing llama_context
+0.13.289.445 I llama_context: n_seq_max             = 1
+0.13.289.445 I llama_context: n_ctx                 = 2048
+0.13.289.445 I llama_context: n_ctx_seq             = 2048
+0.13.289.445 I llama_context: n_batch               = 512
+0.13.289.446 I llama_context: n_ubatch              = 512
+0.13.289.446 I llama_context: causal_attn           = 1
+0.13.289.446 I llama_context: flash_attn            = enabled
+0.13.289.447 I llama_context: kv_unified            = false
+0.13.289.448 I llama_context: freq_base             = 10000000.0
+0.13.289.448 I llama_context: freq_scale            = 1
+0.13.289.449 I llama_context: n_rs_seq              = 0
+0.13.289.449 I llama_context: rs_replay             = false
+0.13.289.449 I llama_context: n_outputs_max         = 512
+0.13.289.449 I llama_context: n_outputs_max_per_seq = 1
+0.13.289.450 I llama_context: n_ctx_seq (2048) < n_ctx_train (1048576) -- the full capacity of the model will not be utilized
+0.13.289.515 I ggml_metal_init: allocating
+0.13.289.613 I ggml_metal_init: found device: AMD Radeon Pro Vega II Duo
+0.13.289.652 I ggml_metal_init: found device: AMD Radeon Pro Vega II Duo
+0.13.289.687 I ggml_metal_init: found device: AMD Radeon Pro Vega II Duo
+0.13.289.721 I ggml_metal_init: found device: AMD Radeon Pro Vega II Duo
+0.13.289.756 I ggml_metal_init: picking default device: AMD Radeon Pro Vega II Duo
+0.13.289.807 I ggml_metal_init: use fusion         = true
+0.13.289.809 I ggml_metal_init: use concurrency    = false
+0.13.289.810 I ggml_metal_init: use graph optimize = true
+0.13.289.816 I ggml_metal_init: allocating
+0.13.289.860 I ggml_metal_init: found device: AMD Radeon Pro Vega II Duo
+0.13.289.893 I ggml_metal_init: found device: AMD Radeon Pro Vega II Duo
+0.13.289.929 I ggml_metal_init: found device: AMD Radeon Pro Vega II Duo
+0.13.289.962 I ggml_metal_init: found device: AMD Radeon Pro Vega II Duo
+0.13.289.996 I ggml_metal_init: picking default device: AMD Radeon Pro Vega II Duo
+0.13.290.010 I ggml_metal_init: use fusion         = true
+0.13.290.010 I ggml_metal_init: use concurrency    = false
+0.13.290.011 I ggml_metal_init: use graph optimize = true
+0.13.290.015 I ggml_metal_init: allocating
+0.13.290.048 I ggml_metal_init: found device: AMD Radeon Pro Vega II Duo
+0.13.290.079 I ggml_metal_init: found device: AMD Radeon Pro Vega II Duo
+0.13.290.128 I ggml_metal_init: found device: AMD Radeon Pro Vega II Duo
+0.13.290.164 I ggml_metal_init: found device: AMD Radeon Pro Vega II Duo
+0.13.290.201 I ggml_metal_init: picking default device: AMD Radeon Pro Vega II Duo
+0.13.290.215 I ggml_metal_init: use fusion         = true
+0.13.290.215 I ggml_metal_init: use concurrency    = false
+0.13.290.216 I ggml_metal_init: use graph optimize = true
+0.13.290.219 I ggml_metal_init: allocating
+0.13.290.253 I ggml_metal_init: found device: AMD Radeon Pro Vega II Duo
+0.13.290.285 I ggml_metal_init: found device: AMD Radeon Pro Vega II Duo
+0.13.290.319 I ggml_metal_init: found device: AMD Radeon Pro Vega II Duo
+0.13.290.353 I ggml_metal_init: found device: AMD Radeon Pro Vega II Duo
+0.13.290.389 I ggml_metal_init: picking default device: AMD Radeon Pro Vega II Duo
+0.13.290.402 I ggml_metal_init: use fusion         = true
+0.13.290.402 I ggml_metal_init: use concurrency    = false
+0.13.290.402 I ggml_metal_init: use graph optimize = true
+0.13.290.843 I llama_context:        CPU  output buffer size =     0.95 MiB
+0.13.291.388 I llama_kv_cache: MTL0_Private KV buffer size =     8.00 MiB
+0.13.291.799 I llama_kv_cache: MTL1_Private KV buffer size =    12.00 MiB
+0.13.292.193 I llama_kv_cache: MTL2_Private KV buffer size =     8.00 MiB
+0.13.292.548 I llama_kv_cache: MTL3_Private KV buffer size =    12.00 MiB
+0.13.292.552 I llama_kv_cache: size =   40.00 MiB (  2048 cells,  10 layers,  1/1 seqs), K (f16):   20.00 MiB, V (f16):   20.00 MiB
+0.13.292.554 I llama_kv_cache: n_rot_k = 0, n_embd_head_k_all = 256
+0.13.292.554 I llama_kv_cache: n_rot_v = 0, n_embd_head_k_all = 256
+0.13.292.926 I llama_memory_recurrent: MTL0_Private RS buffer size =    19.12 MiB
+0.13.293.151 I llama_memory_recurrent: MTL1_Private RS buffer size =    14.66 MiB
+0.13.293.383 I llama_memory_recurrent: MTL2_Private RS buffer size =    16.75 MiB
+0.13.293.569 I llama_memory_recurrent: MTL3_Private RS buffer size =    12.56 MiB
+0.13.293.577 I llama_memory_recurrent: size =   63.09 MiB (     1 cells,  40 layers,  1 seqs  0 rs_seq), R (f32):    2.81 MiB, S (f32):   60.00 MiB, P (f32):    0.28 MiB
+0.13.293.586 I operator(): creating indexer KV cache, size = 2048 cells, type_k = f16
+0.13.293.820 I llama_kv_cache: MTL0_Private KV buffer size =     2.00 MiB
+0.13.293.959 I llama_kv_cache: MTL1_Private KV buffer size =     3.00 MiB
+0.13.294.107 I llama_kv_cache: MTL2_Private KV buffer size =     2.00 MiB
+0.13.294.243 I llama_kv_cache: MTL3_Private KV buffer size =     3.00 MiB
+0.13.294.247 I llama_kv_cache: size =   10.00 MiB (  2048 cells,  10 layers,  1/1 seqs), K (f16):   10.00 MiB, V (f16):    0.00 MiB
+0.13.294.248 I llama_kv_cache: n_rot_k = 0, n_embd_head_k_all = 256
+0.13.294.251 I llama_kv_cache: n_rot_v = 0, n_embd_head_k_all = 0
+0.13.296.487 I llama_context: pipeline parallelism enabled
+0.13.296.491 I sched_reserve: reserving ...
+0.13.313.781 I resolve_fused_ops: resolving fused DeepSeek V4 HC support:
+0.13.319.278 I resolve_fused_ops: fused DeepSeek V4 HC pre enabled
+0.13.323.315 I resolve_fused_ops: fused DeepSeek V4 HC comb enabled
+0.13.327.227 I resolve_fused_ops: fused DeepSeek V4 HC post enabled
+0.13.327.232 I resolve_fused_ops: resolving fused top-k mask support:
+0.13.330.783 I resolve_fused_ops: fused top-k mask enabled
+0.13.360.412 I sched_reserve: MTL0_Private compute buffer size =   299.22 MiB
+0.13.360.419 I sched_reserve: MTL1_Private compute buffer size =   248.26 MiB
+0.13.360.420 I sched_reserve: MTL2_Private compute buffer size =   247.50 MiB
+0.13.360.420 I sched_reserve: MTL3_Private compute buffer size =   256.53 MiB
+0.13.360.421 I sched_reserve:        CPU compute buffer size =   309.32 MiB
+0.13.360.425 I sched_reserve: graph (pp bs=512, tg bs=1): nodes = 5799 / 5799, splits = 12 / 40, input objects = 6 / 6, input tensors = 26 / 26
+0.13.360.427 I sched_reserve: reserve took 63.93 ms, sched copies = 4
+0.13.360.559 I cmn          init: llama threadpool init, n_threads = 16
+0.13.363.865 I srv          init: decision model type: clef
+0.13.365.643 W init: embeddings required but some input tokens were not marked as outputs -> overriding
+0.13.472.945 I cmn  common_conte: the context does not support partial sequence removal
+0.13.474.454 I srv    load_model: speculative decoding will use checkpoints
+0.13.474.458 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 2048, kv_unified = 'false'
+0.13.474.467 I spec common_specu: no implementations specified for speculative decoding
+0.13.474.470 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 2048
+0.13.474.483 I srv    load_model: prompt cache is disabled - use `--cache-ram N` to enable it
+0.13.474.483 I srv    load_model: for more info see https://github.com/ggml-org/llama.cpp/pull/16391
+0.13.474.483 I srv    load_model: context checkpoints disabled
+0.13.474.507 W srv          init: --cache-idle-slots requires --cache-ram, disabling
+0.13.476.958 I srv          init: init: chat template, example_format: '<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+'
+0.13.477.052 I srv          init: init: chat template, thinking = 0
+0.13.477.066 I srv          init: preserve_reasoning kwarg: not supported by template
+0.13.477.086 I srv  server_run_i: model loaded
+0.13.479.490 I srv  server_on_li: listening on http://127.0.0.1:19210
+0.13.479.519 I srv  update_slots: all slots are idle
+0.13.973.430 I slot       select: id  0 | task -1 |  - skipping, slot is empty
+0.13.973.433 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.13.973.444 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.13.973.461 I slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 260
+0.13.973.467 I slot   operator(): id  0 | task 0 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.14.686.497 I slot      release: id  0 | task 0 | stop processing: n_tokens = 260, truncated = 0
+0.14.686.511 I srv  update_slots: all slots are idle
+0.14.688.220 I slot       select: id  0 | task -1 |  - checking sim = 1.000 (260/260) > 0.100
+0.14.688.223 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.14.688.226 I slot launch_slot_: id  0 | task 2 | processing task, is_child = 0
+0.14.688.231 I slot   operator(): id  0 | task 2 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 260
+0.14.688.232 I slot   operator(): id  0 | task 2 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.15.308.934 I slot      release: id  0 | task 2 | stop processing: n_tokens = 260, truncated = 0
+0.15.308.948 I srv  update_slots: all slots are idle
+0.15.310.314 W srv    operator(): got exception: {"error":{"code":400,"message":"bounded head batch supports 95 questions and 192 total options","type":"invalid_request_error"}}
+0.15.311.145 I srv    operator(): operator(): cleaning up before exit...
+0.15.313.940 I common_memory_breakdown_print: | memory breakdown [MiB]                 | total    free     self   model   context   compute    unaccounted |
+0.15.313.945 I common_memory_breakdown_print: |   - MTL0 (Pro Vega II Duo (dev p0/v0)) | 32752 = 21991 + ( 9937 =  9609 +      29 +     299) +         822 |
+0.15.313.945 I common_memory_breakdown_print: |   - MTL1 (Pro Vega II Duo (dev p0/v1)) | 32752 = 22654 + ( 8902 =  8624 +      29 +     248) +        1195 |
+0.15.313.946 I common_memory_breakdown_print: |   - MTL2 (Pro Vega II Duo (dev p0/v2)) | 32752 = 21399 + ( 8904 =  8630 +      26 +     247) +        2448 |
+0.15.313.946 I common_memory_breakdown_print: |   - MTL3 (Pro Vega II Duo (dev p0/v3)) | 32752 = 23883 + ( 8581 =  8297 +      27 +     256) +         286 |
+0.15.313.946 I common_memory_breakdown_print: |   - Host                               |                  21577 = 21267 +       0 +     309                |
+0.15.314.354 I ggml_metal_free: deallocating
+0.15.314.378 I ggml_metal_free: deallocating
+0.15.314.386 I ggml_metal_free: deallocating
+0.15.314.392 I ggml_metal_free: deallocating

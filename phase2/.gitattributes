@@ -1,0 +1,3 @@
+raw/**/server-*.log -whitespace
+raw/fit*.txt -whitespace
+raw/one*-fit.txt -whitespace

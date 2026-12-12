@@ -1,0 +1,1323 @@
+ggml_metal: device 0: AMD Radeon Pro Vega II Duo (peer group A, bridged) probed SIMD-group width = 64 (32 = Apple/AMD RDNA, 64 = AMD GCN/Vega)
+ggml_metal: wave64 mode (SIMD width 64): GPU prefill matmul, CPU decode/reductions for correct output
+ggml_metal: aligned mat-vec reads off by amdgpu_gfx906 (override with TOSH_MV_ALIGN=1 or =0)
+ggml_metal: wave64 decode ON: quantized/f16/bf16 mat-vec on GPU (see the allowlist in ggml_metal_library_get_pipeline_mul_mv)
+ggml_metal: device 1: AMD Radeon Pro Vega II Duo (peer group A, bridged) probed SIMD-group width = 64 (32 = Apple/AMD RDNA, 64 = AMD GCN/Vega)
+ggml_metal: wave64 mode (SIMD width 64): GPU prefill matmul, CPU decode/reductions for correct output
+ggml_metal: aligned mat-vec reads off by amdgpu_gfx906 (override with TOSH_MV_ALIGN=1 or =0)
+ggml_metal: wave64 decode ON: quantized/f16/bf16 mat-vec on GPU (see the allowlist in ggml_metal_library_get_pipeline_mul_mv)
+ggml_metal: device 2: AMD Radeon Pro Vega II Duo (peer group B, bridged) probed SIMD-group width = 64 (32 = Apple/AMD RDNA, 64 = AMD GCN/Vega)
+ggml_metal: wave64 mode (SIMD width 64): GPU prefill matmul, CPU decode/reductions for correct output
+ggml_metal: aligned mat-vec reads off by amdgpu_gfx906 (override with TOSH_MV_ALIGN=1 or =0)
+ggml_metal: wave64 decode ON: quantized/f16/bf16 mat-vec on GPU (see the allowlist in ggml_metal_library_get_pipeline_mul_mv)
+ggml_metal: device 3: AMD Radeon Pro Vega II Duo (peer group B, bridged) probed SIMD-group width = 64 (32 = Apple/AMD RDNA, 64 = AMD GCN/Vega)
+ggml_metal: wave64 mode (SIMD width 64): GPU prefill matmul, CPU decode/reductions for correct output
+ggml_metal: aligned mat-vec reads off by amdgpu_gfx906 (override with TOSH_MV_ALIGN=1 or =0)
+ggml_metal: wave64 decode ON: quantized/f16/bf16 mat-vec on GPU (see the allowlist in ggml_metal_library_get_pipeline_mul_mv)
+0.00.172.658 I srv  llama_server: initializing ...
+0.00.172.670 I cmn  common_param: common_params_print_info: build 1 (1579b02) with AppleClang 21.0.0.21000101 for Darwin x86_64
+0.00.172.671 I cmn  common_param: common_params_print_info: ToshLLM engine 0.89.0 (app standalone)
+0.00.172.671 I cmn  common_param: common_params_print_info: verbosity = 4 (adjust with the `-lv N` CLI arg)
+0.00.172.671 I cmn  common_param: device_info:
+0.00.173.120 I cmn  common_param:   - MTL0    : AMD Radeon Pro Vega II Duo (dev p0/v0) (32752 MiB, 31779 MiB free)
+0.00.173.651 I cmn  common_param:   - MTL1    : AMD Radeon Pro Vega II Duo (dev p0/v1) (32752 MiB, 31562 MiB free)
+0.00.174.199 I cmn  common_param:   - MTL2    : AMD Radeon Pro Vega II Duo (dev p0/v2) (32752 MiB, 30288 MiB free)
+0.00.174.768 I cmn  common_param:   - MTL3    : AMD Radeon Pro Vega II Duo (dev p0/v3) (32752 MiB, 32474 MiB free)
+0.00.174.777 I cmn  common_param:   - BLAS    : Accelerate (0 MiB, 0 MiB free)
+0.00.174.793 I cmn  common_param:   - CPU     : Intel(R) Xeon(R) W-3245 CPU @ 3.20GHz (180224 MiB, 180224 MiB free)
+0.00.174.835 I cmn  common_param: system_info: n_threads = 16 (n_threads_batch = 16) / 32 | MTL : EMBED_LIBRARY = 1 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | ACCELERATE = 1 | REPACK = 1 | 
+0.00.175.004 I srv  init_listene: The UI is disabled
+0.00.175.006 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.175.023 I srv          init: using 31 threads for HTTP server
+0.00.175.099 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.177.184 I srv    load_model: loading model '~/models/Clef-2-Q8_0.gguf'
+0.00.177.187 I srv    load_model: local path '~/models/Clef-2-Q8_0.gguf'
+0.00.177.228 I Tosh MoE: standard
+0.00.264.591 I llama_model_loader: loaded meta data with 66 key-value pairs and 1042 tensors from ~/models/Clef-2-Q8_0.gguf (version GGUF V3 (latest))
+0.00.264.615 I llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+0.00.264.620 I llama_model_loader: - kv   0:                       general.architecture str              = qwen4exp
+0.00.264.620 I llama_model_loader: - kv   1:                               general.type str              = model
+0.00.264.622 I llama_model_loader: - kv   2:                     general.sampling.top_k i32              = 20
+0.00.264.624 I llama_model_loader: - kv   3:                     general.sampling.top_p f32              = 0.950000
+0.00.264.625 I llama_model_loader: - kv   4:                      general.sampling.temp f32              = 1.000000
+0.00.264.626 I llama_model_loader: - kv   5:                               general.name str              = Cloudflare Clef-2
+0.00.264.626 I llama_model_loader: - kv   6:                            general.version str              = 2
+0.00.264.627 I llama_model_loader: - kv   7:                           general.basename str              = clef
+0.00.264.627 I llama_model_loader: - kv   8:                         general.size_label str              = 256x24B
+0.00.264.628 I llama_model_loader: - kv   9:                       qwen4exp.block_count u32              = 40
+0.00.264.629 I llama_model_loader: - kv  10:                    qwen4exp.context_length u32              = 1048576
+0.00.264.629 I llama_model_loader: - kv  11:                  qwen4exp.embedding_length u32              = 2048
+0.00.264.630 I llama_model_loader: - kv  12:              qwen4exp.attention.head_count u32              = 16
+0.00.264.630 I llama_model_loader: - kv  13:           qwen4exp.attention.head_count_kv u32              = 2
+0.00.264.633 I llama_model_loader: - kv  14:           qwen4exp.rope.dimension_sections arr[i32,4]       = [11, 11, 10, 0]
+0.00.264.633 I llama_model_loader: - kv  15:                    qwen4exp.rope.freq_base f32              = 10000000.000000
+0.00.264.635 I llama_model_loader: - kv  16:  qwen4exp.attention.layer_norm_rms_epsilon f32              = 0.000001
+0.00.264.635 I llama_model_loader: - kv  17:                      qwen4exp.expert_count u32              = 256
+0.00.264.636 I llama_model_loader: - kv  18:                 qwen4exp.expert_used_count u32              = 8
+0.00.264.636 I llama_model_loader: - kv  19:              qwen4exp.attention.key_length u32              = 256
+0.00.264.637 I llama_model_loader: - kv  20:            qwen4exp.attention.value_length u32              = 256
+0.00.264.637 I llama_model_loader: - kv  21:                          general.file_type u32              = 7
+0.00.264.638 I llama_model_loader: - kv  22:        qwen4exp.expert_feed_forward_length u32              = 512
+0.00.264.638 I llama_model_loader: - kv  23: qwen4exp.expert_shared_feed_forward_length u32              = 512
+0.00.264.639 I llama_model_loader: - kv  24:                   qwen4exp.ssm.conv_kernel u32              = 4
+0.00.264.639 I llama_model_loader: - kv  25:                    qwen4exp.ssm.state_size u32              = 128
+0.00.264.640 I llama_model_loader: - kv  26:                   qwen4exp.ssm.group_count u32              = 16
+0.00.264.640 I llama_model_loader: - kv  27:                qwen4exp.ssm.time_step_rank u32              = 32
+0.00.264.641 I llama_model_loader: - kv  28:                    qwen4exp.ssm.inner_size u32              = 4096
+0.00.264.644 I llama_model_loader: - kv  29:        qwen4exp.attention.recurrent_layers arr[bool,40]     = [true, true, true, false, true, true,...
+0.00.264.644 I llama_model_loader: - kv  30:           qwen4exp.full_attention_interval u32              = 4
+0.00.264.645 I llama_model_loader: - kv  31:              qwen4exp.rope.dimension_count u32              = 64
+0.00.264.645 I llama_model_loader: - kv  32:            qwen4exp.hyper_connection.count u32              = 4
+0.00.264.647 I llama_model_loader: - kv  33:         qwen4exp.hyper_connection.low_rank u32              = 256
+0.00.264.648 I llama_model_loader: - kv  34:      qwen4exp.attention.indexer.head_count u32              = 4
+0.00.264.649 I llama_model_loader: - kv  35:      qwen4exp.attention.indexer.key_length u32              = 128
+0.00.264.649 I llama_model_loader: - kv  36:           qwen4exp.attention.indexer.top_k u32              = 2048
+0.00.264.652 I llama_model_loader: - kv  37:         qwen4exp.attention.compress_ratios arr[i32,40]      = [0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 4, ...
+0.00.264.653 I llama_model_loader: - kv  38:                        qwen4exp.ple.layers arr[i32,1]       = [1]
+0.00.264.653 I llama_model_loader: - kv  39:                    qwen4exp.ple.ngram_size u32              = 3
+0.00.264.654 I llama_model_loader: - kv  40:               qwen4exp.ple.heads_per_ngram u32              = 8
+0.00.264.654 I llama_model_loader: - kv  41:                   qwen4exp.ple.conv_kernel u32              = 4
+0.00.264.655 I llama_model_loader: - kv  42:                  qwen4exp.ple.eos_token_id u32              = 248044
+0.00.264.655 I llama_model_loader: - kv  43:                qwen4exp.ple.image_token_id u32              = 248056
+0.00.264.656 I llama_model_loader: - kv  44:  qwen4exp.embedding_length_per_layer_input u32              = 128
+0.00.264.658 I llama_model_loader: - kv  45:             qwen4exp.ple.layer_multipliers arr[u64,3]       = [23703573157769, 20109073645365, 8052...
+0.00.264.660 I llama_model_loader: - kv  46:                  qwen4exp.ple.head_offsets arr[u64,16]      = [0, 10000019, 20000098, 30000201, 400...
+0.00.264.662 I llama_model_loader: - kv  47:              qwen4exp.ple.head_vocab_sizes arr[u64,16]      = [10000019, 10000079, 10000103, 100001...
+0.00.264.663 I llama_model_loader: - kv  48:                     qwen4exp.decision.type str              = clef
+0.00.264.663 I llama_model_loader: - kv  49:      qwen4exp.decision.routing_block_count u32              = 2
+0.00.264.666 I llama_model_loader: - kv  50:              qwen4exp.decision.block_count u32              = 4
+0.00.264.666 I llama_model_loader: - kv  51:               qwen4exp.decision.head_count u32              = 16
+0.00.264.667 I llama_model_loader: - kv  52:      qwen4exp.attention.layer_norm_epsilon f32              = 0.000010
+0.00.264.667 I llama_model_loader: - kv  53:               general.quantization_version u32              = 2
+0.00.264.668 I llama_model_loader: - kv  54:                       tokenizer.ggml.model str              = gpt2
+0.00.264.669 I llama_model_loader: - kv  55:                         tokenizer.ggml.pre str              = qwen4
+0.00.264.672 I llama_model_loader: - kv  56:                      tokenizer.ggml.tokens arr[str,248320]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+0.00.264.674 I llama_model_loader: - kv  57:                  tokenizer.ggml.token_type arr[i32,248320]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+0.00.264.676 I llama_model_loader: - kv  58:                      tokenizer.ggml.merges arr[str,247587]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+0.00.264.677 I llama_model_loader: - kv  59:                tokenizer.ggml.eos_token_id u32              = 248046
+0.00.264.677 I llama_model_loader: - kv  60:            tokenizer.ggml.padding_token_id u32              = 248044
+0.00.264.678 I llama_model_loader: - kv  61:               tokenizer.ggml.add_bos_token bool             = false
+0.00.264.678 I llama_model_loader: - kv  62:               tokenizer.ggml.add_eos_token bool             = false
+0.00.264.679 I llama_model_loader: - kv  63:                tokenizer.ggml.clean_spaces bool             = false
+0.00.264.681 I llama_model_loader: - kv  64:          tokenizer.chat_template.systemone str              = {{ "<|im_start|>system\nRead the comp...
+0.00.264.682 I llama_model_loader: - kv  65:                   tokenizer.chat_templates arr[str,1]       = ["systemone"]
+0.00.264.683 I llama_model_loader: - type  f32:  424 tensors
+0.00.264.683 I llama_model_loader: - type  f16:    1 tensors
+0.00.264.684 I llama_model_loader: - type q8_0:  616 tensors
+0.00.264.684 I llama_model_loader: - type bf16:    1 tensors
+0.00.264.687 I print_info: file format = GGUF V3 (latest)
+0.00.264.689 I print_info: file type   = Q8_0
+0.00.264.693 I print_info: file size   = 55.11 GiB (8.51 BPW) 
+0.00.269.225 I llama_prepare_model_devices: using device MTL0 (AMD Radeon Pro Vega II Duo (dev p0/v0)) (unknown id) - 31779 MiB free
+0.00.269.572 I llama_prepare_model_devices: using device MTL1 (AMD Radeon Pro Vega II Duo (dev p0/v1)) (unknown id) - 31562 MiB free
+0.00.269.915 I llama_prepare_model_devices: using device MTL2 (AMD Radeon Pro Vega II Duo (dev p0/v2)) (unknown id) - 30288 MiB free
+0.00.270.260 I llama_prepare_model_devices: using device MTL3 (AMD Radeon Pro Vega II Duo (dev p0/v3)) (unknown id) - 32474 MiB free
+0.00.389.644 I load: 0 unused tokens
+0.00.414.616 I load: printing all EOG tokens:
+0.00.414.622 I load:   - 248044 ('<|endoftext|>')
+0.00.414.623 I load:   - 248046 ('<|im_end|>')
+0.00.414.623 I load:   - 248063 ('<|fim_pad|>')
+0.00.414.624 I load:   - 248064 ('<|repo_name|>')
+0.00.414.624 I load:   - 248065 ('<|file_sep|>')
+0.00.415.101 I load: special tokens cache size = 33
+0.00.458.480 I load: token to piece cache size = 1.7581 MB
+0.00.458.500 I print_info: arch                  = qwen4exp
+0.00.458.500 I print_info: vocab_only            = 0
+0.00.458.500 I print_info: no_alloc              = 0
+0.00.458.501 I print_info: n_ctx_train           = 1048576
+0.00.458.501 I print_info: n_embd_inp            = 2048
+0.00.458.501 I print_info: n_embd                = 2048
+0.00.458.502 I print_info: n_embd_out            = 1
+0.00.458.502 I print_info: n_layer               = 40
+0.00.458.502 I print_info: n_layer_all           = 40
+0.00.458.512 I print_info: n_head                = 16
+0.00.458.514 I print_info: n_head_kv             = 2
+0.00.458.514 I print_info: n_rot                 = 64
+0.00.458.515 I print_info: n_swa                 = 0
+0.00.458.515 I print_info: is_swa_any            = 0
+0.00.458.515 I print_info: non_causal_type       = 0
+0.00.458.516 I print_info: n_embd_head_k         = 256
+0.00.458.516 I print_info: n_embd_head_v         = 256
+0.00.458.517 I print_info: n_gqa                 = 8
+0.00.458.518 I print_info: n_embd_k_gqa          = 512
+0.00.458.521 I print_info: n_embd_v_gqa          = 512
+0.00.458.522 I print_info: f_norm_eps            = 1.0e-05
+0.00.458.522 I print_info: f_norm_rms_eps        = 1.0e-06
+0.00.458.523 I print_info: f_clamp_kqv           = 0.0e+00
+0.00.458.523 I print_info: f_max_alibi_bias      = 0.0e+00
+0.00.458.523 I print_info: f_logit_scale         = 0.0e+00
+0.00.458.524 I print_info: f_attn_scale          = 0.0e+00
+0.00.458.524 I print_info: f_attn_value_scale    = 0.0000
+0.00.458.525 I print_info: n_ff                  = 0
+0.00.458.526 I print_info: n_expert              = 256
+0.00.458.526 I print_info: n_expert_used         = 8
+0.00.458.530 I print_info: n_expert_groups       = 0
+0.00.458.531 I print_info: n_group_used          = 0
+0.00.458.531 I print_info: causal attn           = 1
+0.00.458.531 I print_info: pooling type          = -1
+0.00.458.532 I print_info: rope type             = 40
+0.00.458.532 I print_info: rope scaling          = linear
+0.00.458.532 I print_info: freq_base_train       = 10000000.0
+0.00.458.533 I print_info: freq_scale_train      = 1
+0.00.458.533 I print_info: n_ctx_orig_yarn       = 1048576
+0.00.458.534 I print_info: rope_yarn_log_mul     = 0.0000
+0.00.458.534 I print_info: rope_finetuned        = unknown
+0.00.458.534 I print_info: mrope sections        = [11, 11, 10, 0]
+0.00.458.535 I print_info: model type            = 35B.A3B
+0.00.458.536 I print_info: model params          = 55.63 B
+0.00.458.536 I print_info: general.name          = Cloudflare Clef-2
+0.00.458.546 I print_info: vocab type            = BPE
+0.00.458.546 I print_info: n_vocab               = 248320
+0.00.458.546 I print_info: n_merges              = 247587
+0.00.458.547 I print_info: BOS token             = 11 ','
+0.00.458.547 I print_info: EOS token             = 248046 '<|im_end|>'
+0.00.458.547 I print_info: EOT token             = 248044 '<|endoftext|>'
+0.00.458.548 I print_info: PAD token             = 248044 '<|endoftext|>'
+0.00.458.548 I print_info: LF token              = 198 'Ċ'
+0.00.458.549 I print_info: FIM PRE token         = 248060 '<|fim_prefix|>'
+0.00.458.549 I print_info: FIM SUF token         = 248062 '<|fim_suffix|>'
+0.00.458.549 I print_info: FIM MID token         = 248061 '<|fim_middle|>'
+0.00.458.550 I print_info: FIM PAD token         = 248063 '<|fim_pad|>'
+0.00.458.550 I print_info: FIM REP token         = 248064 '<|repo_name|>'
+0.00.458.550 I print_info: FIM SEP token         = 248065 '<|file_sep|>'
+0.00.458.551 I print_info: EOG token             = 248044 '<|endoftext|>'
+0.00.458.551 I print_info: EOG token             = 248046 '<|im_end|>'
+0.00.458.551 I print_info: EOG token             = 248063 '<|fim_pad|>'
+0.00.458.552 I print_info: EOG token             = 248064 '<|repo_name|>'
+0.00.458.552 I print_info: EOG token             = 248065 '<|file_sep|>'
+0.00.458.552 I print_info: max token length      = 256
+0.00.460.854 I load_tensors: loading model tensors, this can take a while... (load_mode = mmap)
+0.00.464.353 I add: tensor per_layer_token_embd.weight (size = 20752 MiB) lazy read enabled
+0.00.479.592 I load_tensors: enabling prefetch for 'per_layer_token_embd.weight'
+0.04.900.382 I load_tensors: offloading output layer to GPU
+0.04.900.389 I load_tensors: offloading 39 repeating layers to GPU
+0.04.900.389 I load_tensors: offloaded 41/41 layers to GPU
+0.04.900.397 I load_tensors:   CPU_Mapped model buffer size =   515.31 MiB
+0.04.900.399 I load_tensors:   CPU_Mapped model buffer size =     0.06 MiB
+0.04.900.399 I load_tensors:   CPU_Mapped model buffer size =     0.01 MiB
+0.04.900.400 I load_tensors: MTL0_Private model buffer size =  9609.56 MiB
+0.04.900.401 I load_tensors: MTL1_Private model buffer size =  8624.92 MiB
+0.04.900.402 I load_tensors: MTL2_Private model buffer size =  8630.22 MiB
+0.04.900.402 I load_tensors: MTL3_Private model buffer size =  8297.48 MiB
+0.04.900.403 I load_tensors:   CPU_Mapped model buffer size = 20752.42 MiB
+0.13.142.378 I decision model reads the embeddings output, enabling embedding mode
+0.13.143.681 I cmn  common_init_: added <|endoftext|> logit bias = -inf
+0.13.143.683 I cmn  common_init_: added <|im_end|> logit bias = -inf
+0.13.143.684 I cmn  common_init_: added <|fim_pad|> logit bias = -inf
+0.13.143.684 I cmn  common_init_: added <|repo_name|> logit bias = -inf
+0.13.143.684 I cmn  common_init_: added <|file_sep|> logit bias = -inf
+0.13.143.771 W llama_init_from_model: model default pooling_type is [-1], but [0] was specified
+0.13.143.798 I llama_context: constructing llama_context
+0.13.143.805 I llama_context: n_seq_max             = 1
+0.13.143.805 I llama_context: n_ctx                 = 2048
+0.13.143.806 I llama_context: n_ctx_seq             = 2048
+0.13.143.806 I llama_context: n_batch               = 512
+0.13.143.806 I llama_context: n_ubatch              = 512
+0.13.143.807 I llama_context: causal_attn           = 1
+0.13.143.807 I llama_context: flash_attn            = enabled
+0.13.143.808 I llama_context: kv_unified            = false
+0.13.143.809 I llama_context: freq_base             = 10000000.0
+0.13.143.809 I llama_context: freq_scale            = 1
+0.13.143.810 I llama_context: n_rs_seq              = 0
+0.13.143.810 I llama_context: rs_replay             = false
+0.13.143.810 I llama_context: n_outputs_max         = 512
+0.13.143.810 I llama_context: n_outputs_max_per_seq = 1
+0.13.143.811 I llama_context: n_ctx_seq (2048) < n_ctx_train (1048576) -- the full capacity of the model will not be utilized
+0.13.143.872 I ggml_metal_init: allocating
+0.13.143.970 I ggml_metal_init: found device: AMD Radeon Pro Vega II Duo
+0.13.144.008 I ggml_metal_init: found device: AMD Radeon Pro Vega II Duo
+0.13.144.046 I ggml_metal_init: found device: AMD Radeon Pro Vega II Duo
+0.13.144.079 I ggml_metal_init: found device: AMD Radeon Pro Vega II Duo
+0.13.144.116 I ggml_metal_init: picking default device: AMD Radeon Pro Vega II Duo
+0.13.144.168 I ggml_metal_init: use fusion         = true
+0.13.144.170 I ggml_metal_init: use concurrency    = false
+0.13.144.171 I ggml_metal_init: use graph optimize = true
+0.13.144.178 I ggml_metal_init: allocating
+0.13.144.213 I ggml_metal_init: found device: AMD Radeon Pro Vega II Duo
+0.13.144.256 I ggml_metal_init: found device: AMD Radeon Pro Vega II Duo
+0.13.144.292 I ggml_metal_init: found device: AMD Radeon Pro Vega II Duo
+0.13.144.324 I ggml_metal_init: found device: AMD Radeon Pro Vega II Duo
+0.13.144.360 I ggml_metal_init: picking default device: AMD Radeon Pro Vega II Duo
+0.13.144.376 I ggml_metal_init: use fusion         = true
+0.13.144.376 I ggml_metal_init: use concurrency    = false
+0.13.144.376 I ggml_metal_init: use graph optimize = true
+0.13.144.380 I ggml_metal_init: allocating
+0.13.144.414 I ggml_metal_init: found device: AMD Radeon Pro Vega II Duo
+0.13.144.445 I ggml_metal_init: found device: AMD Radeon Pro Vega II Duo
+0.13.144.478 I ggml_metal_init: found device: AMD Radeon Pro Vega II Duo
+0.13.144.511 I ggml_metal_init: found device: AMD Radeon Pro Vega II Duo
+0.13.144.545 I ggml_metal_init: picking default device: AMD Radeon Pro Vega II Duo
+0.13.144.557 I ggml_metal_init: use fusion         = true
+0.13.144.558 I ggml_metal_init: use concurrency    = false
+0.13.144.558 I ggml_metal_init: use graph optimize = true
+0.13.144.561 I ggml_metal_init: allocating
+0.13.144.594 I ggml_metal_init: found device: AMD Radeon Pro Vega II Duo
+0.13.144.625 I ggml_metal_init: found device: AMD Radeon Pro Vega II Duo
+0.13.144.658 I ggml_metal_init: found device: AMD Radeon Pro Vega II Duo
+0.13.144.691 I ggml_metal_init: found device: AMD Radeon Pro Vega II Duo
+0.13.144.727 I ggml_metal_init: picking default device: AMD Radeon Pro Vega II Duo
+0.13.144.739 I ggml_metal_init: use fusion         = true
+0.13.144.740 I ggml_metal_init: use concurrency    = false
+0.13.144.740 I ggml_metal_init: use graph optimize = true
+0.13.145.165 I llama_context:        CPU  output buffer size =     0.95 MiB
+0.13.145.731 I llama_kv_cache: MTL0_Private KV buffer size =     8.00 MiB
+0.13.146.114 I llama_kv_cache: MTL1_Private KV buffer size =    12.00 MiB
+0.13.146.512 I llama_kv_cache: MTL2_Private KV buffer size =     8.00 MiB
+0.13.146.859 I llama_kv_cache: MTL3_Private KV buffer size =    12.00 MiB
+0.13.146.864 I llama_kv_cache: size =   40.00 MiB (  2048 cells,  10 layers,  1/1 seqs), K (f16):   20.00 MiB, V (f16):   20.00 MiB
+0.13.146.867 I llama_kv_cache: n_rot_k = 0, n_embd_head_k_all = 256
+0.13.146.867 I llama_kv_cache: n_rot_v = 0, n_embd_head_k_all = 256
+0.13.147.152 I llama_memory_recurrent: MTL0_Private RS buffer size =    19.12 MiB
+0.13.147.413 I llama_memory_recurrent: MTL1_Private RS buffer size =    14.66 MiB
+0.13.147.657 I llama_memory_recurrent: MTL2_Private RS buffer size =    16.75 MiB
+0.13.147.849 I llama_memory_recurrent: MTL3_Private RS buffer size =    12.56 MiB
+0.13.147.857 I llama_memory_recurrent: size =   63.09 MiB (     1 cells,  40 layers,  1 seqs  0 rs_seq), R (f32):    2.81 MiB, S (f32):   60.00 MiB, P (f32):    0.28 MiB
+0.13.147.887 I operator(): creating indexer KV cache, size = 2048 cells, type_k = f16
+0.13.148.141 I llama_kv_cache: MTL0_Private KV buffer size =     2.00 MiB
+0.13.148.310 I llama_kv_cache: MTL1_Private KV buffer size =     3.00 MiB
+0.13.148.458 I llama_kv_cache: MTL2_Private KV buffer size =     2.00 MiB
+0.13.148.605 I llama_kv_cache: MTL3_Private KV buffer size =     3.00 MiB
+0.13.148.609 I llama_kv_cache: size =   10.00 MiB (  2048 cells,  10 layers,  1/1 seqs), K (f16):   10.00 MiB, V (f16):    0.00 MiB
+0.13.148.613 I llama_kv_cache: n_rot_k = 0, n_embd_head_k_all = 256
+0.13.148.613 I llama_kv_cache: n_rot_v = 0, n_embd_head_k_all = 0
+0.13.150.867 I llama_context: pipeline parallelism enabled
+0.13.150.871 I sched_reserve: reserving ...
+0.13.168.487 I resolve_fused_ops: resolving fused DeepSeek V4 HC support:
+0.13.173.867 I resolve_fused_ops: fused DeepSeek V4 HC pre enabled
+0.13.177.491 I resolve_fused_ops: fused DeepSeek V4 HC comb enabled
+0.13.181.170 I resolve_fused_ops: fused DeepSeek V4 HC post enabled
+0.13.181.175 I resolve_fused_ops: resolving fused top-k mask support:
+0.13.184.721 I resolve_fused_ops: fused top-k mask enabled
+0.13.215.830 I sched_reserve: MTL0_Private compute buffer size =   314.35 MiB
+0.13.215.836 I sched_reserve: MTL1_Private compute buffer size =   248.26 MiB
+0.13.215.836 I sched_reserve: MTL2_Private compute buffer size =   247.50 MiB
+0.13.215.837 I sched_reserve: MTL3_Private compute buffer size =   277.80 MiB
+0.13.215.838 I sched_reserve:        CPU compute buffer size =   315.67 MiB
+0.13.215.842 I sched_reserve: graph (pp bs=512, tg bs=1): nodes = 5799 / 5799, splits = 12 / 40, input objects = 6 / 6, input tensors = 26 / 26
+0.13.215.844 I sched_reserve: reserve took 64.97 ms, sched copies = 4
+0.13.215.973 I cmn          init: llama threadpool init, n_threads = 16
+0.13.218.993 I srv          init: decision model type: clef
+0.13.220.786 W init: embeddings required but some input tokens were not marked as outputs -> overriding
+0.13.326.696 I cmn  common_conte: the context does not support partial sequence removal
+0.13.328.013 I srv    load_model: speculative decoding will use checkpoints
+0.13.328.016 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 2048, kv_unified = 'false'
+0.13.328.027 I spec common_specu: no implementations specified for speculative decoding
+0.13.328.029 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 2048
+0.13.328.039 I srv    load_model: prompt cache is disabled - use `--cache-ram N` to enable it
+0.13.328.040 I srv    load_model: for more info see https://github.com/ggml-org/llama.cpp/pull/16391
+0.13.328.040 I srv    load_model: context checkpoints disabled
+0.13.328.061 W srv          init: --cache-idle-slots requires --cache-ram, disabling
+0.13.330.604 I srv          init: init: chat template, example_format: '<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+'
+0.13.330.703 I srv          init: init: chat template, thinking = 0
+0.13.330.720 I srv          init: preserve_reasoning kwarg: not supported by template
+0.13.331.269 I srv  server_run_i: model loaded
+0.13.333.642 I srv  server_on_li: listening on http://127.0.0.1:19227
+0.13.333.671 I srv  update_slots: all slots are idle
+0.13.665.868 I slot       select: id  0 | task -1 |  - skipping, slot is empty
+0.13.665.872 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.13.665.881 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.13.665.886 I slot       select: id  0 | task 0 |  - skipping, is_processing = 1
+0.13.665.910 I slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 260
+0.13.665.916 I slot   operator(): id  0 | task 0 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.14.370.357 I slot      release: id  0 | task 0 | stop processing: n_tokens = 260, truncated = 0
+0.14.370.376 I slot       select: id  0 | task -1 |  - checking sim = 1.000 (260/260) > 0.100
+0.14.370.377 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.14.370.381 I slot launch_slot_: id  0 | task 1 | processing task, is_child = 0
+0.14.370.393 I slot   operator(): id  0 | task 1 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 260
+0.14.370.394 I slot   operator(): id  0 | task 1 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.14.994.831 I slot      release: id  0 | task 1 | stop processing: n_tokens = 260, truncated = 0
+0.14.994.849 I slot       select: id  0 | task -1 |  - checking sim = 1.000 (260/260) > 0.100
+0.14.994.850 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.14.994.855 I slot launch_slot_: id  0 | task 4 | processing task, is_child = 0
+0.14.994.867 I slot   operator(): id  0 | task 4 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 260
+0.14.994.869 I slot   operator(): id  0 | task 4 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.15.616.317 I slot      release: id  0 | task 4 | stop processing: n_tokens = 260, truncated = 0
+0.15.616.335 I slot       select: id  0 | task -1 |  - checking sim = 1.000 (260/260) > 0.100
+0.15.616.336 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.15.616.339 I slot launch_slot_: id  0 | task 6 | processing task, is_child = 0
+0.15.616.351 I slot   operator(): id  0 | task 6 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 260
+0.15.616.353 I slot   operator(): id  0 | task 6 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.16.273.298 I slot      release: id  0 | task 6 | stop processing: n_tokens = 260, truncated = 0
+0.16.273.313 I srv  update_slots: all slots are idle
+0.16.275.245 I slot       select: id  0 | task -1 |  - checking sim = 0.091 (37/406) > 0.100
+0.16.275.248 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 260, t_last = 1546861764048
+0.16.275.252 I slot launch_slot_: id  0 | task 8 | processing task, is_child = 0
+0.16.275.267 I slot   operator(): id  0 | task 8 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 406
+0.16.275.268 I slot   operator(): id  0 | task 8 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.16.281.407 I sched_graph_realloc: graph reallocation: nodes = 6355 (changed = 0), splits = 12, n_same = 1, n_diff = 0
+0.17.295.889 I slot      release: id  0 | task 8 | stop processing: n_tokens = 406, truncated = 0
+0.17.295.909 I slot       select: id  0 | task -1 |  - checking sim = 0.093 (37/397) > 0.100
+0.17.295.910 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 406, t_last = 1546862786639
+0.17.295.914 I slot launch_slot_: id  0 | task 10 | processing task, is_child = 0
+0.17.295.927 I slot   operator(): id  0 | task 10 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 397
+0.17.295.929 I slot   operator(): id  0 | task 10 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.18.228.441 I slot      release: id  0 | task 10 | stop processing: n_tokens = 397, truncated = 0
+0.18.228.460 I slot       select: id  0 | task -1 |  - checking sim = 0.094 (36/383) > 0.100
+0.18.228.461 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 397, t_last = 1546863719191
+0.18.228.464 I slot launch_slot_: id  0 | task 12 | processing task, is_child = 0
+0.18.228.478 I slot   operator(): id  0 | task 12 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 383
+0.18.228.479 I slot   operator(): id  0 | task 12 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.19.108.420 I slot      release: id  0 | task 12 | stop processing: n_tokens = 383, truncated = 0
+0.19.108.448 I slot       select: id  0 | task -1 |  - checking sim = 0.089 (36/406) > 0.100
+0.19.108.449 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 383, t_last = 1546864599169
+0.19.108.453 I slot launch_slot_: id  0 | task 14 | processing task, is_child = 0
+0.19.108.468 I slot   operator(): id  0 | task 14 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 406
+0.19.108.470 I slot   operator(): id  0 | task 14 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.20.050.320 I slot      release: id  0 | task 14 | stop processing: n_tokens = 406, truncated = 0
+0.20.050.338 I slot       select: id  0 | task -1 |  - checking sim = 0.096 (36/375) > 0.100
+0.20.050.340 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 406, t_last = 1546865541070
+0.20.050.344 I slot launch_slot_: id  0 | task 16 | processing task, is_child = 0
+0.20.050.350 I slot   operator(): id  0 | task 16 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 375
+0.20.050.352 I slot   operator(): id  0 | task 16 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.20.834.884 I slot      release: id  0 | task 16 | stop processing: n_tokens = 375, truncated = 0
+0.20.834.903 I slot       select: id  0 | task -1 |  - checking sim = 0.099 (37/372) > 0.100
+0.20.834.905 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 375, t_last = 1546866325633
+0.20.834.908 I slot launch_slot_: id  0 | task 18 | processing task, is_child = 0
+0.20.834.916 I slot   operator(): id  0 | task 18 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 372
+0.20.834.917 I slot   operator(): id  0 | task 18 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.21.642.638 I slot      release: id  0 | task 18 | stop processing: n_tokens = 372, truncated = 0
+0.21.642.657 I slot       select: id  0 | task -1 |  - checking sim = 0.099 (37/375) > 0.100
+0.21.642.658 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 372, t_last = 1546867133388
+0.21.642.662 I slot launch_slot_: id  0 | task 20 | processing task, is_child = 0
+0.21.642.670 I slot   operator(): id  0 | task 20 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 375
+0.21.642.672 I slot   operator(): id  0 | task 20 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.22.434.762 I slot      release: id  0 | task 20 | stop processing: n_tokens = 375, truncated = 0
+0.22.434.787 I slot       select: id  0 | task -1 |  - checking sim = 0.090 (36/398) > 0.100
+0.22.434.788 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 375, t_last = 1546867925512
+0.22.434.793 I slot launch_slot_: id  0 | task 22 | processing task, is_child = 0
+0.22.434.801 I slot   operator(): id  0 | task 22 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 398
+0.22.434.802 I slot   operator(): id  0 | task 22 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.23.281.485 I slot      release: id  0 | task 22 | stop processing: n_tokens = 398, truncated = 0
+0.23.281.505 I slot       select: id  0 | task -1 |  - checking sim = 0.098 (36/367) > 0.100
+0.23.281.506 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 398, t_last = 1546868772234
+0.23.281.511 I slot launch_slot_: id  0 | task 24 | processing task, is_child = 0
+0.23.281.519 I slot   operator(): id  0 | task 24 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 367
+0.23.281.520 I slot   operator(): id  0 | task 24 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.24.083.346 I slot      release: id  0 | task 24 | stop processing: n_tokens = 367, truncated = 0
+0.24.083.365 I slot       select: id  0 | task -1 |  - checking sim = 0.098 (36/368) > 0.100
+0.24.083.366 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 367, t_last = 1546869574096
+0.24.083.369 I slot launch_slot_: id  0 | task 26 | processing task, is_child = 0
+0.24.083.376 I slot   operator(): id  0 | task 26 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 368
+0.24.083.377 I slot   operator(): id  0 | task 26 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.24.884.855 I slot      release: id  0 | task 26 | stop processing: n_tokens = 368, truncated = 0
+0.24.884.874 I slot       select: id  0 | task -1 |  - checking sim = 0.089 (36/405) > 0.100
+0.24.884.875 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 368, t_last = 1546870375605
+0.24.884.879 I slot launch_slot_: id  0 | task 28 | processing task, is_child = 0
+0.24.884.887 I slot   operator(): id  0 | task 28 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 405
+0.24.884.888 I slot   operator(): id  0 | task 28 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.25.768.448 I slot      release: id  0 | task 28 | stop processing: n_tokens = 405, truncated = 0
+0.25.768.466 I slot       select: id  0 | task -1 |  - checking sim = 0.096 (36/374) > 0.100
+0.25.768.467 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 405, t_last = 1546871259198
+0.25.768.471 I slot launch_slot_: id  0 | task 30 | processing task, is_child = 0
+0.25.768.478 I slot   operator(): id  0 | task 30 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 374
+0.25.768.479 I slot   operator(): id  0 | task 30 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.26.564.166 I slot      release: id  0 | task 30 | stop processing: n_tokens = 374, truncated = 0
+0.26.564.186 I slot       select: id  0 | task -1 |  - checking sim = 0.093 (36/387) > 0.100
+0.26.564.187 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 374, t_last = 1546872054917
+0.26.564.191 I slot launch_slot_: id  0 | task 32 | processing task, is_child = 0
+0.26.564.198 I slot   operator(): id  0 | task 32 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 387
+0.26.564.199 I slot   operator(): id  0 | task 32 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.27.375.689 I slot      release: id  0 | task 32 | stop processing: n_tokens = 387, truncated = 0
+0.27.375.710 I slot       select: id  0 | task -1 |  - checking sim = 0.092 (37/403) > 0.100
+0.27.375.712 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 387, t_last = 1546872866439
+0.27.375.716 I slot launch_slot_: id  0 | task 34 | processing task, is_child = 0
+0.27.375.723 I slot   operator(): id  0 | task 34 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 403
+0.27.375.725 I slot   operator(): id  0 | task 34 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.28.255.167 I slot      release: id  0 | task 34 | stop processing: n_tokens = 403, truncated = 0
+0.28.255.185 I slot       select: id  0 | task -1 |  - checking sim = 0.096 (37/385) > 0.100
+0.28.255.186 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 403, t_last = 1546873745917
+0.28.255.190 I slot launch_slot_: id  0 | task 36 | processing task, is_child = 0
+0.28.255.198 I slot   operator(): id  0 | task 36 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 385
+0.28.255.199 I slot   operator(): id  0 | task 36 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.29.060.324 I slot      release: id  0 | task 36 | stop processing: n_tokens = 385, truncated = 0
+0.29.060.344 I slot       select: id  0 | task -1 |  - checking sim = 0.091 (37/406) > 0.100
+0.29.060.345 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 385, t_last = 1546874551073
+0.29.060.349 I slot launch_slot_: id  0 | task 38 | processing task, is_child = 0
+0.29.060.358 I slot   operator(): id  0 | task 38 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 406
+0.29.060.360 I slot   operator(): id  0 | task 38 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.29.910.883 I slot      release: id  0 | task 38 | stop processing: n_tokens = 406, truncated = 0
+0.29.910.903 I slot       select: id  0 | task -1 |  - checking sim = 0.097 (36/373) > 0.100
+0.29.910.904 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 406, t_last = 1546875401632
+0.29.910.908 I slot launch_slot_: id  0 | task 40 | processing task, is_child = 0
+0.29.910.916 I slot   operator(): id  0 | task 40 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 373
+0.29.910.917 I slot   operator(): id  0 | task 40 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.30.699.150 I slot      release: id  0 | task 40 | stop processing: n_tokens = 373, truncated = 0
+0.30.699.169 I slot       select: id  0 | task -1 |  - checking sim = 0.089 (36/406) > 0.100
+0.30.699.171 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 373, t_last = 1546876189900
+0.30.699.174 I slot launch_slot_: id  0 | task 42 | processing task, is_child = 0
+0.30.699.180 I slot   operator(): id  0 | task 42 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 406
+0.30.699.181 I slot   operator(): id  0 | task 42 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.31.578.173 I slot      release: id  0 | task 42 | stop processing: n_tokens = 406, truncated = 0
+0.31.578.192 I slot       select: id  0 | task -1 |  - checking sim = 0.106 (43/406) > 0.100
+0.31.578.193 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.106 (> 0.100 thold), f_keep = 0.106
+0.31.578.197 I slot launch_slot_: id  0 | task 44 | processing task, is_child = 0
+0.31.578.204 I slot   operator(): id  0 | task 44 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 406
+0.31.578.205 I slot   operator(): id  0 | task 44 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.32.439.576 I slot      release: id  0 | task 44 | stop processing: n_tokens = 406, truncated = 0
+0.32.439.595 I slot       select: id  0 | task -1 |  - checking sim = 0.094 (36/384) > 0.100
+0.32.439.596 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 406, t_last = 1546877930326
+0.32.439.600 I slot launch_slot_: id  0 | task 46 | processing task, is_child = 0
+0.32.439.609 I slot   operator(): id  0 | task 46 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 384
+0.32.439.610 I slot   operator(): id  0 | task 46 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.33.274.360 I slot      release: id  0 | task 46 | stop processing: n_tokens = 384, truncated = 0
+0.33.274.381 I slot       select: id  0 | task -1 |  - checking sim = 0.093 (36/386) > 0.100
+0.33.274.382 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 384, t_last = 1546878765109
+0.33.274.386 I slot launch_slot_: id  0 | task 48 | processing task, is_child = 0
+0.33.274.395 I slot   operator(): id  0 | task 48 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 386
+0.33.274.397 I slot   operator(): id  0 | task 48 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.34.090.137 I slot      release: id  0 | task 48 | stop processing: n_tokens = 386, truncated = 0
+0.34.090.177 I slot       select: id  0 | task -1 |  - checking sim = 0.097 (36/373) > 0.100
+0.34.090.179 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 386, t_last = 1546879580888
+0.34.090.185 I slot launch_slot_: id  0 | task 50 | processing task, is_child = 0
+0.34.090.195 I slot   operator(): id  0 | task 50 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 373
+0.34.090.197 I slot   operator(): id  0 | task 50 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.34.883.963 I slot      release: id  0 | task 50 | stop processing: n_tokens = 373, truncated = 0
+0.34.883.999 I slot       select: id  0 | task -1 |  - checking sim = 0.098 (36/369) > 0.100
+0.34.884.000 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 373, t_last = 1546880374713
+0.34.884.004 I slot launch_slot_: id  0 | task 52 | processing task, is_child = 0
+0.34.884.011 I slot   operator(): id  0 | task 52 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 369
+0.34.884.013 I slot   operator(): id  0 | task 52 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.35.691.176 I slot      release: id  0 | task 52 | stop processing: n_tokens = 369, truncated = 0
+0.35.691.195 I slot       select: id  0 | task -1 |  - checking sim = 0.098 (36/367) > 0.100
+0.35.691.196 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 369, t_last = 1546881181926
+0.35.691.200 I slot launch_slot_: id  0 | task 54 | processing task, is_child = 0
+0.35.691.207 I slot   operator(): id  0 | task 54 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 367
+0.35.691.209 I slot   operator(): id  0 | task 54 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.36.519.743 I slot      release: id  0 | task 54 | stop processing: n_tokens = 367, truncated = 0
+0.36.519.762 I slot       select: id  0 | task -1 |  - checking sim = 0.090 (36/402) > 0.100
+0.36.519.763 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 367, t_last = 1546882010493
+0.36.519.767 I slot launch_slot_: id  0 | task 56 | processing task, is_child = 0
+0.36.519.775 I slot   operator(): id  0 | task 56 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 402
+0.36.519.776 I slot   operator(): id  0 | task 56 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.37.341.033 I slot      release: id  0 | task 56 | stop processing: n_tokens = 402, truncated = 0
+0.37.341.067 I slot       select: id  0 | task -1 |  - checking sim = 0.097 (36/370) > 0.100
+0.37.341.068 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 402, t_last = 1546882831783
+0.37.341.072 I slot launch_slot_: id  0 | task 58 | processing task, is_child = 0
+0.37.341.081 I slot   operator(): id  0 | task 58 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 370
+0.37.341.083 I slot   operator(): id  0 | task 58 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.38.132.931 I slot      release: id  0 | task 58 | stop processing: n_tokens = 370, truncated = 0
+0.38.132.958 I slot       select: id  0 | task -1 |  - checking sim = 0.094 (36/385) > 0.100
+0.38.132.959 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 370, t_last = 1546883623680
+0.38.132.963 I slot launch_slot_: id  0 | task 60 | processing task, is_child = 0
+0.38.132.970 I slot   operator(): id  0 | task 60 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 385
+0.38.132.972 I slot   operator(): id  0 | task 60 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.38.938.837 I slot      release: id  0 | task 60 | stop processing: n_tokens = 385, truncated = 0
+0.38.938.868 I slot       select: id  0 | task -1 |  - checking sim = 0.098 (36/366) > 0.100
+0.38.938.869 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 385, t_last = 1546884429586
+0.38.938.873 I slot launch_slot_: id  0 | task 62 | processing task, is_child = 0
+0.38.938.881 I slot   operator(): id  0 | task 62 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 366
+0.38.938.882 I slot   operator(): id  0 | task 62 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.39.724.475 I slot      release: id  0 | task 62 | stop processing: n_tokens = 366, truncated = 0
+0.39.724.494 I slot       select: id  0 | task -1 |  - checking sim = 0.098 (36/367) > 0.100
+0.39.724.496 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 366, t_last = 1546885215224
+0.39.724.500 I slot launch_slot_: id  0 | task 64 | processing task, is_child = 0
+0.39.724.509 I slot   operator(): id  0 | task 64 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 367
+0.39.724.510 I slot   operator(): id  0 | task 64 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.40.531.963 I slot      release: id  0 | task 64 | stop processing: n_tokens = 367, truncated = 0
+0.40.531.992 I slot       select: id  0 | task -1 |  - checking sim = 0.089 (36/406) > 0.100
+0.40.531.993 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 367, t_last = 1546886022712
+0.40.531.997 I slot launch_slot_: id  0 | task 66 | processing task, is_child = 0
+0.40.532.004 I slot   operator(): id  0 | task 66 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 406
+0.40.532.005 I slot   operator(): id  0 | task 66 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.41.378.330 I slot      release: id  0 | task 66 | stop processing: n_tokens = 406, truncated = 0
+0.41.378.348 I slot       select: id  0 | task -1 |  - checking sim = 0.096 (37/385) > 0.100
+0.41.378.349 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 406, t_last = 1546886869080
+0.41.378.353 I slot launch_slot_: id  0 | task 68 | processing task, is_child = 0
+0.41.378.360 I slot   operator(): id  0 | task 68 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 385
+0.41.378.361 I slot   operator(): id  0 | task 68 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.42.182.553 I slot      release: id  0 | task 68 | stop processing: n_tokens = 385, truncated = 0
+0.42.182.573 I slot       select: id  0 | task -1 |  - checking sim = 0.106 (41/387) > 0.100
+0.42.182.574 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.106 (> 0.100 thold), f_keep = 0.106
+0.42.182.577 I slot launch_slot_: id  0 | task 70 | processing task, is_child = 0
+0.42.182.586 I slot   operator(): id  0 | task 70 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 387
+0.42.182.587 I slot   operator(): id  0 | task 70 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.42.990.634 I slot      release: id  0 | task 70 | stop processing: n_tokens = 387, truncated = 0
+0.42.990.654 I slot       select: id  0 | task -1 |  - checking sim = 0.093 (37/398) > 0.100
+0.42.990.655 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 387, t_last = 1546888481384
+0.42.990.659 I slot launch_slot_: id  0 | task 72 | processing task, is_child = 0
+0.42.990.667 I slot   operator(): id  0 | task 72 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 398
+0.42.990.668 I slot   operator(): id  0 | task 72 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.43.806.531 I slot      release: id  0 | task 72 | stop processing: n_tokens = 398, truncated = 0
+0.43.806.552 I slot       select: id  0 | task -1 |  - checking sim = 0.096 (37/385) > 0.100
+0.43.806.553 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 398, t_last = 1546889297281
+0.43.806.556 I slot launch_slot_: id  0 | task 74 | processing task, is_child = 0
+0.43.806.563 I slot   operator(): id  0 | task 74 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 385
+0.43.806.565 I slot   operator(): id  0 | task 74 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.44.612.399 I slot      release: id  0 | task 74 | stop processing: n_tokens = 385, truncated = 0
+0.44.612.418 I slot       select: id  0 | task -1 |  - checking sim = 0.091 (37/405) > 0.100
+0.44.612.419 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 385, t_last = 1546890103149
+0.44.612.423 I slot launch_slot_: id  0 | task 76 | processing task, is_child = 0
+0.44.612.430 I slot   operator(): id  0 | task 76 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 405
+0.44.612.431 I slot   operator(): id  0 | task 76 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.45.438.038 I slot      release: id  0 | task 76 | stop processing: n_tokens = 405, truncated = 0
+0.45.438.056 I slot       select: id  0 | task -1 |  - checking sim = 0.098 (39/399) > 0.100
+0.45.438.057 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 405, t_last = 1546890928787
+0.45.438.061 I slot launch_slot_: id  0 | task 78 | processing task, is_child = 0
+0.45.438.068 I slot   operator(): id  0 | task 78 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 399
+0.45.438.069 I slot   operator(): id  0 | task 78 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.46.276.502 I slot      release: id  0 | task 78 | stop processing: n_tokens = 399, truncated = 0
+0.46.276.533 I slot       select: id  0 | task -1 |  - checking sim = 0.091 (37/406) > 0.100
+0.46.276.534 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 399, t_last = 1546891767252
+0.46.276.538 I slot launch_slot_: id  0 | task 80 | processing task, is_child = 0
+0.46.276.545 I slot   operator(): id  0 | task 80 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 406
+0.46.276.547 I slot   operator(): id  0 | task 80 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.47.152.262 I slot      release: id  0 | task 80 | stop processing: n_tokens = 406, truncated = 0
+0.47.152.280 I slot       select: id  0 | task -1 |  - checking sim = 0.099 (36/365) > 0.100
+0.47.152.282 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 406, t_last = 1546892643012
+0.47.152.286 I slot launch_slot_: id  0 | task 82 | processing task, is_child = 0
+0.47.152.294 I slot   operator(): id  0 | task 82 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 365
+0.47.152.295 I slot   operator(): id  0 | task 82 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.47.937.988 I slot      release: id  0 | task 82 | stop processing: n_tokens = 365, truncated = 0
+0.47.938.016 I slot       select: id  0 | task -1 |  - checking sim = 0.093 (36/386) > 0.100
+0.47.938.018 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 365, t_last = 1546893428738
+0.47.938.022 I slot launch_slot_: id  0 | task 84 | processing task, is_child = 0
+0.47.938.030 I slot   operator(): id  0 | task 84 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 386
+0.47.938.031 I slot   operator(): id  0 | task 84 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.48.746.850 I slot      release: id  0 | task 84 | stop processing: n_tokens = 386, truncated = 0
+0.48.746.868 I slot       select: id  0 | task -1 |  - checking sim = 0.091 (37/406) > 0.100
+0.48.746.869 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 386, t_last = 1546894237599
+0.48.746.872 I slot launch_slot_: id  0 | task 86 | processing task, is_child = 0
+0.48.746.879 I slot   operator(): id  0 | task 86 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 406
+0.48.746.880 I slot   operator(): id  0 | task 86 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.49.563.973 I slot      release: id  0 | task 86 | stop processing: n_tokens = 406, truncated = 0
+0.49.563.991 I slot       select: id  0 | task -1 |  - checking sim = 0.098 (36/366) > 0.100
+0.49.563.992 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 406, t_last = 1546895054722
+0.49.563.996 I slot launch_slot_: id  0 | task 88 | processing task, is_child = 0
+0.49.564.003 I slot   operator(): id  0 | task 88 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 366
+0.49.564.005 I slot   operator(): id  0 | task 88 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.50.322.189 I slot      release: id  0 | task 88 | stop processing: n_tokens = 366, truncated = 0
+0.50.322.220 I slot       select: id  0 | task -1 |  - checking sim = 0.093 (36/387) > 0.100
+0.50.322.221 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 366, t_last = 1546895812939
+0.50.322.225 I slot launch_slot_: id  0 | task 90 | processing task, is_child = 0
+0.50.322.232 I slot   operator(): id  0 | task 90 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 387
+0.50.322.233 I slot   operator(): id  0 | task 90 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.51.158.741 I slot      release: id  0 | task 90 | stop processing: n_tokens = 387, truncated = 0
+0.51.158.759 I slot       select: id  0 | task -1 |  - checking sim = 0.092 (37/402) > 0.100
+0.51.158.760 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 387, t_last = 1546896649490
+0.51.158.764 I slot launch_slot_: id  0 | task 92 | processing task, is_child = 0
+0.51.158.771 I slot   operator(): id  0 | task 92 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 402
+0.51.158.772 I slot   operator(): id  0 | task 92 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.52.018.605 I slot      release: id  0 | task 92 | stop processing: n_tokens = 402, truncated = 0
+0.52.018.623 I slot       select: id  0 | task -1 |  - checking sim = 0.096 (37/385) > 0.100
+0.52.018.624 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 402, t_last = 1546897509354
+0.52.018.628 I slot launch_slot_: id  0 | task 94 | processing task, is_child = 0
+0.52.018.636 I slot   operator(): id  0 | task 94 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 385
+0.52.018.638 I slot   operator(): id  0 | task 94 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.52.807.458 I slot      release: id  0 | task 94 | stop processing: n_tokens = 385, truncated = 0
+0.52.807.477 I slot       select: id  0 | task -1 |  - checking sim = 0.096 (36/374) > 0.100
+0.52.807.478 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 385, t_last = 1546898298207
+0.52.807.482 I slot launch_slot_: id  0 | task 96 | processing task, is_child = 0
+0.52.807.490 I slot   operator(): id  0 | task 96 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 374
+0.52.807.492 I slot   operator(): id  0 | task 96 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.53.583.260 I slot      release: id  0 | task 96 | stop processing: n_tokens = 374, truncated = 0
+0.53.583.278 I slot       select: id  0 | task -1 |  - checking sim = 0.093 (36/387) > 0.100
+0.53.583.279 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 374, t_last = 1546899074009
+0.53.583.283 I slot launch_slot_: id  0 | task 98 | processing task, is_child = 0
+0.53.583.290 I slot   operator(): id  0 | task 98 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 387
+0.53.583.291 I slot   operator(): id  0 | task 98 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.54.391.695 I slot      release: id  0 | task 98 | stop processing: n_tokens = 387, truncated = 0
+0.54.391.723 I slot       select: id  0 | task -1 |  - checking sim = 0.091 (37/406) > 0.100
+0.54.391.724 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 387, t_last = 1546899882445
+0.54.391.728 I slot launch_slot_: id  0 | task 100 | processing task, is_child = 0
+0.54.391.737 I slot   operator(): id  0 | task 100 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 406
+0.54.391.738 I slot   operator(): id  0 | task 100 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.55.231.258 I slot      release: id  0 | task 100 | stop processing: n_tokens = 406, truncated = 0
+0.55.231.288 I slot       select: id  0 | task -1 |  - checking sim = 0.092 (37/403) > 0.100
+0.55.231.289 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 406, t_last = 1546900722008
+0.55.231.293 I slot launch_slot_: id  0 | task 102 | processing task, is_child = 0
+0.55.231.300 I slot   operator(): id  0 | task 102 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 403
+0.55.231.302 I slot   operator(): id  0 | task 102 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.56.051.979 I slot      release: id  0 | task 102 | stop processing: n_tokens = 403, truncated = 0
+0.56.051.997 I slot       select: id  0 | task -1 |  - checking sim = 0.098 (36/368) > 0.100
+0.56.051.998 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 403, t_last = 1546901542729
+0.56.052.002 I slot launch_slot_: id  0 | task 104 | processing task, is_child = 0
+0.56.052.010 I slot   operator(): id  0 | task 104 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 368
+0.56.052.011 I slot   operator(): id  0 | task 104 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.56.860.972 I slot      release: id  0 | task 104 | stop processing: n_tokens = 368, truncated = 0
+0.56.860.991 I slot       select: id  0 | task -1 |  - checking sim = 0.089 (36/406) > 0.100
+0.56.860.993 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 368, t_last = 1546902351722
+0.56.860.996 I slot launch_slot_: id  0 | task 106 | processing task, is_child = 0
+0.56.861.004 I slot   operator(): id  0 | task 106 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 406
+0.56.861.005 I slot   operator(): id  0 | task 106 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.57.692.595 I slot      release: id  0 | task 106 | stop processing: n_tokens = 406, truncated = 0
+0.57.692.615 I slot       select: id  0 | task -1 |  - checking sim = 0.103 (42/406) > 0.100
+0.57.692.617 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.103 (> 0.100 thold), f_keep = 0.103
+0.57.692.620 I slot launch_slot_: id  0 | task 108 | processing task, is_child = 0
+0.57.692.627 I slot   operator(): id  0 | task 108 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 406
+0.57.692.629 I slot   operator(): id  0 | task 108 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.58.540.044 I slot      release: id  0 | task 108 | stop processing: n_tokens = 406, truncated = 0
+0.58.540.074 I slot       select: id  0 | task -1 |  - checking sim = 0.093 (37/397) > 0.100
+0.58.540.076 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 406, t_last = 1546904030794
+0.58.540.079 I slot launch_slot_: id  0 | task 110 | processing task, is_child = 0
+0.58.540.087 I slot   operator(): id  0 | task 110 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 397
+0.58.540.088 I slot   operator(): id  0 | task 110 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.59.370.497 I slot      release: id  0 | task 110 | stop processing: n_tokens = 397, truncated = 0
+0.59.370.517 I slot       select: id  0 | task -1 |  - checking sim = 0.096 (39/405) > 0.100
+0.59.370.518 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 397, t_last = 1546904861247
+0.59.370.523 I slot launch_slot_: id  0 | task 112 | processing task, is_child = 0
+0.59.370.530 I slot   operator(): id  0 | task 112 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 405
+0.59.370.531 I slot   operator(): id  0 | task 112 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.00.196.621 I slot      release: id  0 | task 112 | stop processing: n_tokens = 405, truncated = 0
+1.00.196.637 I slot       select: id  0 | task -1 |  - checking sim = 0.096 (36/375) > 0.100
+1.00.196.638 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 405, t_last = 1546905687370
+1.00.196.642 I slot launch_slot_: id  0 | task 114 | processing task, is_child = 0
+1.00.196.650 I slot   operator(): id  0 | task 114 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 375
+1.00.196.652 I slot   operator(): id  0 | task 114 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.01.004.605 I slot      release: id  0 | task 114 | stop processing: n_tokens = 375, truncated = 0
+1.01.004.624 I slot       select: id  0 | task -1 |  - checking sim = 0.099 (37/373) > 0.100
+1.01.004.626 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 375, t_last = 1546906495354
+1.01.004.630 I slot launch_slot_: id  0 | task 116 | processing task, is_child = 0
+1.01.004.637 I slot   operator(): id  0 | task 116 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 373
+1.01.004.638 I slot   operator(): id  0 | task 116 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.01.766.546 I slot      release: id  0 | task 116 | stop processing: n_tokens = 373, truncated = 0
+1.01.766.565 I slot       select: id  0 | task -1 |  - checking sim = 0.090 (36/399) > 0.100
+1.01.766.566 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 373, t_last = 1546907257296
+1.01.766.570 I slot launch_slot_: id  0 | task 118 | processing task, is_child = 0
+1.01.766.578 I slot   operator(): id  0 | task 118 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 399
+1.01.766.579 I slot   operator(): id  0 | task 118 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.02.598.999 I slot      release: id  0 | task 118 | stop processing: n_tokens = 399, truncated = 0
+1.02.599.019 I slot       select: id  0 | task -1 |  - checking sim = 0.096 (36/375) > 0.100
+1.02.599.020 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 399, t_last = 1546908089749
+1.02.599.024 I slot launch_slot_: id  0 | task 120 | processing task, is_child = 0
+1.02.599.031 I slot   operator(): id  0 | task 120 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 375
+1.02.599.032 I slot   operator(): id  0 | task 120 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.03.378.438 I slot      release: id  0 | task 120 | stop processing: n_tokens = 375, truncated = 0
+1.03.378.466 I slot       select: id  0 | task -1 |  - checking sim = 0.099 (37/372) > 0.100
+1.03.378.467 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 375, t_last = 1546908869187
+1.03.378.471 I slot launch_slot_: id  0 | task 122 | processing task, is_child = 0
+1.03.378.480 I slot   operator(): id  0 | task 122 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 372
+1.03.378.481 I slot   operator(): id  0 | task 122 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.04.181.415 I slot      release: id  0 | task 122 | stop processing: n_tokens = 372, truncated = 0
+1.04.181.433 I slot       select: id  0 | task -1 |  - checking sim = 0.089 (36/406) > 0.100
+1.04.181.434 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 372, t_last = 1546909672164
+1.04.181.437 I slot launch_slot_: id  0 | task 124 | processing task, is_child = 0
+1.04.181.444 I slot   operator(): id  0 | task 124 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 406
+1.04.181.446 I slot   operator(): id  0 | task 124 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.05.047.307 I slot      release: id  0 | task 124 | stop processing: n_tokens = 406, truncated = 0
+1.05.047.329 I slot       select: id  0 | task -1 |  - checking sim = 0.098 (36/367) > 0.100
+1.05.047.330 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 406, t_last = 1546910538057
+1.05.047.333 I slot launch_slot_: id  0 | task 126 | processing task, is_child = 0
+1.05.047.341 I slot   operator(): id  0 | task 126 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 367
+1.05.047.342 I slot   operator(): id  0 | task 126 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.05.817.127 I slot      release: id  0 | task 126 | stop processing: n_tokens = 367, truncated = 0
+1.05.817.158 I slot       select: id  0 | task -1 |  - checking sim = 0.094 (36/385) > 0.100
+1.05.817.160 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 367, t_last = 1546911307877
+1.05.817.163 I slot launch_slot_: id  0 | task 128 | processing task, is_child = 0
+1.05.817.170 I slot   operator(): id  0 | task 128 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 385
+1.05.817.172 I slot   operator(): id  0 | task 128 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.06.626.671 I slot      release: id  0 | task 128 | stop processing: n_tokens = 385, truncated = 0
+1.06.626.691 I slot       select: id  0 | task -1 |  - checking sim = 0.106 (41/386) > 0.100
+1.06.626.692 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.106 (> 0.100 thold), f_keep = 0.106
+1.06.626.697 I slot launch_slot_: id  0 | task 130 | processing task, is_child = 0
+1.06.626.704 I slot   operator(): id  0 | task 130 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 386
+1.06.626.706 I slot   operator(): id  0 | task 130 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.07.432.184 I slot      release: id  0 | task 130 | stop processing: n_tokens = 386, truncated = 0
+1.07.432.201 I slot       select: id  0 | task -1 |  - checking sim = 0.097 (36/370) > 0.100
+1.07.432.202 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 386, t_last = 1546912922933
+1.07.432.206 I slot launch_slot_: id  0 | task 132 | processing task, is_child = 0
+1.07.432.213 I slot   operator(): id  0 | task 132 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 370
+1.07.432.214 I slot   operator(): id  0 | task 132 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.08.233.949 I slot      release: id  0 | task 132 | stop processing: n_tokens = 370, truncated = 0
+1.08.233.967 I slot       select: id  0 | task -1 |  - checking sim = 0.098 (36/367) > 0.100
+1.08.233.968 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 370, t_last = 1546913724699
+1.08.233.972 I slot launch_slot_: id  0 | task 134 | processing task, is_child = 0
+1.08.233.979 I slot   operator(): id  0 | task 134 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 367
+1.08.233.980 I slot   operator(): id  0 | task 134 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.09.021.186 I slot      release: id  0 | task 134 | stop processing: n_tokens = 367, truncated = 0
+1.09.021.204 I slot       select: id  0 | task -1 |  - checking sim = 0.089 (36/406) > 0.100
+1.09.021.205 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 367, t_last = 1546914511936
+1.09.021.209 I slot launch_slot_: id  0 | task 136 | processing task, is_child = 0
+1.09.021.217 I slot   operator(): id  0 | task 136 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 406
+1.09.021.219 I slot   operator(): id  0 | task 136 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.09.851.911 I slot      release: id  0 | task 136 | stop processing: n_tokens = 406, truncated = 0
+1.09.851.946 I slot       select: id  0 | task -1 |  - checking sim = 0.106 (43/406) > 0.100
+1.09.851.947 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.106 (> 0.100 thold), f_keep = 0.106
+1.09.851.951 I slot launch_slot_: id  0 | task 138 | processing task, is_child = 0
+1.09.851.958 I slot   operator(): id  0 | task 138 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 406
+1.09.851.959 I slot   operator(): id  0 | task 138 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.10.696.440 I slot      release: id  0 | task 138 | stop processing: n_tokens = 406, truncated = 0
+1.10.696.459 I slot       select: id  0 | task -1 |  - checking sim = 0.094 (36/383) > 0.100
+1.10.696.460 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 406, t_last = 1546916187190
+1.10.696.464 I slot launch_slot_: id  0 | task 140 | processing task, is_child = 0
+1.10.696.471 I slot   operator(): id  0 | task 140 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 383
+1.10.696.472 I slot   operator(): id  0 | task 140 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.11.513.450 I slot      release: id  0 | task 140 | stop processing: n_tokens = 383, truncated = 0
+1.11.513.469 I slot       select: id  0 | task -1 |  - checking sim = 0.093 (36/386) > 0.100
+1.11.513.471 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 383, t_last = 1546917004200
+1.11.513.475 I slot launch_slot_: id  0 | task 142 | processing task, is_child = 0
+1.11.513.483 I slot   operator(): id  0 | task 142 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 386
+1.11.513.485 I slot   operator(): id  0 | task 142 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.12.305.647 I slot      release: id  0 | task 142 | stop processing: n_tokens = 386, truncated = 0
+1.12.305.666 I slot       select: id  0 | task -1 |  - checking sim = 0.094 (36/384) > 0.100
+1.12.305.667 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 386, t_last = 1546917796396
+1.12.305.671 I slot launch_slot_: id  0 | task 144 | processing task, is_child = 0
+1.12.305.679 I slot   operator(): id  0 | task 144 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 384
+1.12.305.680 I slot   operator(): id  0 | task 144 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.13.141.210 I slot      release: id  0 | task 144 | stop processing: n_tokens = 384, truncated = 0
+1.13.141.241 I slot       select: id  0 | task -1 |  - checking sim = 0.098 (36/367) > 0.100
+1.13.141.243 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 384, t_last = 1546918631960
+1.13.141.246 I slot launch_slot_: id  0 | task 146 | processing task, is_child = 0
+1.13.141.254 I slot   operator(): id  0 | task 146 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 367
+1.13.141.255 I slot   operator(): id  0 | task 146 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.13.905.407 I slot      release: id  0 | task 146 | stop processing: n_tokens = 367, truncated = 0
+1.13.905.425 I slot       select: id  0 | task -1 |  - checking sim = 0.097 (36/373) > 0.100
+1.13.905.427 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 367, t_last = 1546919396157
+1.13.905.432 I slot launch_slot_: id  0 | task 148 | processing task, is_child = 0
+1.13.905.439 I slot   operator(): id  0 | task 148 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 373
+1.13.905.440 I slot   operator(): id  0 | task 148 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.14.682.906 I slot      release: id  0 | task 148 | stop processing: n_tokens = 373, truncated = 0
+1.14.682.938 I slot       select: id  0 | task -1 |  - checking sim = 0.090 (36/398) > 0.100
+1.14.682.939 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 373, t_last = 1546920173656
+1.14.682.942 I slot launch_slot_: id  0 | task 150 | processing task, is_child = 0
+1.14.682.949 I slot   operator(): id  0 | task 150 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 398
+1.14.682.951 I slot   operator(): id  0 | task 150 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.15.525.773 I slot      release: id  0 | task 150 | stop processing: n_tokens = 398, truncated = 0
+1.15.525.805 I slot       select: id  0 | task -1 |  - checking sim = 0.096 (39/405) > 0.100
+1.15.525.806 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 398, t_last = 1546921016522
+1.15.525.810 I slot launch_slot_: id  0 | task 152 | processing task, is_child = 0
+1.15.525.820 I slot   operator(): id  0 | task 152 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 405
+1.15.525.821 I slot   operator(): id  0 | task 152 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.16.352.526 I slot      release: id  0 | task 152 | stop processing: n_tokens = 405, truncated = 0
+1.16.352.547 I slot       select: id  0 | task -1 |  - checking sim = 0.098 (39/398) > 0.100
+1.16.352.548 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 405, t_last = 1546921843275
+1.16.352.552 I slot launch_slot_: id  0 | task 154 | processing task, is_child = 0
+1.16.352.559 I slot   operator(): id  0 | task 154 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 398
+1.16.352.560 I slot   operator(): id  0 | task 154 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.17.211.407 I slot      release: id  0 | task 154 | stop processing: n_tokens = 398, truncated = 0
+1.17.211.424 I slot       select: id  0 | task -1 |  - checking sim = 0.098 (36/369) > 0.100
+1.17.211.426 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 398, t_last = 1546922702156
+1.17.211.430 I slot launch_slot_: id  0 | task 156 | processing task, is_child = 0
+1.17.211.438 I slot   operator(): id  0 | task 156 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 369
+1.17.211.439 I slot   operator(): id  0 | task 156 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.18.003.659 I slot      release: id  0 | task 156 | stop processing: n_tokens = 369, truncated = 0
+1.18.003.679 I slot       select: id  0 | task -1 |  - checking sim = 0.089 (36/406) > 0.100
+1.18.003.680 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 369, t_last = 1546923494408
+1.18.003.685 I slot launch_slot_: id  0 | task 158 | processing task, is_child = 0
+1.18.003.693 I slot   operator(): id  0 | task 158 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 406
+1.18.003.694 I slot   operator(): id  0 | task 158 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.18.853.902 I slot      release: id  0 | task 158 | stop processing: n_tokens = 406, truncated = 0
+1.18.853.920 I slot       select: id  0 | task -1 |  - checking sim = 0.103 (42/406) > 0.100
+1.18.853.921 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.103 (> 0.100 thold), f_keep = 0.103
+1.18.853.925 I slot launch_slot_: id  0 | task 160 | processing task, is_child = 0
+1.18.853.932 I slot   operator(): id  0 | task 160 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 406
+1.18.853.933 I slot   operator(): id  0 | task 160 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.19.675.898 I slot      release: id  0 | task 160 | stop processing: n_tokens = 406, truncated = 0
+1.19.675.917 I slot       select: id  0 | task -1 |  - checking sim = 0.099 (36/365) > 0.100
+1.19.675.918 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 406, t_last = 1546925166647
+1.19.675.921 I slot launch_slot_: id  0 | task 162 | processing task, is_child = 0
+1.19.675.929 I slot   operator(): id  0 | task 162 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 365
+1.19.675.930 I slot   operator(): id  0 | task 162 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.20.483.702 I slot      release: id  0 | task 162 | stop processing: n_tokens = 365, truncated = 0
+1.20.483.732 I slot       select: id  0 | task -1 |  - checking sim = 0.094 (36/385) > 0.100
+1.20.483.734 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 365, t_last = 1546925974452
+1.20.483.737 I slot launch_slot_: id  0 | task 164 | processing task, is_child = 0
+1.20.483.744 I slot   operator(): id  0 | task 164 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 385
+1.20.483.746 I slot   operator(): id  0 | task 164 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.21.332.509 I slot      release: id  0 | task 164 | stop processing: n_tokens = 385, truncated = 0
+1.21.332.528 I slot       select: id  0 | task -1 |  - checking sim = 0.106 (41/385) > 0.100
+1.21.332.529 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.106 (> 0.100 thold), f_keep = 0.106
+1.21.332.533 I slot launch_slot_: id  0 | task 166 | processing task, is_child = 0
+1.21.332.540 I slot   operator(): id  0 | task 166 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 385
+1.21.332.542 I slot   operator(): id  0 | task 166 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.22.132.303 I slot      release: id  0 | task 166 | stop processing: n_tokens = 385, truncated = 0
+1.22.132.323 I slot       select: id  0 | task -1 |  - checking sim = 0.098 (36/367) > 0.100
+1.22.132.324 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 385, t_last = 1546927623053
+1.22.132.328 I slot launch_slot_: id  0 | task 168 | processing task, is_child = 0
+1.22.132.334 I slot   operator(): id  0 | task 168 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 367
+1.22.132.335 I slot   operator(): id  0 | task 168 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.22.896.359 I slot      release: id  0 | task 168 | stop processing: n_tokens = 367, truncated = 0
+1.22.896.378 I slot       select: id  0 | task -1 |  - checking sim = 0.089 (36/405) > 0.100
+1.22.896.379 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 367, t_last = 1546928387109
+1.22.896.382 I slot launch_slot_: id  0 | task 170 | processing task, is_child = 0
+1.22.896.389 I slot   operator(): id  0 | task 170 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 405
+1.22.896.391 I slot   operator(): id  0 | task 170 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.23.772.062 I slot      release: id  0 | task 170 | stop processing: n_tokens = 405, truncated = 0
+1.23.772.085 I slot       select: id  0 | task -1 |  - checking sim = 0.098 (36/367) > 0.100
+1.23.772.087 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 405, t_last = 1546929262811
+1.23.772.091 I slot launch_slot_: id  0 | task 172 | processing task, is_child = 0
+1.23.772.098 I slot   operator(): id  0 | task 172 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 367
+1.23.772.100 I slot   operator(): id  0 | task 172 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.24.580.680 I slot      release: id  0 | task 172 | stop processing: n_tokens = 367, truncated = 0
+1.24.580.702 I slot       select: id  0 | task -1 |  - checking sim = 0.096 (36/375) > 0.100
+1.24.580.704 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 367, t_last = 1546930071429
+1.24.580.708 I slot launch_slot_: id  0 | task 174 | processing task, is_child = 0
+1.24.580.716 I slot   operator(): id  0 | task 174 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 375
+1.24.580.717 I slot   operator(): id  0 | task 174 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.25.372.026 I slot      release: id  0 | task 174 | stop processing: n_tokens = 375, truncated = 0
+1.25.372.047 I slot       select: id  0 | task -1 |  - checking sim = 0.099 (37/372) > 0.100
+1.25.372.048 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 375, t_last = 1546930862777
+1.25.372.052 I slot launch_slot_: id  0 | task 176 | processing task, is_child = 0
+1.25.372.069 I slot   operator(): id  0 | task 176 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 372
+1.25.372.070 I slot   operator(): id  0 | task 176 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.26.150.045 I slot      release: id  0 | task 176 | stop processing: n_tokens = 372, truncated = 0
+1.26.150.065 I slot       select: id  0 | task -1 |  - checking sim = 0.094 (36/385) > 0.100
+1.26.150.066 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 372, t_last = 1546931640795
+1.26.150.070 I slot launch_slot_: id  0 | task 178 | processing task, is_child = 0
+1.26.150.077 I slot   operator(): id  0 | task 178 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 385
+1.26.150.078 I slot   operator(): id  0 | task 178 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.27.003.546 I slot      release: id  0 | task 178 | stop processing: n_tokens = 385, truncated = 0
+1.27.003.577 I slot       select: id  0 | task -1 |  - checking sim = 0.097 (36/373) > 0.100
+1.27.003.578 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 385, t_last = 1546932494295
+1.27.003.583 I slot launch_slot_: id  0 | task 180 | processing task, is_child = 0
+1.27.003.591 I slot   operator(): id  0 | task 180 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 373
+1.27.003.592 I slot   operator(): id  0 | task 180 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.27.830.424 I slot      release: id  0 | task 180 | stop processing: n_tokens = 373, truncated = 0
+1.27.830.444 I slot       select: id  0 | task -1 |  - checking sim = 0.098 (36/368) > 0.100
+1.27.830.445 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 373, t_last = 1546933321174
+1.27.830.449 I slot launch_slot_: id  0 | task 182 | processing task, is_child = 0
+1.27.830.456 I slot   operator(): id  0 | task 182 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 368
+1.27.830.457 I slot   operator(): id  0 | task 182 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.28.618.944 I slot      release: id  0 | task 182 | stop processing: n_tokens = 368, truncated = 0
+1.28.618.963 I slot       select: id  0 | task -1 |  - checking sim = 0.089 (36/406) > 0.100
+1.28.618.964 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 368, t_last = 1546934109694
+1.28.618.968 I slot launch_slot_: id  0 | task 184 | processing task, is_child = 0
+1.28.618.974 I slot   operator(): id  0 | task 184 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 406
+1.28.618.976 I slot   operator(): id  0 | task 184 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.29.465.468 I slot      release: id  0 | task 184 | stop processing: n_tokens = 406, truncated = 0
+1.29.465.486 I slot       select: id  0 | task -1 |  - checking sim = 0.106 (43/406) > 0.100
+1.29.465.487 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.106 (> 0.100 thold), f_keep = 0.106
+1.29.465.492 I slot launch_slot_: id  0 | task 186 | processing task, is_child = 0
+1.29.465.499 I slot   operator(): id  0 | task 186 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 406
+1.29.465.500 I slot   operator(): id  0 | task 186 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.30.279.611 I slot      release: id  0 | task 186 | stop processing: n_tokens = 406, truncated = 0
+1.30.279.641 I slot       select: id  0 | task -1 |  - checking sim = 0.097 (36/373) > 0.100
+1.30.279.642 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 406, t_last = 1546935770361
+1.30.279.646 I slot launch_slot_: id  0 | task 188 | processing task, is_child = 0
+1.30.279.654 I slot   operator(): id  0 | task 188 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 373
+1.30.279.655 I slot   operator(): id  0 | task 188 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.31.051.517 I slot      release: id  0 | task 188 | stop processing: n_tokens = 373, truncated = 0
+1.31.051.536 I slot       select: id  0 | task -1 |  - checking sim = 0.098 (36/367) > 0.100
+1.31.051.537 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 373, t_last = 1546936542266
+1.31.051.541 I slot launch_slot_: id  0 | task 190 | processing task, is_child = 0
+1.31.051.549 I slot   operator(): id  0 | task 190 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 367
+1.31.051.550 I slot   operator(): id  0 | task 190 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.31.824.893 I slot      release: id  0 | task 190 | stop processing: n_tokens = 367, truncated = 0
+1.31.824.911 I slot       select: id  0 | task -1 |  - checking sim = 0.090 (36/398) > 0.100
+1.31.824.912 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 367, t_last = 1546937315644
+1.31.824.916 I slot launch_slot_: id  0 | task 192 | processing task, is_child = 0
+1.31.824.923 I slot   operator(): id  0 | task 192 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 398
+1.31.824.924 I slot   operator(): id  0 | task 192 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.32.675.320 I slot      release: id  0 | task 192 | stop processing: n_tokens = 398, truncated = 0
+1.32.675.337 I slot       select: id  0 | task -1 |  - checking sim = 0.091 (37/406) > 0.100
+1.32.675.338 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 398, t_last = 1546938166069
+1.32.675.342 I slot launch_slot_: id  0 | task 194 | processing task, is_child = 0
+1.32.675.349 I slot   operator(): id  0 | task 194 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 406
+1.32.675.350 I slot   operator(): id  0 | task 194 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.33.512.337 I slot      release: id  0 | task 194 | stop processing: n_tokens = 406, truncated = 0
+1.33.512.356 I slot       select: id  0 | task -1 |  - checking sim = 0.103 (42/406) > 0.100
+1.33.512.357 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.103 (> 0.100 thold), f_keep = 0.103
+1.33.512.360 I slot launch_slot_: id  0 | task 196 | processing task, is_child = 0
+1.33.512.368 I slot   operator(): id  0 | task 196 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 406
+1.33.512.370 I slot   operator(): id  0 | task 196 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.34.360.578 I slot      release: id  0 | task 196 | stop processing: n_tokens = 406, truncated = 0
+1.34.360.598 I slot       select: id  0 | task -1 |  - checking sim = 0.096 (37/387) > 0.100
+1.34.360.599 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 406, t_last = 1546939851327
+1.34.360.602 I slot launch_slot_: id  0 | task 198 | processing task, is_child = 0
+1.34.360.609 I slot   operator(): id  0 | task 198 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 387
+1.34.360.611 I slot   operator(): id  0 | task 198 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.35.165.606 I slot      release: id  0 | task 198 | stop processing: n_tokens = 387, truncated = 0
+1.35.165.627 I slot       select: id  0 | task -1 |  - checking sim = 0.096 (36/375) > 0.100
+1.35.165.629 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 387, t_last = 1546940656357
+1.35.165.633 I slot launch_slot_: id  0 | task 200 | processing task, is_child = 0
+1.35.165.641 I slot   operator(): id  0 | task 200 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 375
+1.35.165.642 I slot   operator(): id  0 | task 200 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.35.965.380 I slot      release: id  0 | task 200 | stop processing: n_tokens = 375, truncated = 0
+1.35.965.399 I slot       select: id  0 | task -1 |  - checking sim = 0.096 (37/384) > 0.100
+1.35.965.400 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 375, t_last = 1546941456129
+1.35.965.404 I slot launch_slot_: id  0 | task 202 | processing task, is_child = 0
+1.35.965.410 I slot   operator(): id  0 | task 202 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 384
+1.35.965.412 I slot   operator(): id  0 | task 202 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.36.793.749 I slot      release: id  0 | task 202 | stop processing: n_tokens = 384, truncated = 0
+1.36.793.766 I slot       select: id  0 | task -1 |  - checking sim = 0.098 (36/369) > 0.100
+1.36.793.767 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 384, t_last = 1546942284499
+1.36.793.771 I slot launch_slot_: id  0 | task 204 | processing task, is_child = 0
+1.36.793.779 I slot   operator(): id  0 | task 204 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 369
+1.36.793.780 I slot   operator(): id  0 | task 204 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.37.578.042 I slot      release: id  0 | task 204 | stop processing: n_tokens = 369, truncated = 0
+1.37.578.059 I slot       select: id  0 | task -1 |  - checking sim = 0.089 (36/406) > 0.100
+1.37.578.060 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 369, t_last = 1546943068791
+1.37.578.064 I slot launch_slot_: id  0 | task 206 | processing task, is_child = 0
+1.37.578.071 I slot   operator(): id  0 | task 206 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 406
+1.37.578.073 I slot   operator(): id  0 | task 206 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.38.420.947 I slot      release: id  0 | task 206 | stop processing: n_tokens = 406, truncated = 0
+1.38.420.966 I slot       select: id  0 | task -1 |  - checking sim = 0.103 (42/406) > 0.100
+1.38.420.967 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.103 (> 0.100 thold), f_keep = 0.103
+1.38.420.971 I slot launch_slot_: id  0 | task 208 | processing task, is_child = 0
+1.38.420.978 I slot   operator(): id  0 | task 208 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 406
+1.38.420.979 I slot   operator(): id  0 | task 208 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.39.247.523 I slot      release: id  0 | task 208 | stop processing: n_tokens = 406, truncated = 0
+1.39.247.554 I slot       select: id  0 | task -1 |  - checking sim = 0.106 (43/406) > 0.100
+1.39.247.555 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.106 (> 0.100 thold), f_keep = 0.106
+1.39.247.558 I slot launch_slot_: id  0 | task 210 | processing task, is_child = 0
+1.39.247.565 I slot   operator(): id  0 | task 210 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 406
+1.39.247.567 I slot   operator(): id  0 | task 210 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.40.083.211 I slot      release: id  0 | task 210 | stop processing: n_tokens = 406, truncated = 0
+1.40.083.229 I slot       select: id  0 | task -1 |  - checking sim = 0.096 (37/385) > 0.100
+1.40.083.230 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 406, t_last = 1546945573960
+1.40.083.234 I slot launch_slot_: id  0 | task 212 | processing task, is_child = 0
+1.40.083.241 I slot   operator(): id  0 | task 212 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 385
+1.40.083.242 I slot   operator(): id  0 | task 212 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.40.919.896 I slot      release: id  0 | task 212 | stop processing: n_tokens = 385, truncated = 0
+1.40.919.915 I slot       select: id  0 | task -1 |  - checking sim = 0.091 (37/406) > 0.100
+1.40.919.916 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 385, t_last = 1546946410646
+1.40.919.921 I slot launch_slot_: id  0 | task 214 | processing task, is_child = 0
+1.40.919.929 I slot   operator(): id  0 | task 214 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 406
+1.40.919.930 I slot   operator(): id  0 | task 214 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.41.776.637 I slot      release: id  0 | task 214 | stop processing: n_tokens = 406, truncated = 0
+1.41.776.655 I slot       select: id  0 | task -1 |  - checking sim = 0.092 (37/403) > 0.100
+1.41.776.657 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 406, t_last = 1546947267386
+1.41.776.660 I slot launch_slot_: id  0 | task 216 | processing task, is_child = 0
+1.41.776.667 I slot   operator(): id  0 | task 216 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 403
+1.41.776.668 I slot   operator(): id  0 | task 216 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.42.607.568 I slot      release: id  0 | task 216 | stop processing: n_tokens = 403, truncated = 0
+1.42.607.593 I slot       select: id  0 | task -1 |  - checking sim = 0.096 (37/385) > 0.100
+1.42.607.594 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 403, t_last = 1546948098317
+1.42.607.597 I slot launch_slot_: id  0 | task 218 | processing task, is_child = 0
+1.42.607.604 I slot   operator(): id  0 | task 218 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 385
+1.42.607.605 I slot   operator(): id  0 | task 218 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.43.443.300 I slot      release: id  0 | task 218 | stop processing: n_tokens = 385, truncated = 0
+1.43.443.317 I slot       select: id  0 | task -1 |  - checking sim = 0.093 (37/399) > 0.100
+1.43.443.319 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 385, t_last = 1546948934050
+1.43.443.323 I slot launch_slot_: id  0 | task 220 | processing task, is_child = 0
+1.43.443.330 I slot   operator(): id  0 | task 220 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 399
+1.43.443.331 I slot   operator(): id  0 | task 220 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.44.276.133 I slot      release: id  0 | task 220 | stop processing: n_tokens = 399, truncated = 0
+1.44.276.150 I slot       select: id  0 | task -1 |  - checking sim = 0.096 (36/374) > 0.100
+1.44.276.151 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 399, t_last = 1546949766882
+1.44.276.155 I slot launch_slot_: id  0 | task 222 | processing task, is_child = 0
+1.44.276.163 I slot   operator(): id  0 | task 222 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 374
+1.44.276.164 I slot   operator(): id  0 | task 222 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.45.066.734 I slot      release: id  0 | task 222 | stop processing: n_tokens = 374, truncated = 0
+1.45.066.753 I slot       select: id  0 | task -1 |  - checking sim = 0.093 (36/386) > 0.100
+1.45.066.754 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 374, t_last = 1546950557484
+1.45.066.758 I slot launch_slot_: id  0 | task 224 | processing task, is_child = 0
+1.45.066.765 I slot   operator(): id  0 | task 224 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 386
+1.45.066.766 I slot   operator(): id  0 | task 224 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.45.873.222 I slot      release: id  0 | task 224 | stop processing: n_tokens = 386, truncated = 0
+1.45.873.243 I slot       select: id  0 | task -1 |  - checking sim = 0.130 (50/385) > 0.100
+1.45.873.244 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.130 (> 0.100 thold), f_keep = 0.130
+1.45.873.248 I slot launch_slot_: id  0 | task 226 | processing task, is_child = 0
+1.45.873.255 I slot   operator(): id  0 | task 226 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 385
+1.45.873.256 I slot   operator(): id  0 | task 226 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.46.719.001 I slot      release: id  0 | task 226 | stop processing: n_tokens = 385, truncated = 0
+1.46.719.021 I slot       select: id  0 | task -1 |  - checking sim = 0.093 (37/398) > 0.100
+1.46.719.022 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 385, t_last = 1546952209752
+1.46.719.025 I slot launch_slot_: id  0 | task 228 | processing task, is_child = 0
+1.46.719.033 I slot   operator(): id  0 | task 228 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 398
+1.46.719.034 I slot   operator(): id  0 | task 228 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.47.541.767 I slot      release: id  0 | task 228 | stop processing: n_tokens = 398, truncated = 0
+1.47.541.785 I slot       select: id  0 | task -1 |  - checking sim = 0.098 (39/397) > 0.100
+1.47.541.787 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 398, t_last = 1546953032517
+1.47.541.791 I slot launch_slot_: id  0 | task 230 | processing task, is_child = 0
+1.47.541.798 I slot   operator(): id  0 | task 230 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 397
+1.47.541.799 I slot   operator(): id  0 | task 230 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.48.399.622 I slot      release: id  0 | task 230 | stop processing: n_tokens = 397, truncated = 0
+1.48.399.642 I slot       select: id  0 | task -1 |  - checking sim = 0.097 (36/370) > 0.100
+1.48.399.643 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 397, t_last = 1546953890372
+1.48.399.647 I slot launch_slot_: id  0 | task 232 | processing task, is_child = 0
+1.48.399.654 I slot   operator(): id  0 | task 232 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 370
+1.48.399.655 I slot   operator(): id  0 | task 232 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.49.186.863 I slot      release: id  0 | task 232 | stop processing: n_tokens = 370, truncated = 0
+1.49.186.881 I slot       select: id  0 | task -1 |  - checking sim = 0.094 (36/383) > 0.100
+1.49.186.882 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 370, t_last = 1546954677613
+1.49.186.886 I slot launch_slot_: id  0 | task 234 | processing task, is_child = 0
+1.49.186.893 I slot   operator(): id  0 | task 234 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 383
+1.49.186.894 I slot   operator(): id  0 | task 234 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.50.002.630 I slot      release: id  0 | task 234 | stop processing: n_tokens = 383, truncated = 0
+1.50.002.650 I slot       select: id  0 | task -1 |  - checking sim = 0.089 (36/405) > 0.100
+1.50.002.651 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 383, t_last = 1546955493380
+1.50.002.655 I slot launch_slot_: id  0 | task 236 | processing task, is_child = 0
+1.50.002.662 I slot   operator(): id  0 | task 236 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 405
+1.50.002.663 I slot   operator(): id  0 | task 236 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.50.884.752 I slot      release: id  0 | task 236 | stop processing: n_tokens = 405, truncated = 0
+1.50.884.773 I slot       select: id  0 | task -1 |  - checking sim = 0.096 (37/386) > 0.100
+1.50.884.774 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 405, t_last = 1546956375502
+1.50.884.778 I slot launch_slot_: id  0 | task 238 | processing task, is_child = 0
+1.50.884.788 I slot   operator(): id  0 | task 238 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 386
+1.50.884.789 I slot   operator(): id  0 | task 238 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.51.735.223 I slot      release: id  0 | task 238 | stop processing: n_tokens = 386, truncated = 0
+1.51.735.241 I slot       select: id  0 | task -1 |  - checking sim = 0.099 (36/365) > 0.100
+1.51.735.242 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 386, t_last = 1546957225972
+1.51.735.246 I slot launch_slot_: id  0 | task 240 | processing task, is_child = 0
+1.51.735.253 I slot   operator(): id  0 | task 240 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 365
+1.51.735.255 I slot   operator(): id  0 | task 240 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.52.514.232 I slot      release: id  0 | task 240 | stop processing: n_tokens = 365, truncated = 0
+1.52.514.251 I slot       select: id  0 | task -1 |  - checking sim = 0.090 (36/402) > 0.100
+1.52.514.253 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 365, t_last = 1546958004982
+1.52.514.256 I slot launch_slot_: id  0 | task 242 | processing task, is_child = 0
+1.52.514.263 I slot   operator(): id  0 | task 242 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 402
+1.52.514.265 I slot   operator(): id  0 | task 242 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.53.379.386 I slot      release: id  0 | task 242 | stop processing: n_tokens = 402, truncated = 0
+1.53.379.405 I slot       select: id  0 | task -1 |  - checking sim = 0.098 (36/366) > 0.100
+1.53.379.406 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 402, t_last = 1546958870135
+1.53.379.410 I slot launch_slot_: id  0 | task 244 | processing task, is_child = 0
+1.53.379.417 I slot   operator(): id  0 | task 244 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 366
+1.53.379.418 I slot   operator(): id  0 | task 244 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.54.164.322 I slot      release: id  0 | task 244 | stop processing: n_tokens = 366, truncated = 0
+1.54.164.338 I slot       select: id  0 | task -1 |  - checking sim = 0.093 (36/387) > 0.100
+1.54.164.339 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 366, t_last = 1546959655071
+1.54.164.343 I slot launch_slot_: id  0 | task 246 | processing task, is_child = 0
+1.54.164.350 I slot   operator(): id  0 | task 246 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 387
+1.54.164.351 I slot   operator(): id  0 | task 246 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.54.967.622 I slot      release: id  0 | task 246 | stop processing: n_tokens = 387, truncated = 0
+1.54.967.642 I slot       select: id  0 | task -1 |  - checking sim = 0.091 (37/406) > 0.100
+1.54.967.643 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 387, t_last = 1546960458371
+1.54.967.647 I slot launch_slot_: id  0 | task 248 | processing task, is_child = 0
+1.54.967.654 I slot   operator(): id  0 | task 248 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 406
+1.54.967.655 I slot   operator(): id  0 | task 248 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.55.788.031 I slot      release: id  0 | task 248 | stop processing: n_tokens = 406, truncated = 0
+1.55.788.049 I slot       select: id  0 | task -1 |  - checking sim = 0.096 (37/385) > 0.100
+1.55.788.050 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 406, t_last = 1546961278780
+1.55.788.054 I slot launch_slot_: id  0 | task 250 | processing task, is_child = 0
+1.55.788.061 I slot   operator(): id  0 | task 250 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 385
+1.55.788.062 I slot   operator(): id  0 | task 250 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.56.601.723 I slot      release: id  0 | task 250 | stop processing: n_tokens = 385, truncated = 0
+1.56.601.743 I slot       select: id  0 | task -1 |  - checking sim = 0.098 (36/368) > 0.100
+1.56.601.745 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 385, t_last = 1546962092473
+1.56.601.749 I slot launch_slot_: id  0 | task 252 | processing task, is_child = 0
+1.56.601.756 I slot   operator(): id  0 | task 252 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 368
+1.56.601.757 I slot   operator(): id  0 | task 252 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.57.410.508 I slot      release: id  0 | task 252 | stop processing: n_tokens = 368, truncated = 0
+1.57.410.527 I slot       select: id  0 | task -1 |  - checking sim = 0.099 (36/365) > 0.100
+1.57.410.528 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 368, t_last = 1546962901257
+1.57.410.532 I slot launch_slot_: id  0 | task 254 | processing task, is_child = 0
+1.57.410.539 I slot   operator(): id  0 | task 254 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 365
+1.57.410.541 I slot   operator(): id  0 | task 254 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.58.196.611 I slot      release: id  0 | task 254 | stop processing: n_tokens = 365, truncated = 0
+1.58.196.629 I slot       select: id  0 | task -1 |  - checking sim = 0.090 (36/398) > 0.100
+1.58.196.630 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 365, t_last = 1546963687361
+1.58.196.633 I slot launch_slot_: id  0 | task 256 | processing task, is_child = 0
+1.58.196.640 I slot   operator(): id  0 | task 256 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 398
+1.58.196.641 I slot   operator(): id  0 | task 256 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.59.010.201 I slot      release: id  0 | task 256 | stop processing: n_tokens = 398, truncated = 0
+1.59.010.218 I slot       select: id  0 | task -1 |  - checking sim = 0.098 (36/369) > 0.100
+1.59.010.220 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 398, t_last = 1546964500950
+1.59.010.224 I slot launch_slot_: id  0 | task 258 | processing task, is_child = 0
+1.59.010.232 I slot   operator(): id  0 | task 258 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 369
+1.59.010.234 I slot   operator(): id  0 | task 258 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.59.795.149 I slot      release: id  0 | task 258 | stop processing: n_tokens = 369, truncated = 0
+1.59.795.166 I slot       select: id  0 | task -1 |  - checking sim = 0.089 (36/403) > 0.100
+1.59.795.168 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 369, t_last = 1546965285899
+1.59.795.172 I slot launch_slot_: id  0 | task 260 | processing task, is_child = 0
+1.59.795.179 I slot   operator(): id  0 | task 260 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 403
+1.59.795.180 I slot   operator(): id  0 | task 260 | cached n_tokens = 0, memory_seq_rm [0, end)
+2.00.638.283 I slot      release: id  0 | task 260 | stop processing: n_tokens = 403, truncated = 0
+2.00.638.302 I slot       select: id  0 | task -1 |  - checking sim = 0.096 (37/386) > 0.100
+2.00.638.303 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 403, t_last = 1546966129032
+2.00.638.307 I slot launch_slot_: id  0 | task 262 | processing task, is_child = 0
+2.00.638.315 I slot   operator(): id  0 | task 262 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 386
+2.00.638.316 I slot   operator(): id  0 | task 262 | cached n_tokens = 0, memory_seq_rm [0, end)
+2.01.478.716 I slot      release: id  0 | task 262 | stop processing: n_tokens = 386, truncated = 0
+2.01.478.733 I slot       select: id  0 | task -1 |  - checking sim = 0.097 (36/370) > 0.100
+2.01.478.734 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 386, t_last = 1546966969465
+2.01.478.738 I slot launch_slot_: id  0 | task 264 | processing task, is_child = 0
+2.01.478.745 I slot   operator(): id  0 | task 264 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 370
+2.01.478.747 I slot   operator(): id  0 | task 264 | cached n_tokens = 0, memory_seq_rm [0, end)
+2.02.248.301 I slot      release: id  0 | task 264 | stop processing: n_tokens = 370, truncated = 0
+2.02.248.320 I slot       select: id  0 | task -1 |  - checking sim = 0.089 (36/406) > 0.100
+2.02.248.321 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 370, t_last = 1546967739050
+2.02.248.326 I slot launch_slot_: id  0 | task 266 | processing task, is_child = 0
+2.02.248.334 I slot   operator(): id  0 | task 266 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 406
+2.02.248.335 I slot   operator(): id  0 | task 266 | cached n_tokens = 0, memory_seq_rm [0, end)
+2.03.069.980 I slot      release: id  0 | task 266 | stop processing: n_tokens = 406, truncated = 0
+2.03.069.997 I slot       select: id  0 | task -1 |  - checking sim = 0.096 (36/374) > 0.100
+2.03.069.998 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 406, t_last = 1546968560729
+2.03.070.002 I slot launch_slot_: id  0 | task 268 | processing task, is_child = 0
+2.03.070.010 I slot   operator(): id  0 | task 268 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 374
+2.03.070.011 I slot   operator(): id  0 | task 268 | cached n_tokens = 0, memory_seq_rm [0, end)
+2.03.845.423 I slot      release: id  0 | task 268 | stop processing: n_tokens = 374, truncated = 0
+2.03.845.441 I slot       select: id  0 | task -1 |  - checking sim = 0.089 (36/406) > 0.100
+2.03.845.442 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 374, t_last = 1546969336172
+2.03.845.446 I slot launch_slot_: id  0 | task 270 | processing task, is_child = 0
+2.03.845.453 I slot   operator(): id  0 | task 270 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 406
+2.03.845.454 I slot   operator(): id  0 | task 270 | cached n_tokens = 0, memory_seq_rm [0, end)
+2.04.687.391 I slot      release: id  0 | task 270 | stop processing: n_tokens = 406, truncated = 0
+2.04.687.410 I slot       select: id  0 | task -1 |  - checking sim = 0.096 (36/375) > 0.100
+2.04.687.411 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 406, t_last = 1546970178141
+2.04.687.415 I slot launch_slot_: id  0 | task 272 | processing task, is_child = 0
+2.04.687.423 I slot   operator(): id  0 | task 272 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 375
+2.04.687.424 I slot   operator(): id  0 | task 272 | cached n_tokens = 0, memory_seq_rm [0, end)
+2.05.493.056 I slot      release: id  0 | task 272 | stop processing: n_tokens = 375, truncated = 0
+2.05.493.074 I slot       select: id  0 | task -1 |  - checking sim = 0.098 (36/367) > 0.100
+2.05.493.075 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 375, t_last = 1546970983806
+2.05.493.079 I slot launch_slot_: id  0 | task 274 | processing task, is_child = 0
+2.05.493.086 I slot   operator(): id  0 | task 274 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 367
+2.05.493.088 I slot   operator(): id  0 | task 274 | cached n_tokens = 0, memory_seq_rm [0, end)
+2.06.285.909 I slot      release: id  0 | task 274 | stop processing: n_tokens = 367, truncated = 0
+2.06.285.927 I slot       select: id  0 | task -1 |  - checking sim = 0.089 (36/406) > 0.100
+2.06.285.929 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 367, t_last = 1546971776659
+2.06.285.932 I slot launch_slot_: id  0 | task 276 | processing task, is_child = 0
+2.06.285.940 I slot   operator(): id  0 | task 276 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 406
+2.06.285.941 I slot   operator(): id  0 | task 276 | cached n_tokens = 0, memory_seq_rm [0, end)
+2.07.127.986 I slot      release: id  0 | task 276 | stop processing: n_tokens = 406, truncated = 0
+2.07.128.004 I slot       select: id  0 | task -1 |  - checking sim = 0.093 (37/397) > 0.100
+2.07.128.005 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 406, t_last = 1546972618736
+2.07.128.008 I slot launch_slot_: id  0 | task 278 | processing task, is_child = 0
+2.07.128.016 I slot   operator(): id  0 | task 278 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 397
+2.07.128.017 I slot   operator(): id  0 | task 278 | cached n_tokens = 0, memory_seq_rm [0, end)
+2.07.928.115 I slot      release: id  0 | task 278 | stop processing: n_tokens = 397, truncated = 0
+2.07.928.133 I slot       select: id  0 | task -1 |  - checking sim = 0.096 (36/375) > 0.100
+2.07.928.134 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 397, t_last = 1546973418864
+2.07.928.138 I slot launch_slot_: id  0 | task 280 | processing task, is_child = 0
+2.07.928.145 I slot   operator(): id  0 | task 280 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 375
+2.07.928.146 I slot   operator(): id  0 | task 280 | cached n_tokens = 0, memory_seq_rm [0, end)
+2.08.715.888 I slot      release: id  0 | task 280 | stop processing: n_tokens = 375, truncated = 0
+2.08.715.906 I slot       select: id  0 | task -1 |  - checking sim = 0.098 (36/367) > 0.100
+2.08.715.907 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 375, t_last = 1546974206637
+2.08.715.910 I slot launch_slot_: id  0 | task 282 | processing task, is_child = 0
+2.08.715.917 I slot   operator(): id  0 | task 282 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 367
+2.08.715.918 I slot   operator(): id  0 | task 282 | cached n_tokens = 0, memory_seq_rm [0, end)
+2.09.476.572 I slot      release: id  0 | task 282 | stop processing: n_tokens = 367, truncated = 0
+2.09.476.589 I slot       select: id  0 | task -1 |  - checking sim = 0.093 (36/387) > 0.100
+2.09.476.591 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 367, t_last = 1546974967321
+2.09.476.594 I slot launch_slot_: id  0 | task 284 | processing task, is_child = 0
+2.09.476.601 I slot   operator(): id  0 | task 284 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 387
+2.09.476.602 I slot   operator(): id  0 | task 284 | cached n_tokens = 0, memory_seq_rm [0, end)
+2.10.277.425 I slot      release: id  0 | task 284 | stop processing: n_tokens = 387, truncated = 0
+2.10.277.443 I slot       select: id  0 | task -1 |  - checking sim = 0.092 (37/402) > 0.100
+2.10.277.444 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 387, t_last = 1546975768175
+2.10.277.448 I slot launch_slot_: id  0 | task 286 | processing task, is_child = 0
+2.10.277.455 I slot   operator(): id  0 | task 286 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 402
+2.10.277.456 I slot   operator(): id  0 | task 286 | cached n_tokens = 0, memory_seq_rm [0, end)
+2.11.082.785 I slot      release: id  0 | task 286 | stop processing: n_tokens = 402, truncated = 0
+2.11.082.802 I slot       select: id  0 | task -1 |  - checking sim = 0.099 (40/405) > 0.100
+2.11.082.804 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 402, t_last = 1546976573535
+2.11.082.807 I slot launch_slot_: id  0 | task 288 | processing task, is_child = 0
+2.11.082.814 I slot   operator(): id  0 | task 288 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 405
+2.11.082.815 I slot   operator(): id  0 | task 288 | cached n_tokens = 0, memory_seq_rm [0, end)
+2.11.892.948 I slot      release: id  0 | task 288 | stop processing: n_tokens = 405, truncated = 0
+2.11.892.978 I slot       select: id  0 | task -1 |  - checking sim = 0.097 (36/373) > 0.100
+2.11.892.980 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 405, t_last = 1546977383698
+2.11.892.983 I slot launch_slot_: id  0 | task 290 | processing task, is_child = 0
+2.11.892.990 I slot   operator(): id  0 | task 290 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 373
+2.11.892.992 I slot   operator(): id  0 | task 290 | cached n_tokens = 0, memory_seq_rm [0, end)
+2.12.675.394 I slot      release: id  0 | task 290 | stop processing: n_tokens = 373, truncated = 0
+2.12.675.414 I slot       select: id  0 | task -1 |  - checking sim = 0.099 (37/373) > 0.100
+2.12.675.415 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 373, t_last = 1546978166144
+2.12.675.418 I slot launch_slot_: id  0 | task 292 | processing task, is_child = 0
+2.12.675.426 I slot   operator(): id  0 | task 292 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 373
+2.12.675.427 I slot   operator(): id  0 | task 292 | cached n_tokens = 0, memory_seq_rm [0, end)
+2.13.416.129 I slot      release: id  0 | task 292 | stop processing: n_tokens = 373, truncated = 0
+2.13.416.159 I slot       select: id  0 | task -1 |  - checking sim = 0.089 (36/406) > 0.100
+2.13.416.161 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 373, t_last = 1546978906879
+2.13.416.164 I slot launch_slot_: id  0 | task 294 | processing task, is_child = 0
+2.13.416.172 I slot   operator(): id  0 | task 294 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 406
+2.13.416.173 I slot   operator(): id  0 | task 294 | cached n_tokens = 0, memory_seq_rm [0, end)
+2.14.270.824 I slot      release: id  0 | task 294 | stop processing: n_tokens = 406, truncated = 0
+2.14.270.843 I slot       select: id  0 | task -1 |  - checking sim = 0.096 (37/385) > 0.100
+2.14.270.845 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 406, t_last = 1546979761574
+2.14.270.848 I slot launch_slot_: id  0 | task 296 | processing task, is_child = 0
+2.14.270.855 I slot   operator(): id  0 | task 296 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 385
+2.14.270.856 I slot   operator(): id  0 | task 296 | cached n_tokens = 0, memory_seq_rm [0, end)
+2.15.075.953 I slot      release: id  0 | task 296 | stop processing: n_tokens = 385, truncated = 0
+2.15.075.971 I slot       select: id  0 | task -1 |  - checking sim = 0.106 (41/386) > 0.100
+2.15.075.972 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.106 (> 0.100 thold), f_keep = 0.106
+2.15.075.975 I slot launch_slot_: id  0 | task 298 | processing task, is_child = 0
+2.15.075.983 I slot   operator(): id  0 | task 298 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 386
+2.15.075.984 I slot   operator(): id  0 | task 298 | cached n_tokens = 0, memory_seq_rm [0, end)
+2.15.885.542 I slot      release: id  0 | task 298 | stop processing: n_tokens = 386, truncated = 0
+2.15.885.579 I slot       select: id  0 | task -1 |  - checking sim = 0.106 (41/387) > 0.100
+2.15.885.581 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.106 (> 0.100 thold), f_keep = 0.106
+2.15.885.585 I slot launch_slot_: id  0 | task 300 | processing task, is_child = 0
+2.15.885.593 I slot   operator(): id  0 | task 300 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 387
+2.15.885.595 I slot   operator(): id  0 | task 300 | cached n_tokens = 0, memory_seq_rm [0, end)
+2.16.694.427 I slot      release: id  0 | task 300 | stop processing: n_tokens = 387, truncated = 0
+2.16.694.444 I slot       select: id  0 | task -1 |  - checking sim = 0.093 (37/399) > 0.100
+2.16.694.445 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 387, t_last = 1546982185176
+2.16.694.449 I slot launch_slot_: id  0 | task 302 | processing task, is_child = 0
+2.16.694.456 I slot   operator(): id  0 | task 302 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 399
+2.16.694.458 I slot   operator(): id  0 | task 302 | cached n_tokens = 0, memory_seq_rm [0, end)
+2.17.508.089 I slot      release: id  0 | task 302 | stop processing: n_tokens = 399, truncated = 0
+2.17.508.109 I slot       select: id  0 | task -1 |  - checking sim = 0.098 (36/367) > 0.100
+2.17.508.110 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 399, t_last = 1546982998839
+2.17.508.114 I slot launch_slot_: id  0 | task 304 | processing task, is_child = 0
+2.17.508.122 I slot   operator(): id  0 | task 304 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 367
+2.17.508.123 I slot   operator(): id  0 | task 304 | cached n_tokens = 0, memory_seq_rm [0, end)
+2.18.302.439 I slot      release: id  0 | task 304 | stop processing: n_tokens = 367, truncated = 0
+2.18.302.458 I slot       select: id  0 | task -1 |  - checking sim = 0.094 (36/384) > 0.100
+2.18.302.459 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 367, t_last = 1546983793188
+2.18.302.463 I slot launch_slot_: id  0 | task 306 | processing task, is_child = 0
+2.18.302.470 I slot   operator(): id  0 | task 306 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 384
+2.18.302.472 I slot   operator(): id  0 | task 306 | cached n_tokens = 0, memory_seq_rm [0, end)
+2.19.166.888 I slot      release: id  0 | task 306 | stop processing: n_tokens = 384, truncated = 0
+2.19.166.908 I slot       select: id  0 | task -1 |  - checking sim = 0.090 (36/398) > 0.100
+2.19.166.909 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 384, t_last = 1546984657637
+2.19.166.913 I slot launch_slot_: id  0 | task 308 | processing task, is_child = 0
+2.19.166.920 I slot   operator(): id  0 | task 308 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 398
+2.19.166.921 I slot   operator(): id  0 | task 308 | cached n_tokens = 0, memory_seq_rm [0, end)
+2.19.983.740 I slot      release: id  0 | task 308 | stop processing: n_tokens = 398, truncated = 0
+2.19.983.757 I slot       select: id  0 | task -1 |  - checking sim = 0.096 (37/385) > 0.100
+2.19.983.759 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 398, t_last = 1546985474489
+2.19.983.763 I slot launch_slot_: id  0 | task 310 | processing task, is_child = 0
+2.19.983.769 I slot   operator(): id  0 | task 310 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 385
+2.19.983.770 I slot   operator(): id  0 | task 310 | cached n_tokens = 0, memory_seq_rm [0, end)
+2.20.805.474 I slot      release: id  0 | task 310 | stop processing: n_tokens = 385, truncated = 0
+2.20.805.492 I slot       select: id  0 | task -1 |  - checking sim = 0.091 (37/406) > 0.100
+2.20.805.493 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 385, t_last = 1546986296223
+2.20.805.497 I slot launch_slot_: id  0 | task 312 | processing task, is_child = 0
+2.20.805.504 I slot   operator(): id  0 | task 312 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 406
+2.20.805.505 I slot   operator(): id  0 | task 312 | cached n_tokens = 0, memory_seq_rm [0, end)
+2.21.656.589 I slot      release: id  0 | task 312 | stop processing: n_tokens = 406, truncated = 0
+2.21.656.618 I slot       select: id  0 | task -1 |  - checking sim = 0.106 (43/406) > 0.100
+2.21.656.619 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.106 (> 0.100 thold), f_keep = 0.106
+2.21.656.623 I slot launch_slot_: id  0 | task 314 | processing task, is_child = 0
+2.21.656.631 I slot   operator(): id  0 | task 314 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 406
+2.21.656.632 I slot   operator(): id  0 | task 314 | cached n_tokens = 0, memory_seq_rm [0, end)
+2.22.471.247 I slot      release: id  0 | task 314 | stop processing: n_tokens = 406, truncated = 0
+2.22.471.266 I slot       select: id  0 | task -1 |  - checking sim = 0.106 (43/406) > 0.100
+2.22.471.267 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.106 (> 0.100 thold), f_keep = 0.106
+2.22.471.271 I slot launch_slot_: id  0 | task 316 | processing task, is_child = 0
+2.22.471.279 I slot   operator(): id  0 | task 316 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 406
+2.22.471.281 I slot   operator(): id  0 | task 316 | cached n_tokens = 0, memory_seq_rm [0, end)
+2.23.319.742 I slot      release: id  0 | task 316 | stop processing: n_tokens = 406, truncated = 0
+2.23.319.760 I slot       select: id  0 | task -1 |  - checking sim = 0.096 (37/385) > 0.100
+2.23.319.761 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 406, t_last = 1546988810491
+2.23.319.765 I slot launch_slot_: id  0 | task 318 | processing task, is_child = 0
+2.23.319.773 I slot   operator(): id  0 | task 318 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 385
+2.23.319.775 I slot   operator(): id  0 | task 318 | cached n_tokens = 0, memory_seq_rm [0, end)
+2.24.156.996 I slot      release: id  0 | task 318 | stop processing: n_tokens = 385, truncated = 0
+2.24.157.014 I slot       select: id  0 | task -1 |  - checking sim = 0.091 (37/405) > 0.100
+2.24.157.016 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 385, t_last = 1546989647746
+2.24.157.019 I slot launch_slot_: id  0 | task 320 | processing task, is_child = 0
+2.24.157.026 I slot   operator(): id  0 | task 320 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 405
+2.24.157.027 I slot   operator(): id  0 | task 320 | cached n_tokens = 0, memory_seq_rm [0, end)
+2.24.999.234 I slot      release: id  0 | task 320 | stop processing: n_tokens = 405, truncated = 0
+2.24.999.251 I slot       select: id  0 | task -1 |  - checking sim = 0.097 (36/372) > 0.100
+2.24.999.252 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 405, t_last = 1546990489983
+2.24.999.257 I slot launch_slot_: id  0 | task 322 | processing task, is_child = 0
+2.24.999.265 I slot   operator(): id  0 | task 322 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 372
+2.24.999.266 I slot   operator(): id  0 | task 322 | cached n_tokens = 0, memory_seq_rm [0, end)
+2.25.773.048 I slot      release: id  0 | task 322 | stop processing: n_tokens = 372, truncated = 0
+2.25.773.068 I slot       select: id  0 | task -1 |  - checking sim = 0.094 (36/383) > 0.100
+2.25.773.070 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 372, t_last = 1546991263799
+2.25.773.074 I slot launch_slot_: id  0 | task 324 | processing task, is_child = 0
+2.25.773.081 I slot   operator(): id  0 | task 324 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 383
+2.25.773.082 I slot   operator(): id  0 | task 324 | cached n_tokens = 0, memory_seq_rm [0, end)
+2.26.585.955 I slot      release: id  0 | task 324 | stop processing: n_tokens = 383, truncated = 0
+2.26.585.973 I slot       select: id  0 | task -1 |  - checking sim = 0.098 (36/366) > 0.100
+2.26.585.974 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 383, t_last = 1546992076704
+2.26.585.978 I slot launch_slot_: id  0 | task 326 | processing task, is_child = 0
+2.26.585.985 I slot   operator(): id  0 | task 326 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 366
+2.26.585.986 I slot   operator(): id  0 | task 326 | cached n_tokens = 0, memory_seq_rm [0, end)
+2.27.401.127 I slot      release: id  0 | task 326 | stop processing: n_tokens = 366, truncated = 0
+2.27.401.142 I srv  update_slots: all slots are idle
+2.27.402.759 I srv    operator(): operator(): cleaning up before exit...
+2.27.405.671 I common_memory_breakdown_print: | memory breakdown [MiB]                 | total    free     self   model   context   compute    unaccounted |
+2.27.405.675 I common_memory_breakdown_print: |   - MTL0 (Pro Vega II Duo (dev p0/v0)) | 32752 = 21817 + ( 9953 =  9609 +      29 +     314) +         981 |
+2.27.405.676 I common_memory_breakdown_print: |   - MTL1 (Pro Vega II Duo (dev p0/v1)) | 32752 = 22651 + ( 8902 =  8624 +      29 +     248) +        1197 |
+2.27.405.676 I common_memory_breakdown_print: |   - MTL2 (Pro Vega II Duo (dev p0/v2)) | 32752 = 21374 + ( 8904 =  8630 +      26 +     247) +        2472 |
+2.27.405.677 I common_memory_breakdown_print: |   - MTL3 (Pro Vega II Duo (dev p0/v3)) | 32752 = 23862 + ( 8602 =  8297 +      27 +     277) +         286 |
+2.27.405.677 I common_memory_breakdown_print: |   - Host                               |                  21583 = 21267 +       0 +     315                |
+2.27.405.864 I ggml_metal_free: deallocating
+2.27.405.886 I ggml_metal_free: deallocating
+2.27.405.894 I ggml_metal_free: deallocating
+2.27.405.901 I ggml_metal_free: deallocating

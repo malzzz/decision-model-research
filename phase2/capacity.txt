@@ -1,0 +1,4 @@
+0 AMD Radeon Pro Vega II Duo maxBuffer 3758096384 recommendedWorkingSet 34342961152
+1 AMD Radeon Pro Vega II Duo maxBuffer 3758096384 recommendedWorkingSet 34342961152
+2 AMD Radeon Pro Vega II Duo maxBuffer 3758096384 recommendedWorkingSet 34342961152
+3 AMD Radeon Pro Vega II Duo maxBuffer 3758096384 recommendedWorkingSet 34342961152

@@ -1,0 +1,130 @@
+[
+  {
+    "id": "precedence-06",
+    "why": "largest absolute component change",
+    "a": "C0",
+    "b": "C3",
+    "flip": true,
+    "delta": 0.7482221663830533
+  },
+  {
+    "id": "revisions-03",
+    "why": "largest absolute component change",
+    "a": "C0",
+    "b": "C2",
+    "flip": true,
+    "delta": 0.6763067871964834
+  },
+  {
+    "id": "precedence-06",
+    "why": "largest absolute component change",
+    "a": "C3",
+    "b": "C2",
+    "flip": true,
+    "delta": 0.7342068877725697
+  },
+  {
+    "id": "precedence-06",
+    "why": "largest absolute component change",
+    "a": "C3",
+    "b": "C4",
+    "flip": true,
+    "delta": 0.6200955497676207
+  },
+  {
+    "id": "revisions-03",
+    "why": "largest absolute component change",
+    "a": "C0",
+    "b": "C5",
+    "flip": true,
+    "delta": 0.48042887602524736
+  },
+  {
+    "id": "revisions-03",
+    "why": "largest absolute component change",
+    "a": "C2",
+    "b": "C6",
+    "flip": true,
+    "delta": 0.6771535232606426
+  },
+  {
+    "id": "precedence-11",
+    "why": "largest absolute component change",
+    "a": "C2",
+    "b": "C8",
+    "flip": false,
+    "delta": 0.29357186475740393
+  },
+  {
+    "id": "orientation-19",
+    "why": "largest absolute component change",
+    "a": "C2",
+    "b": "C9",
+    "flip": true,
+    "delta": 0.3904902640904864
+  },
+  {
+    "id": "revisions-03",
+    "why": "largest absolute component change",
+    "a": "C0",
+    "b": "C10",
+    "flip": true,
+    "delta": 0.5804616954050585
+  },
+  {
+    "id": "ballots-10",
+    "why": "C2 maximum at position 0",
+    "a": "C0",
+    "b": "C2",
+    "flip": false,
+    "delta": 0.20068340049907107
+  },
+  {
+    "id": "revisions-03",
+    "why": "C2 maximum at position 1",
+    "a": "C0",
+    "b": "C2",
+    "flip": true,
+    "delta": 0.6763067871964834
+  },
+  {
+    "id": "ballots-07",
+    "why": "random within family, seed 273",
+    "a": "C0",
+    "b": "C2",
+    "flip": false,
+    "delta": 0.09842997634870165
+  },
+  {
+    "id": "commitment-19",
+    "why": "random within family, seed 273",
+    "a": "C0",
+    "b": "C2",
+    "flip": false,
+    "delta": 0.005939943926003274
+  },
+  {
+    "id": "orientation-08",
+    "why": "random within family, seed 273",
+    "a": "C0",
+    "b": "C2",
+    "flip": true,
+    "delta": 0.0746957170515728
+  },
+  {
+    "id": "precedence-10",
+    "why": "random within family, seed 273",
+    "a": "C0",
+    "b": "C2",
+    "flip": false,
+    "delta": 0.03504055078573243
+  },
+  {
+    "id": "revisions-20",
+    "why": "random within family, seed 273",
+    "a": "C0",
+    "b": "C2",
+    "flip": false,
+    "delta": 0.0061991504768820205
+  }
+]

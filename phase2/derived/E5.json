@@ -1,0 +1,37 @@
+{
+  "backbone": {
+    "bytes": 42055909888,
+    "counts": {
+      "F16": 1,
+      "F32": 324,
+      "Q4_K": 554,
+      "Q8_0": 3
+    },
+    "sha256": "7bf46994f660836fd5baf09b953d4aa980549b078c4d72c9264c5be0886e4635"
+  },
+  "bytes": 42183275648,
+  "elapsed_s": 68.01,
+  "engine": "1579b02545274244eb159d204218d8dfab37baf0",
+  "file_type": "MOSTLY_Q4_K_S",
+  "ggml_base_sha256": "f325105126c46bdf49ab72d27de5fd6533f667fe3a22540dd3a203fb92be50a7",
+  "head": {
+    "bytes": 116361232,
+    "counts": {
+      "BF16": 1,
+      "F32": 100,
+      "Q8_0": 59
+    },
+    "sha256": "e2dd9f1154a8b8d77167eba837ede20a870826daca16a81e6e9f32964d7fc937"
+  },
+  "model": "E5",
+  "self_test_rmse": {
+    "Q4_K": 0.07132378965616226,
+    "Q6_K": 0.017719276249408722,
+    "Q8_0": 0.005351022817194462
+  },
+  "sha256": "5de54076d8cb0fb7a2a78cead4f4375cae67940be2a68ffe7289f153f81f22fa",
+  "source": "0fe0dd34811ce7402715d7f37ea48ae3147394df",
+  "verified_block_bytes": 67108864,
+  "verified_block_count": 629,
+  "block_manifest_hash": "6e68c781f434d7eb0870bc8c52ddc76f6bc0fb534936f53584bd15fe5b5a1ca2"
+}
