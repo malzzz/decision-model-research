@@ -1,0 +1,62 @@
+{
+  "start": "2026-12-12T09:18:55.804150+00:00",
+  "elapsed_s": 88.7362015619874,
+  "device": 2,
+  "request": {
+    "model": "stock-qwen4",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Be the primary research designer. Propose TWO genuinely different procedural experiments for this family, not examples or skins. You choose the algorithms. Keep each compact, creative and implementable. For EACH give its task, generative rules, actual parameterized pure Python (stdlib) generator make(rng,level,noise) and deterministic reference solve(case), renderer (explicit natural-language rules plus compact JSON case), questions, dependency graph, tests and possible ambiguities. Target ~900 final tokens per design. level=1/2/3 controls structural difficulty, noise=0/1/2 controls distractors. Expose all inputs and rules but no solutions in rendered case. Anchor and each prerequisite ask for one of four fixed meanings independent of solution. Use small finite domains where possible. State all rounding, timing, tie rules etc. Ensure labels can vary. Return useful intermediate states and actual parent dependencies (ideally 2+ steps), a complementary question for each genuine prerequisite, a topical unnecessary control, an anchor paraphrase and a one-leaf counterfactual changing the answer. No answer leakage by selecting candidate values from the solved trace. Independent second case and unrelated stamp control supplied externally. Task family follows.\nStateful temporal reasoning. Invent distinct executable machines over events, interleaving and independent identities. Make sequence order and time semantics precise.\nExplore less familiar forms of temporal state such as recency or history-dependent thresholds. Avoid queue movement, versions, authorization and financial operations.\nEnsure ALL four anchor classes can occur at each level. Do not ask a definition or invariant as anchor. Give the actual minimal parent calculations. Keep the cases small. Limit final code and prose to around 2000 tokens across both proposals."
+      }
+    ],
+    "reasoning_effort": "high",
+    "reasoning_budget_tokens": 2048,
+    "max_tokens": 8200,
+    "temperature": 0.65,
+    "top_k": 20,
+    "top_p": 0.95,
+    "min_p": 0.0,
+    "seed": 36609,
+    "cache_prompt": false,
+    "stream": false
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "# Two procedural experiments — stateful temporal reasoning\n\nBoth expose every input/rule in the rendered case, ask four fixed *meanings* (M1 value, M2 time, M3 count, M4 label), and keep labels variable. Anchor + prerequisites each target one meaning; the dependency graph gives real 2‑step parents.\n\n---\n\n## Design 1 — \"Embers\": recency decay + history‑dependent threshold\n\n**Task.** Two independent identities (labels vary) receive pulses at integer ticks. Each identity's heat decays by `D` per *idle* tick since its own last pulse (recency), gains the pulse magnitude, and fires when it reaches a threshold that rises by `R` after every fire (history‑dependent). After firing, heat discharges to 0.\n\n**Generative rules.** Global event list sorted by `(tick, identity)`; ties resolved by identity order (fixed, stated). Per identity state `heat=0, fires=0, last=-inf`. On an event of identity X at tick t:\n1. `heat = max(0, heat - D*(t - last - 1))` (idle‑tick decay; `last=-inf` → no decay before first pulse).\n2. `heat += m`.\n3. `thr = BASE + R*fires`.\n4. if `heat >= thr`: `fires += 1`, record `(X, t)`, `heat = 0`; else heat persists.\nFinal heat = state after all events. `level`: 1 = one identity, ≤3 pulses; 2 = two interleaved identities; 3 = more pulses so decay + multiple fires interact. `noise`: adds `dust` events (m=0) and/or an unqueried identity.\n\n**Code.**\n```python\ndef make(rng, level, noise):\n    ids = rng.sample([\"Aurora\",\"Basil\",\"Cinder\",\"Delta\"], 2 if level>=2 else 1)\n    D,BASE,R = 2,5,3\n    ev=[]; T = 6+2*level\n    for _ in range(2+level):\n        ev.append((rng.randrange(T), rng.choice(ids), rng.randrange(2,7)))\n    if noise:\n        for _ in range(noise):\n            ev.append((rng.randrange(T), rng.choice(ids), 0))  # dust\n    ev.sort(key=lambda e:(e[0], e[1]))\n    return {\"ids\":ids,\"D\":D,\"BASE\":BASE,\"R\":R,\"events\":ev}\n\ndef solve(case):\n    D,BASE,R=case[\"D\"],case[\"BASE\"],case[\"R\"]\n    st={i:{\"heat\":0,\"fires\":0,\"last\":None,\"first\":None} for i in case[\"ids\"]}\n    fires=[]\n    for t,i,m in case[\"events\"]:\n        s=st[i]\n        if s[\"last\"] is not None:\n            s[\"heat\"]=max(0,s[\"heat\"]-D*(t-s[\"last\"]-1))\n        s[\"heat\"]+=m; s[\"last\"]=t\n        thr=BASE+R*s[\"fires\"]\n        if s[\"heat\"]>=thr:\n            s[\"fires\"]+=1; fires.append((i,t))\n            if s[\"first\"] is None: s[\"first\"]=t\n            s[\"heat\"]=0\n    return {\"heat\":{i:st[i][\"heat\"] for i in st},\n            \"fires\":{i:st[i][\"fires\"] for i in st},\n            \"first\":{i:st[i][\"first\"] for i in st},\"trace\":fires}\n```\n\n**Renderer.** JSON case = `make` output. NL rules: state decay `D`, threshold `BASE+R*fires`, discharge to 0, tie order, idle‑tick definition. No solution shown.\n\n**Questions (meanings).**\n- Anchor (M1): *final heat of queried identity.* Paraphrase: *remaining heat value.*\n- Prereq‑a (M3): *number of fires of that identity* (parent of M1).\n- Prereq‑b (M2): *tick of its first fire* (parent of M3).\n- Prereq‑c (M4): *which identity fires first* (sibling).\n- Complementary per prereq: e.g. for M3 ask *how many idle ticks preceded the last fire*.\n- Control (unnecessary, topical): *total pulses issued* — not needed for any answer.\n\n**Dependency graph.** `M2(first fire) → M3(fires) → M1(final heat)`; `M4` parallel leaf feeding M2. ≥2 steps to anchor.\n\n**Counterfactual (one leaf).** Change one pulse magnitude by +1 → may flip a fire, altering M1/M3.\n\n**Ambiguities / tests.** Decay floor at 0 vs negative; `last=-inf` first‑pulse. Test: hand‑trace 2‑pulse case asserts heat/fires. Tie test: two events same tick.\n\n---\n\n## Design 2 — \"Gaps & streaks\": per‑identity gap memory + global history gate\n\n**Task.** One global interleaved sequence. Each identity remembers its *previous* event tick. An event only counts toward the global streak if the gap since that identity's previous event is `>= G` (recency per identity); otherwise it is ignored. The streak gate is history‑dependent: it tolerates gaps `>= G - floor(streak/S)` (threshold eases as streak grows). A \"milestone\" fires when streak reaches a multiple of `M`.\n\n**Generative rules.** Events `(tick, identity, kind)` sorted by `(tick, identity)`. State: `last={i:None}`, `streak=0`, `milestones=0`. On event:\n1. `gap = t - last[i]` if `last[i]` else `+inf`.\n2. `gate = G - streak//S` (min 1). if `gap >= gate`: `streak += 1`; else `streak = 0` (broken).\n3. if `streak>0 and streak % M == 0`: `milestones += 1`, record `(i,t)`.\n4. `last[i]=t`.\n`level`: 1 = single identity (pure gap logic); 2 = two identities interleaved (gap depends on *which* identity repeated); 3 = streak eases gate so order matters. `noise`: extra `hold` events (never count) / unqueried identity.\n\n**Code.**\n```python\ndef make(rng, level, noise):\n    ids = rng.sample([\"North\",\"South\",\"East\",\"West\"], 2 if level>=2 else 1)\n    G,S,M = 4,3,3\n    ev=[]; T=8+2*level\n    for _ in range(3+2*level):\n        ev.append((rng.randrange(T), rng.choice(ids), \"tap\"))\n    if noise:\n        for _ in range(noise):\n            ev.append((rng.randrange(T), rng.choice(ids), \"hold\"))\n    ev.sort(key=lambda e:(e[0],e[1]))\n    return {\"ids\":ids,\"G\":G,\"S\":S,\"M\":M,\"events\":ev}\n\ndef solve(case):\n    G,S,M=case[\"G\"],case[\"S\"],case[\"M\"]\n    last={i:None for i in case[\"ids\"]}; streak=0; ms=0; trace=[]\n    per={i:0 for i in case[\"ids\"]}\n    for t,i,k in case[\"events\"]:\n        if k!=\"tap\":  # hold never affects streak\n            continue\n        gap = (t-last[i]) if last[i] is not None else 10**9\n        gate = max(1, G - streak//S)\n        streak = streak+1 if gap>=gate else 0\n        if streak>0 and streak%M==0:\n            ms+=1; trace.append((i,t)); per[i]+=1\n        last[i]=t\n    return {\"milestones\":ms,\"per\":per,\"trace\":trace,\"final_streak\":streak}\n```\n\n**Renderer.** JSON = `make` output; NL states gap rule, easing gate, `hold` inert, milestone at `streak%M`, tie order. No solutions.\n\n**Questions (meanings).**\n- Anchor (M3): *total milestones reached.* Paraphrase: *count of milestone events.*\n- Prereq‑a (M2): *tick of the last milestone* (parent of M3).\n- Prereq‑b (M1): *final streak value* (parent of M2 — needed to know gate at end).\n- Prereq‑c (M4): *which identity contributed the most milestones* (sibling leaf).\n- Complementary: for M1 ask *how many events were ignored (gap<gate)*.\n- Control (unnecessary): *number of `hold` events* — irrelevant to milestones.\n\n**Dependency graph.** `M1(final streak) → M2(last milestone tick) → M3(total milestones)`; `M4` parallel. ≥2 steps to anchor.\n\n**Counterfactual (one leaf).** Delete one `tap` that broke/extended a streak → changes final streak and milestone count.\n\n**Ambiguities / tests.** First event gap = `+inf` (always counts); `hold` truly inert; gate floor at 1. Test: 3‑tap same‑identity case with known gaps asserts streak/milestone. Interleaving test: alternating identities resets streak when gap<gate.\n\n---\n\n**Shared guarantees.** External independent second case + unrelated stamp control supplied outside `make`. No candidate value is drawn from the solved trace (distractors come from `noise`/unqueried identities only). Rounding: all integer, no floats. Timing: idle/gap counted in integer ticks, inclusive‑exclusive as stated. Tie rule: `(tick, identity)` sort, identity order fixed in case. Labels randomized per `rng`. Each design's four anchor classes (M1–M4) are reachable at every level via which identity/tick is queried."
+        }
+      }
+    ],
+    "created": 1797067224,
+    "model": "stock-qwen4",
+    "system_fingerprint": "b1-1579b02",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 4275,
+      "prompt_tokens": 371,
+      "total_tokens": 4646,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-DINtxnxly0KqjuaQCwO2S4QxhIeMyfeB",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 371,
+      "prompt_ms": 1075.534,
+      "prompt_per_token_ms": 2.899013477088949,
+      "prompt_per_second": 344.9449296814419,
+      "predicted_n": 4275,
+      "predicted_ms": 87651.974,
+      "predicted_per_token_ms": 20.508182966775856,
+      "predicted_per_second": 48.76102391031148
+    }
+  },
+  "reasoning_chars": 8703,
+  "reasoning_sha256": "0ee12b0822825b529d618279e8d853aaa1e34d29d1272364ea1aa105b8f38518"
+}

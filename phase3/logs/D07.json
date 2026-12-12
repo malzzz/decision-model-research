@@ -1,0 +1,62 @@
+{
+  "start": "2026-12-12T09:17:16.804428+00:00",
+  "elapsed_s": 98.99927732700598,
+  "device": 2,
+  "request": {
+    "model": "stock-qwen4",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Be the primary research designer. Propose TWO genuinely different procedural experiments for this family, not examples or skins. You choose the algorithms. Keep each compact, creative and implementable. For EACH give its task, generative rules, actual parameterized pure Python (stdlib) generator make(rng,level,noise) and deterministic reference solve(case), renderer (explicit natural-language rules plus compact JSON case), questions, dependency graph, tests and possible ambiguities. Target ~900 final tokens per design. level=1/2/3 controls structural difficulty, noise=0/1/2 controls distractors. Expose all inputs and rules but no solutions in rendered case. Anchor and each prerequisite ask for one of four fixed meanings independent of solution. Use small finite domains where possible. State all rounding, timing, tie rules etc. Ensure labels can vary. Return useful intermediate states and actual parent dependencies (ideally 2+ steps), a complementary question for each genuine prerequisite, a topical unnecessary control, an anchor paraphrase and a one-leaf counterfactual changing the answer. No answer leakage by selecting candidate values from the solved trace. Independent second case and unrelated stamp control supplied externally. Task family follows.\nSynthetic blockchain economic semantics from decoded EVM-like call trees, events, state changes or asset flows. Opaque IDs, counterfactual naming invariance, no answer-bearing method/event names. Infer an economic action from evidence. No security problems.\nExplore internal bookkeeping vs external movement, and classifying economically linked legs of multi-asset actions. Avoid pure sign counts or signed reserve inference.\nEnsure ALL four anchor classes can occur at each level. Do not ask a definition or invariant as anchor. Give the actual minimal parent calculations. Keep the cases small. Limit final code and prose to around 2000 tokens across both proposals."
+      }
+    ],
+    "reasoning_effort": "high",
+    "reasoning_budget_tokens": 2048,
+    "max_tokens": 8200,
+    "temperature": 0.65,
+    "top_k": 20,
+    "top_p": 0.95,
+    "min_p": 0.0,
+    "seed": 36807,
+    "cache_prompt": false,
+    "stream": false
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "# Family: opaque‑ID blockchain economics — internal bookkeeping vs external movement\n\nShared conventions for both designs: all labels are opaque (`a1…`, `t1…`, `k…`); no method/event names carry meaning; every rule needed is stated in the rendered prose; distractor options are drawn from a fixed external pool, never from the solved trace; a second independent case and an unrelated stamp control are supplied externally.\n\n---\n\n## Design A — `leg_attribution`: subtree containment + per‑token conservation\n\n**Task.** A decoded call tree carries three opaque record kinds. Reconstruct which records are economically linked legs of one multi‑asset settlement, separate real movement from bookkeeping, and compute the minimal fee quantity.\n\n**Generative rules.**\nRecord kinds (fixed meanings, stated in prose):\n- `T` transfer — real movement of `amt` of `tok` from `frm` to `to`.\n- `L` ledger — recorded balance change `+amt`/`−amt` for `acct` of `tok` inside one contract; no movement.\n- `P` approval — sets a spending cap; moves nothing now.\n\nParties: `src`, `dst`, `mid`, `fee`, `amb`. Entities: `E_src={src,mid}`, `E_dst={dst}`, `E_mid={mid}`, `E_fee={fee}`.\nGround truth: pick 2–3 tokens; `src→mid` pays `q_i`, `mid→dst` pays `r_i`, `src→fee` pays `f_i` (all `T`); `mid` books `−f_i` (`L`) and `+f_i` (`L`); `dst` books `+r_i` (`L`). Level controls token count (1/2/3) and whether an `amb` bystander transfer exists (L2) or a decoy subtree with near‑balanced amounts (L3). Noise adds `P` records (n=1), then `T` records between `amb` and `dst` (n=2).\n\n**Invariant (the solve key).** In the true subtree, for every token `t`: `Σ T‑out of E_src = Σ T‑out of E_mid = Σ L‑in of E_dst = Σ L‑out of E_mid`. Noise legs never satisfy this across entity groups.\n\n```python\nimport random\ndef make(rng,level,noise):\n    nt={1:1,2:2,3:3}[level]; toks=[\"t%d\"%(i+1) for i in range(nt)]\n    q=[rng.randint(4,9) for _ in toks]; r=[x+rng.randint(1,4) for x in q]\n    f=[rng.randint(1,3) for _ in toks]\n    recs=[];k=[0]\n    def add(kd,**kw):\n        k[0]+=1; recs.append(dict(id=\"k%02d\"%k[0],kind=kd,**kw))\n    for i,t in enumerate(toks):\n        add(\"T\",tok=t,frm=\"src\",to=\"mid\",amt=q[i],node=\"n1\")\n        add(\"T\",tok=t,frm=\"mid\",to=\"dst\",amt=r[i],node=\"n1\")\n        add(\"T\",tok=t,frm=\"src\",to=\"fee\",amt=f[i],node=\"n2\")\n        add(\"L\",tok=t,acct=\"mid\",delta=-f[i],node=\"n2\")\n        add(\"L\",tok=t,acct=\"dst\",delta=+r[i],node=\"n2\")\n    if level>=2: add(\"T\",tok=toks[0],frm=\"amb\",to=\"dst\",amt=rng.randint(1,3),node=\"n3\")\n    if level>=3:\n        for t in toks: add(\"T\",tok=t,frm=\"dst\",to=\"mid\",amt=q[0]+1,node=\"n4\")\n    if noise>=1: add(\"P\",tok=toks[0],owner=\"src\",spender=\"mid\",cap=99,node=\"n1\")\n    if noise>=2: add(\"T\",tok=toks[0],frm=\"amb\",to=\"fee\",amt=2,node=\"n3\")\n    rng.shuffle(recs)\n    return dict(level=level,noise=noise,records=recs,\n                ents={\"E_src\":[\"src\",\"mid\"],\"E_dst\":[\"dst\"],\"E_mid\":[\"mid\"],\"E_fee\":[\"fee\"]})\ndef solve(c):\n    R=c[\"records\"]; E=c[\"ents\"]; tok=c[\"records\"][0][\"tok\"]\n    out=lambda grp,t: sum(x[\"amt\"] for x in R if x[\"kind\"]==\"T\" and x[\"tok\"]==t\n                          and x[\"frm\"] in E[grp] and x[\"to\"] not in E[grp])\n    lin=lambda grp,t: sum(-x[\"delta\"] for x in R if x[\"kind\"]==\"L\" and x[\"tok\"]==t\n                          and x[\"acct\"] in E[grp])\n    tot={}\n    for t in dict.fromkeys(x[\"tok\"] for x in R if \"tok\" in x):\n        tot[t]=out(\"E_src\",t)+out(\"E_mid\",t)\n    return dict(total=tot,fee=sum(x[\"amt\"] for x in R if x[\"kind\"]==\"T\"\n                and x[\"to\"] in E[\"E_fee\"] and x[\"frm\"] in E[\"E_src\"]),\n                anchor=[x[\"id\"] for x in R if x[\"kind\"]==\"L\" and x[\"acct\"]==\"mid\"][0])\n```\n\n**Renderer.** Prose lists the three kind meanings, the entity table, the invariant, and the record list as compact JSON: `{\"id\":\"k03\",\"kind\":\"T\",\"tok\":\"t1\",\"frm\":\"src\",\"to\":\"mid\",\"amt\":7,\"node\":\"n1\"}`. No subtree diagram is drawn; `node` groups records and is given as an explicit containment list.\n\n**Questions.** Anchor: classify record `k07` into the four fixed meanings — {external out of an entity, external into an entity, internal bookkeeping, no value movement}. Prerequisite P1: total tokens paid out of `E_src`. P2: the fee total. Control (topical, unnecessary): count of `P` records. Paraphrase of anchor reworded as \"does this record change any on‑chain balance?\". Counterfactual leaf: flip `k07`'s `acct` to `dst` → anchor meaning changes.\n\n**Dependency graph.** Anchor ← (P1, P2) ← records; control independent; counterfactual is a leaf on the anchor.\n\n**Tests.** All four anchor meanings occur at L1–L3; conservation holds for truth and fails for every noise leg; `solve` deterministic over 200 seeds; shuffle‑invariance of record order.\n\n**Ambiguities.** `L` with `delta` sign convention; whether `P` at L≥2 could be mistaken for movement (prose forbids); near‑balanced L3 decoy.\n\n---\n\n## Design B — `entity_net_flow`: timeline aggregation with internal offsets\n\n**Task.** Given an ordered event log and per‑party balance snapshots, determine which parties are economically linked in one multi‑asset exchange, and which recorded legs are pure internal offsets that must be excluded.\n\n**Generative rules.** Slots `(party, token)`. Each event is `T` (movement between parties) or `L` (a party's own ledger correction, no movement). Ground truth: `src` and `dst` exchange 2–3 tokens; `src` additionally pays a fee party; `mid` issues internal `L` legs that offset exactly against `src`'s outbound legs (same token, same amount, opposite sign) so `mid`'s net external position is zero. Level = number of tokens (1/2/3) and whether a second decoy pair exists (L3). Noise adds unrelated `T` legs (n=1) and `L` legs with no offset partner (n=2).\n\n**Link rule (stated).** Two parties are economically linked iff, after removing all `L` legs that have an exact opposite‑sign `T` twin in the same token, their net external deltas are non‑zero and mutually consistent.\n\n```python\ndef make(rng,level,noise):\n    nt={1:1,2:2,3:3}[level]; toks=[\"t%d\"%(i+1) for i in range(nt)]\n    ev=[];k=[0]\n    def add(**kw):\n        k[0]+=1; ev.append(dict(id=\"e%02d\"%k[0],seq=k[0],**kw))\n    for i,t in enumerate(toks):\n        a=rng.randint(5,12); b=a+rng.randint(1,5); fee=rng.randint(1,3)\n        add(kind=\"T\",tok=t,frm=\"src\",to=\"dst\",amt=a)\n        add(kind=\"T\",tok=t,frm=\"src\",to=\"fee\",amt=fee)\n        add(kind=\"L\",tok=t,party=\"mid\",delta=+a)      # internal offset\n        add(kind=\"T\",tok=t,frm=\"mid\",to=\"dst\",amt=a)\n        add(kind=\"L\",tok=t,party=\"mid\",delta=-a)\n    if level>=3:\n        for t in toks:\n            add(kind=\"T\",tok=t,frm=\"dst\",to=\"amb\",amt=1)\n            add(kind=\"T\",tok=t,frm=\"amb\",to=\"dst\",amt=1)\n    if noise>=1: add(kind=\"T\",tok=toks[0],frm=\"amb\",to=\"fee\",amt=4)\n    if noise>=2: add(kind=\"L\",tok=toks[0],party=\"amb\",delta=+2)\n    rng.shuffle(ev)\n    return dict(level=level,noise=noise,events=ev,parties=[\"src\",\"dst\",\"fee\",\"mid\",\"amb\"])\ndef solve(c):\n    E=c[\"events\"]; toks=dict.fromkeys(e[\"tok\"] for e in E)\n    off={(e[\"tok\"],e[\"frm\"],e[\"to\"],e[\"amt\"]) for e in E if e[\"kind\"]==\"T\"}\n    net={p:{t:0 for t in toks} for p in c[\"parties\"]}\n    for e in E:\n        if e[\"kind\"]==\"T\":\n            twin=any(x[\"kind\"]==\"L\" and x[\"party\"]==e[\"frm\"] and x[\"delta\"]==e[\"amt\"] for x in E)\n            if not twin: net[e[\"frm\"]][e[\"tok\"]]-=e[\"amt\"]; net[e[\"to\"]][e[\"tok\"]]+=e[\"amt\"]\n        else:\n            if not any(x[\"kind\"]==\"T\" and x[\"frm\"]==e[\"party\"] and x[\"amt\"]==abs(e[\"delta\"])\n                       for x in E): net[e[\"party\"]][e[\"tok\"]]+=e[\"delta\"]\n    return dict(net=net,linked=[p for p in net if any(v for v in net[p].values())])\n```\n\n**Renderer.** Prose gives kind meanings, the offset‑removal rule, and the JSON event list `{\"id\":\"e04\",\"seq\":4,\"kind\":\"T\",\"tok\":\"t2\",\"frm\":\"src\",\"to\":\"dst\",\"amt\":9}` plus a balance‑snapshot table.\n\n**Questions.** Anchor: classify event `e06` into the same four fixed meanings. P1: net external delta of `dst` on token `t1`. P2: how many events are internal offsets. Control: number of distinct tokens. Paraphrase: \"which recorded leg changes nobody's real holdings?\". Counterfactual: delete the `L` twin of one `T` → that leg's meaning flips from internal to external.\n\n**Dependency graph.** Anchor ← (P1, P2) ← events; control independent; counterfactual leaf on anchor.\n\n**Tests.** All four anchor meanings reachable at each level; decoy pair yields zero net; offset detection order‑independent; 200‑seed determinism.\n\n**Ambiguities.** `L` sign convention; a noise `L` that coincidentally matches an amount; L3 decoy pair symmetry."
+        }
+      }
+    ],
+    "created": 1797067135,
+    "model": "stock-qwen4",
+    "system_fingerprint": "b1-1579b02",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 4746,
+      "prompt_tokens": 398,
+      "total_tokens": 5144,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-x1sKTaB9zlx32tuqCcWLa7d1kL0tzeUl",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 398,
+      "prompt_ms": 1289.102,
+      "prompt_per_token_ms": 3.238949748743719,
+      "prompt_per_second": 308.74205454649825,
+      "predicted_n": 4746,
+      "predicted_ms": 97700.378,
+      "predicted_per_token_ms": 20.59017449947313,
+      "predicted_per_second": 48.56685406068746
+    }
+  },
+  "reasoning_chars": 9323,
+  "reasoning_sha256": "cc2b7a9121a52599082d788628254ffd75d18a8ba093dab196d8f14880bc230e"
+}

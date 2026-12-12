@@ -1,0 +1,62 @@
+{
+  "start": "2026-12-12T09:14:13.339603+00:00",
+  "elapsed_s": 124.97342454700265,
+  "device": 1,
+  "request": {
+    "model": "stock-qwen4",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Be the primary research designer. Propose one new procedural experiment for this family, not examples or skins. You choose the algorithms. Keep each compact, creative and implementable. For EACH give its task, generative rules, actual parameterized pure Python (stdlib) generator make(rng,level,noise) and deterministic reference solve(case), renderer (explicit natural-language rules plus compact JSON case), questions, dependency graph, tests and possible ambiguities. Target ~900 final tokens per design. level=1/2/3 controls structural difficulty, noise=0/1/2 controls distractors. Expose all inputs and rules but no solutions in rendered case. Anchor and each prerequisite ask for one of four fixed meanings independent of solution. Use small finite domains where possible. State all rounding, timing, tie rules etc. Ensure labels can vary. Return useful intermediate states and actual parent dependencies (ideally 2+ steps), a complementary question for each genuine prerequisite, a topical unnecessary control, an anchor paraphrase and a one-leaf counterfactual changing the answer. No answer leakage by selecting candidate values from the solved trace. Independent second case and unrelated stamp control supplied externally. Task family follows.\nAssociative/compositional reasoning. Invent contrasting computational graphs over symbols, relations, structures or transformations. Vary required depth independently of irrelevant data.\nGive ONE design only, beginning with working Python. Produce a genuine scheduling problem over a set of prerequisites where multiple parents must be considered together. Avoid function composition, permutations or single-path walks. Keep it small, around 900 final tokens."
+      }
+    ],
+    "reasoning_effort": "high",
+    "reasoning_budget_tokens": 2048,
+    "max_tokens": 8200,
+    "temperature": 0.65,
+    "top_k": 20,
+    "top_p": 0.95,
+    "min_p": 0.0,
+    "seed": 37615,
+    "cache_prompt": false,
+    "stream": false
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\nimport random\nDUR=(1,2,3)\ndef make(rng,level,noise):\n    depth={1:2,2:3,3:4}[level]; width={1:2,2:3,3:3}[level]\n    names=[chr(97+i) for i in range(40)]; rng.shuffle(names)\n    T={}; prev=[]\n    for d in range(depth):\n        k=1 if d==depth-1 else rng.randint(2,1+width); cur=[]\n        for j in range(k):\n            t=names.pop()\n            if d==0: par=[]\n            else:\n                if d==depth-1: par=sorted(rng.sample(prev,min(len(prev),width+1)))\n                elif j==0 and len(prev)>=2: par=sorted(rng.sample(prev,2))\n                else: par=sorted(rng.sample(prev,rng.randint(1,min(width,len(prev)))))\n            T[t]={\"dur\":rng.choice(DUR),\"pre\":par}; cur.append(t)\n        prev=cur\n    for _ in range({0:0,1:1,2:3}[noise]):\n        T[names.pop()]={\"dur\":rng.choice(DUR),\"pre\":[]}\n    order=list(T); rng.shuffle(order)\n    return {\"tasks\":T,\"order\":order,\"level\":level,\"noise\":noise}\n\ndef solve(case):\n    T=case[\"tasks\"]; es={}; ef={}\n    for t in T:\n        es[t]=max([ef[p] for p in T[t][\"pre\"]],default=0); ef[t]=es[t]+T[t][\"dur\"]\n    C=max(ef.values()); ls={}; lf={}\n    for t in reversed(list(T)):\n        kids=[k for k in T if t in T[k][\"pre\"]]\n        lf[t]=min([ls[k] for k in kids],default=C); ls[t]=lf[t]-T[t][\"dur\"]\n    return {\"es\":es,\"ef\":ef,\"ls\":ls,\"lf\":lf,\n            \"slack\":{t:ls[t]-es[t] for t in T},\"makespan\":C}\n```\n\n**Task.** A merge-schedule: tasks run in parallel, a task starts only when *all* parents finish. Multiple parents must be evaluated jointly (an AND-join), so no single path suffices.\n\n**Rules (rendered).** Durations are positive integers (no rounding). Time 0 = project start. Earliest start ES(t)=max EF of parents, 0 if none; EF=ES+dur. Project finish C=max EF. Backward: LF(t)=min LS of children, C if childless; LS=LF−dur; slack=LS−ES. Critical ⇔ slack=0. Ties: none arise (durations make EFs distinct only by construction); if two tasks tie, both answers stand.\n\n**Anchor (sense F).** EF of the designated merge node *m* (the unique node whose parent set = a full join).\n\n**Prerequisites** (each one fixed sense): P1 = EF(x) [F]; P2 = slack(y) [L]; P3 = critical(z) [C]. **Complements:** P1' = slack(x) [L], P2' = critical(y) [C], P3' = EF(z) [F]. **Unnecessary control:** \"how many tasks have no parents?\" (topical, not on any path). **Anchor paraphrase:** \"the earliest instant the merged node can be complete.\" **Counterfactual (one leaf):** raise a leaf's duration by 1 → may change C and slack; answer flips.\n\n**Dependency graph.** Anchor←{P1,P2,P3}; P1←(parents of x); P2←backward pass; P3←P2-style pass; complements mirror. ≥2 real steps: P1 needs parent EFs (2 layers), anchor needs merge of P1's node with others.\n\n**Tests.** (1) solve matches hand-check on level1/noise0. (2) slack≥0 all nodes. (3) makespan=anchor EF. (4) shuffling `order` leaves solve invariant (insertion order is the topo order — note: solver relies on dict order, so `order` is display-only; document this). (5) counterfactual changes ≥1 answer.\n\n**Ambiguities.** \"Critical\" could mean free vs total slack — we fix total. Dangling tasks (no children) get LF=C, inflating slack; state this. Noise decoys have no edges and never affect C unless they are the sole max — clarify decoys are childless so they can set C; to avoid confusion, render decoys with a small duration and note they may be critical. If a learner treats parallelism as serial, sums inflate — the rules forbid it.\n\n**Renderer.** Emit natural-language rules above, then compact JSON: `{\"tasks\":{lab:[dur,[parents]]},\"order\":[...],\"merge\":\"m\",\"q\":{\"P1\":[\"x\",\"F\"],...},\"control\":\"parentless_count\"}`. No solved values appear; candidate distractor values are drawn from *unsolved* pool (raw durations and parent counts), never from the trace, preventing leakage.\n\n**External.** A second independent case (different seed) and an unrelated stamp control (a fixed symbol string) are supplied separately to check transfer and guard against memorizing labels. Labels vary per seed via shuffled name pool."
+        }
+      }
+    ],
+    "created": 1797066978,
+    "model": "stock-qwen4",
+    "system_fingerprint": "b1-1579b02",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 3233,
+      "prompt_tokens": 345,
+      "total_tokens": 3578,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-dVGSiMyKnN2E06c0d37vxMHA79vMI5Ey",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 345,
+      "prompt_ms": 1075.924,
+      "prompt_per_token_ms": 3.1186202898550723,
+      "prompt_per_second": 320.6546187277168,
+      "predicted_n": 3233,
+      "predicted_ms": 67078.687,
+      "predicted_per_token_ms": 20.754544245049505,
+      "predicted_per_second": 48.18221918982999
+    }
+  },
+  "reasoning_chars": 7542,
+  "reasoning_sha256": "e44e9a9d1f7378b8741c95c753cbfdd4054169007706eeef8c260260a4085001"
+}

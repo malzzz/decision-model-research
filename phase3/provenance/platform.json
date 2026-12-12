@@ -1,0 +1,19 @@
+{
+  "host": "2019 Intel Mac Pro",
+  "cpu": "Intel Xeon W-3245 @ 3.20GHz",
+  "ram_bytes": 188978561024,
+  "os": "macOS 26.6.2 (25G83)",
+  "mac_python": "3.9.6",
+  "metal": "two AMD Radeon Pro Vega II Duo boards, four 32 GB devices",
+  "launch": "design/start.sh, indices 0 through 3",
+  "checkpoint": "design/quant.json",
+  "engine": "llama.cpp 1.1.1, build 1, ToshLLM 0.89.0 standalone",
+  "compiler": "AppleClang 21.0.0.21000101 for Darwin x86_64",
+  "binary_before_after_sha256": "6b849140157f208d04cda966c6cb997192874c402186efe0a2fbf1f2a38376a0",
+  "decision_binary_before_after_sha256": "eb882b61b93ce9e1999f0ab02b3e980ce8986511de246069c241dadd624b27f6",
+  "swap_end_bytes": 0,
+  "release_python": "3.12.3",
+  "release_torch": "2.6.0+cu124",
+  "release_tokenizers": "0.23.3",
+  "base_commit": "ce711e3368819dd1633736a41bcb1d90fbe134a4"
+}

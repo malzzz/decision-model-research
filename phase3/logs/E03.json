@@ -1,0 +1,62 @@
+{
+  "start": "2026-12-12T09:09:30.216780+00:00",
+  "elapsed_s": 86.11137026999495,
+  "device": 2,
+  "request": {
+    "model": "stock-qwen4",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Be the primary research designer. Propose TWO genuinely different procedural experiments for this family, not examples or skins. You choose the algorithms. Keep each compact, creative and implementable. For EACH give its task, generative rules, actual parameterized pure Python (stdlib) generator make(rng,level,noise) and deterministic reference solve(case), renderer (explicit natural-language rules plus compact JSON case), questions, dependency graph, tests and possible ambiguities. Target ~900 final tokens per design. level=1/2/3 controls structural difficulty, noise=0/1/2 controls distractors. Expose all inputs and rules but no solutions in rendered case. Anchor and each prerequisite ask for one of four fixed meanings independent of solution. Use small finite domains where possible. State all rounding, timing, tie rules etc. Ensure labels can vary. Return useful intermediate states and actual parent dependencies (ideally 2+ steps), a complementary question for each genuine prerequisite, a topical unnecessary control, an anchor paraphrase and a one-leaf counterfactual changing the answer. No answer leakage by selecting candidate values from the solved trace. Independent second case and unrelated stamp control supplied externally. Task family follows.\nConditional memory relevance. Multi-record context selection where individually insufficient records together enable inference. Lexical decoys. Define objective evidence sets or dependencies, account for redundant proofs.\nExplore entity resolution through indirect references and a different cross-memory query needing conditional joins. Avoid seal scans, numeric thresholds and counting.\nEnsure ALL four anchor classes can occur at each level. Do not ask a definition or invariant as anchor. Give the actual minimal parent calculations. Keep the cases small. Limit final code and prose to around 2000 tokens across both proposals."
+      }
+    ],
+    "reasoning_effort": "high",
+    "reasoning_budget_tokens": 2048,
+    "max_tokens": 8200,
+    "temperature": 0.65,
+    "top_k": 20,
+    "top_p": 0.95,
+    "min_p": 0.0,
+    "seed": 36903,
+    "cache_prompt": false,
+    "stream": false
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "# Design A — Relay Closure (indirect reference resolution)\n\n**Task.** Records in one memory cite each other; a record's *subject* is inherited along the citation chain. Only records whose subject resolves to a named entity are usable. Answer a conditional join: *which entity carries attribute value V on the attribute named by the relayed record?*\n\n**Generative rules.** E = level+2 entities (3–5), A = 3 attributes {amber, basalt, coral}, V = 3 values {north, south, east}. A chain of length level+1 is built from distinct entities; each link is a record `{id, via, who, att}` with `who=null` on non-head links. `via` always names an existing id (no cycles). Decoys: extra records sharing surface ids with real ones but pointing at wrong entities or wrong attribute. noise=1 adds 2 decoys, noise=2 adds 4. Labels (`rA`, entity names, attribute names) are permuted per seed.\n\n**Generator**\n```python\nimport random\ndef make(rng,level,noise):\n    n=level+2; ents=[f\"e{i}\" for i in range(n)]\n    rng.shuffle(ents); attrs=[\"amber\",\"basalt\",\"coral\"]; rng.shuffle(attrs)\n    chain=ents[:level+1]; V=[\"north\",\"south\",\"east\"]; v=rng.choice(V)\n    recs=[]; ids=[f\"r{chr(65+i)}\" for i in range(level+1)]\n    for i,rid in enumerate(ids):\n        recs.append({\"id\":rid,\"via\":ids[i-1] if i else None,\n                     \"who\":chain[i] if i==0 else None,\n                     \"att\":attrs[0] if i==level else None})\n    rng.shuffle(recs)\n    for k in range(noise*2):\n        d=rng.choice(ids); bad=rng.choice(ents)\n        recs.append({\"id\":f\"x{k}\",\"via\":d,\"who\":bad,\n                     \"att\":rng.choice(attrs) if rng.random()<.5 else None})\n    return {\"recs\":recs,\"ents\":ents,\"attrs\":attrs,\"query\":{\"att\":attrs[0],\"V\":v}}\n```\n**Reference solve** (returns intermediates + minimal parents)\n```python\ndef solve(case):\n    R={r[\"id\"]:r for r in case[\"recs\"]}; sub={}\n    def S(i,seen=()):\n        if i in sub: return sub[i]\n        r=R[i]\n        if r[\"via\"] is None: sub[i]=r[\"who\"]\n        else:\n            assert r[\"via\"] not in seen; sub[i]=S(r[\"via\"],seen+(i,))\n        return sub[i]\n    for i in R: S(i)\n    tgt=case[\"query\"]\n    hits=[i for i,r in R.items() if r[\"att\"]==tgt[\"att\"] and sub[i] is not None]\n    proof=[i for i in hits if any(R[j][\"who\"]==sub[i] for j in hits if j!=i)]\n    ans=sorted({sub[i] for i in hits if sub[i]==sub[proof[0]]}) if proof else []\n    return {\"subjects\":sub,\"hits\":hits,\"parents\":proof,\"answer\":ans}\n```\n**Renderer.** Rules in NL: (1) subject of a record with `via=null` is its `who`; (2) otherwise it is the subject of the cited record; (3) a record is *usable* iff its subject is a named entity and its `att` equals the queried attribute; (4) the answer is the entity of every usable record that shares a subject with at least one other usable record (redundant proof required). JSON case = `{\"recs\":[...],\"query\":{...}}`. No solutions shown.\n\n**Questions (four fixed meanings).** Anchor (one of M1 EVIDENCE / M2 REFERENT / M3 VALUE / M4 PARENT, drawn per seed; all four occur at every level). Prerequisites: P1 = subjects of chain records (M2), P2 = usable-record set (M1). Complementary: for P1 \"which record's subject is *not* inherited?\"; for P2 \"which usable record fails the redundancy test?\". Control: \"list the attribute alphabet\" (topical, unnecessary). Anchor paraphrase supplied per class.\n\n**Dependency graph.** `subjects → usable → redundant-proof → answer` (depth 3).\n\n**Tests.** (a) all four anchor classes occur across 40 seeds per level; (b) chain has no cycles; (c) noise=0 answer unique; (d) removing any proof record breaks the answer (counterfactual); (e) decoy ids never in `parents`.\n\n**Ambiguities.** Two usable records on same entity but different attributes; a decoy citing a chain record inherits its subject — resolved by rule 4's redundancy test. Candidate values in MCQ distractors are drawn from unused attribute values, never from `hits`.\n\n---\n\n# Design B — Gate Joins (conditional cross-memory join)\n\n**Task.** Two memories. Memory-1 gives *conditional gates*; memory-2 gives *payloads*. A payload is joinable only if its gate condition is satisfied by another memory-1 record. Find the entity satisfying a conjunction of two conditional gates.\n\n**Generative rules.** Entities 3–5. Gate records `{id, if_ent, if_att, then_val}`; payload records `{id, ent, att, val, gate}` where `gate` names a gate record. Join rule: payload joinable iff ∃ gate g with `g.if_ent==payload.ent` and `g.then_val` matching payload's required condition. level controls number of chained gates (level+1) and entities. noise adds payloads whose gate belongs to a *different* entity (lexical decoy: same attribute name, different entity).\n\n**Generator**\n```python\ndef make(rng,level,noise):\n    n=level+2; ents=[f\"E{i}\" for i in range(n)]; rng.shuffle(ents)\n    atts=[\"tint\",\"gauge\"]; rng.shuffle(atts)\n    gates=[]; pays=[]\n    for i in range(level+1):\n        gates.append({\"id\":f\"g{i}\",\"if_ent\":ents[i],\n                      \"if_att\":atts[i%2],\"then_val\":i%2})\n    for i in range(level+1):\n        pays.append({\"id\":f\"p{i}\",\"ent\":ents[i],\"att\":atts[i%2],\n                     \"val\":(i+1)%2,\"gate\":f\"g{i}\"})\n    for k in range(noise*2):\n        pays.append({\"id\":f\"q{k}\",\"ent\":ents[(k+1)%n],\"att\":atts[k%2],\n                     \"val\":rng.randint(0,1),\"gate\":f\"g{k%n}\"})\n    rng.shuffle(gates); rng.shuffle(pays)\n    return {\"gates\":gates,\"pays\":pays,\"ents\":ents,\n            \"query\":{\"ent\":ents[0],\"att\":atts[0]}}\n```\n**Reference solve**\n```python\ndef solve(case):\n    G={g[\"id\"]:g for g in case[\"gates\"]}; q=case[\"query\"]\n    ok=lambda p: any(G[p[\"gate\"]][\"if_ent\"]==p[\"ent\"]\n                     and G[p[\"gate\"]][\"then_val\"]!=p[\"val\"] for _ in [0])\n    join=[p[\"id\"] for p in case[\"pays\"]\n          if p[\"ent\"]==q[\"ent\"] and p[\"att\"]==q[\"att\"] and ok(p)]\n    # minimal parents: gates actually consulted\n    par=sorted({p[\"gate\"] for p in case[\"pays\"] if p[\"id\"] in join})\n    return {\"joinable\":join,\"parents\":par,\"answer\":join[0] if join else None}\n```\n**Renderer.** NL rules: (1) a payload is *joinable* iff its cited gate names the same entity as the payload; (2) and the gate's `then_val` differs from the payload's `val` (mismatch = activation); (3) the answer is the joinable payload whose `ent` and `att` match the query; (4) if several join, report the one with the smallest id lexicographically (tie rule stated). JSON = `{\"gates\":[...],\"pays\":[...],\"query\":{...}}`.\n\n**Questions.** Same four meanings. Anchor varies per seed. Prerequisites: P1 = joinable set (M1), P2 = gate-to-entity mapping (M2). Complementary: for P1 \"which payload's gate is *not* activated?\"; for P2 \"which gate is cited by two payloads?\". Control: \"name the attribute vocabulary\". Anchor paraphrase per class.\n\n**Dependency graph.** `gate-map → activation → joinable → answer` (depth 3).\n\n**Tests.** (a) four anchor classes covered per level; (b) every `gate` id exists; (c) noise=0 yields exactly one joinable payload; (d) flipping one `then_val` changes the answer (one-leaf counterfactual); (e) cross-entity decoys never in `parents`.\n\n**Ambiguities.** A gate cited by two payloads with different entities — only the matching one activates. Distractor values come from unused `val`s, not from `joinable`."
+        }
+      }
+    ],
+    "created": 1797066656,
+    "model": "stock-qwen4",
+    "system_fingerprint": "b1-1579b02",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 4132,
+      "prompt_tokens": 376,
+      "total_tokens": 4508,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-sWr6uuWgK4dlYuHKW6FKgRskfGbVvbKn",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 376,
+      "prompt_ms": 1182.244,
+      "prompt_per_token_ms": 3.1442659574468084,
+      "prompt_per_second": 318.03925416411505,
+      "predicted_n": 4132,
+      "predicted_ms": 84913.355,
+      "predicted_per_token_ms": 20.555157346889374,
+      "predicted_per_second": 48.64959110377867
+    }
+  },
+  "reasoning_chars": 8728,
+  "reasoning_sha256": "cbdf584c40b4d8d10a2f64af45df6d2f91728d5865e6851f2f4d0adb5ae2faaf"
+}

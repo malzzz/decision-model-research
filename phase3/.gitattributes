@@ -1,0 +1,4 @@
+# The one-record-per-line JSONL files contain large objects. Keep normal text
+# checkouts but avoid multi-megabyte edits in ordinary source diffs.
+canonical/*.jsonl -diff -text
+logs/*.jsonl -diff -text

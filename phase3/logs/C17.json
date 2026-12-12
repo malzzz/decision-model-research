@@ -1,0 +1,62 @@
+{
+  "start": "2026-12-12T09:18:10.789552+00:00",
+  "elapsed_s": 81.15696007499355,
+  "device": 1,
+  "request": {
+    "model": "stock-qwen4",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Be the primary research designer. Propose one new procedural experiment for this family, not examples or skins. You choose the algorithms. Keep each compact, creative and implementable. For EACH give its task, generative rules, actual parameterized pure Python (stdlib) generator make(rng,level,noise) and deterministic reference solve(case), renderer (explicit natural-language rules plus compact JSON case), questions, dependency graph, tests and possible ambiguities. Target ~900 final tokens per design. level=1/2/3 controls structural difficulty, noise=0/1/2 controls distractors. Expose all inputs and rules but no solutions in rendered case. Anchor and each prerequisite ask for one of four fixed meanings independent of solution. Use small finite domains where possible. State all rounding, timing, tie rules etc. Ensure labels can vary. Return useful intermediate states and actual parent dependencies (ideally 2+ steps), a complementary question for each genuine prerequisite, a topical unnecessary control, an anchor paraphrase and a one-leaf counterfactual changing the answer. No answer leakage by selecting candidate values from the solved trace. Independent second case and unrelated stamp control supplied externally. Task family follows.\nSynthetic blockchain accounting and economic attribution. Explicit integer units, conservation and rounding rules. Include semantic attribution beyond arithmetic, no live data or security problems.\nGive ONE new design only, starting with working Python. Your prior reorg replay was isomorphic to a settlement window filter. Invent a richer reorganization accounting problem involving competing weighted histories and orphan reversal. Keep the final answer within 1100 tokens."
+      }
+    ],
+    "reasoning_effort": "high",
+    "reasoning_budget_tokens": 2048,
+    "max_tokens": 8200,
+    "temperature": 0.65,
+    "top_k": 20,
+    "top_p": 0.95,
+    "min_p": 0.0,
+    "seed": 37817,
+    "cache_prompt": false,
+    "stream": false
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\nimport random\n\ndef make(rng, level, noise):\n    blocks = {\"b0\": {\"parent\": None, \"w\": 0, \"proposer\": \"v0\", \"reward\": 0, \"txs\": []}}\n    nxt = lambda p: f\"b{len(blocks)}\"\n    def add(p, w, prop, txs):\n        b = nxt(); blocks[b] = {\"parent\": p, \"w\": w, \"proposer\": prop, \"reward\": 5, \"txs\": txs}\n        return b\n    trunk = [\"b0\"]\n    for _ in range(1 + level):\n        trunk.append(add(trunk[-1], rng.randint(1, 9), \"v0\", []))\n    fork = {}\n    for name in (\"A\", \"B\"):\n        chain = [trunk[-1]]\n        for _ in range(1 + level):\n            txs = [{\"id\": f\"t{len(blocks)}_{i}\", \"cat\": \"pay\", \"from\": \"s1\", \"to\": \"r1\",\n                    \"amt\": rng.randint(10, 99), \"fee\": rng.randint(1, 19)}\n                   for i in range(rng.randint(0, 2))]\n            chain.append(add(chain[-1], rng.randint(1, 9), \"v1\", txs))\n        fork[name] = chain\n    if level >= 2:  # re-inclusion: an orphan-branch tx id reappears on the other branch\n        c = fork[\"A\"][-1][\"txs\"]\n        if c: fork[\"B\"][-1][\"txs\"].append(dict(c[0]))\n    if level >= 3:  # refund tx: direction is receiver->sender\n        fork[\"B\"][-1][\"txs\"].append({\"id\": \"tR\", \"cat\": \"refund\", \"from\": \"r1\", \"to\": \"s1\",\n                                     \"amt\": 40, \"fee\": 10})\n    if noise:  # distractor: late light branch (tip id 'b9' > 'b8', lower total weight)\n        d = [trunk[-1]]\n        for _ in range(2):\n            d.append(add(d[-1], rng.randint(1, 2), \"v2\", []))\n        fork[\"C\"] = d\n    return {\"blocks\": blocks, \"tipA\": fork[\"A\"][-1], \"tipB\": fork[\"B\"][-1],\n            \"tips\": sorted(fork.values(), key=lambda c: c[-1])}\n\ndef solve(case):\n    B = case[\"blocks\"]\n    cw = {k: (B[k][\"w\"] if B[k][\"parent\"] is None else cw[B[k][\"parent\"]] + B[k][\"w\"]) for k in B}\n    best = max(cw, key=lambda k: (cw[k], [-ord(c) for c in k]))  # tie: lexicographically smaller id\n    canon = []\n    while best: canon.append(best); best = B[best][\"parent\"]\n    canon.reverse()\n    orph = sorted(set(B) - set(canon))\n    settled, net = set(), {\"s1\": 0, \"r1\": 0, \"v0\": 0, \"v1\": 0, \"v2\": 0, \"treasury\": 0}\n    for b in canon:  # canonical order\n        net[B[b][\"proposer\"]] += B[b][\"reward\"]\n        for t in B[b][\"txs\"]:\n            if t[\"id\"] in settled: continue\n            settled.add(t[\"id\"]); f = t[\"fee\"]\n            net[t[\"from\"]] -= t[\"amt\"] + f; net[t[\"to\"]] += t[\"amt\"]\n            net[B[b][\"proposer\"]] += f - f // 5; net[\"treasury\"] += f // 5\n    return {\"canon\": canon, \"orph\": orph, \"settled\": sorted(settled), \"net\": net}\n```\n\n**Task.** Settle a synthetic chain under the heaviest-history rule, with orphan reversal and re-inclusion.\n\n**Generative rules.** Block: parent, weight w, proposer, reward 5, txs. Canonical tip = max cumulative weight from b0; tie → lexicographically smaller tip id. Orphans = blocks off the canonical path; their txs never settle unless the same tx id reappears on the canonical path (settles once, dedup by id). Tx: id, cat ∈ {pay, refund}, from, to, amt, fee. pay moves from→to; refund moves from→to (direction stored in fields; treat refund as reversal of a prior pay). Fee split: proposer of the settling block gets fee − fee//5; treasury gets fee//5. All integer; no rounding beyond floor.\n\n**Level/noise.** level 1: one fork, two branches. 2: + re-included tx. 3: + refund tx. noise 1: distractor light branch with lexicographically larger tip id but lower total weight. noise 2 adds empty distractor blocks (already in generator via noise branch).\n\n**Renderer.** Rules text = the above verbatim. Case JSON: `{\"blocks\": {id: {parent,w,proposer,reward,txs:[{id,cat,from,to,amt,fee}]}}, \"tips\":[...]}`. No canonical/orphan/net fields. Externally supplied: a second independent case (different seed) and an unrelated stamp token.\n\n**Questions (four fixed meanings).** P1 CHAIN: canonical block ids in order. P2 ORPH: orphan ids sorted. P3 SETTLED: settled tx ids sorted. Anchor NET: net balance of s1. Each prereq also gets a complementary question (e.g., P2 complement: which blocks are canonical — same as P1 but phrased as exclusion). Unnecessary control: total weight of all blocks ever created. Anchor paraphrase: “final s1 balance after settlement.” Counterfactual leaf: “if branch C’s blocks were removed, would NET change?” (answer: no — tests robustness). MC distractors are sampled from case structure (e.g., weights, amts), never from solved values.\n\n**Dependency graph.** NET ← SETTLED ← {CHAIN, ORPH}; CHAIN ← weights; ORPH ← CHAIN. Two-plus steps: NET depends on SETTLED which depends on both CHAIN and ORPH.\n\n**Tests.** Conservation: sum(net)==Σ canonical rewards + Σ settled (fee splits). Dedup: re-included tx counted once. Tie rule exercised at level 1 with equal weights. Noise branch never canonical when its weight sum is lower.\n\n**Ambiguities.** Tie-break must be stated as id string compare, not creation order. Refund direction is explicit in fields; solvers must not assume reversal negates amount. Reward credited per canonical block, not per tx."
+        }
+      }
+    ],
+    "created": 1797067171,
+    "model": "stock-qwen4",
+    "system_fingerprint": "b1-1579b02",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 3570,
+      "prompt_tokens": 348,
+      "total_tokens": 3918,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-dsDqDj9d0d78ju6ypEqP41yVHgt9uAqE",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 348,
+      "prompt_ms": 1073.284,
+      "prompt_per_token_ms": 3.0841494252873565,
+      "prompt_per_second": 324.23850537229663,
+      "predicted_n": 3570,
+      "predicted_ms": 74465.062,
+      "predicted_per_token_ms": 20.864405155505747,
+      "predicted_per_second": 47.92851713465302
+    }
+  },
+  "reasoning_chars": 9104,
+  "reasoning_sha256": "02049abeaaa372bf431702ac3710320cbd2755202bc75ec61175b0c73efcfb9a"
+}

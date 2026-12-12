@@ -1,4 +1,5 @@
 """Memory and revision property checks over throwaway seeds, never release IDs."""
+
 from importlib import import_module
 import json
 import random
@@ -37,6 +38,8 @@ class MemoryProperties(unittest.TestCase):
         self.assertEqual(reach["topic"], set())
         self.assertEqual(reach["result"], found.keys() - {"topic", "result"})
         self.assertEqual(found, {k: str(v) for k, v in audit.check(g, json.loads(raw)).items()})
+        if hasattr(audit, "check_values"):
+            audit.check_values(g, json.loads(raw), graph)
         return found["result"], [(n["key"], n["question"], n["options"], n["parents"]) for n in graph]
 
     def test_agreement_and_intervention(self):

@@ -1,0 +1,62 @@
+{
+  "start": "2026-12-12T09:15:58.283315+00:00",
+  "elapsed_s": 78.52074223701493,
+  "device": 2,
+  "request": {
+    "model": "stock-qwen4",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Be the primary research designer. Propose TWO genuinely different procedural experiments for this family, not examples or skins. You choose the algorithms. Keep each compact, creative and implementable. For EACH give its task, generative rules, actual parameterized pure Python (stdlib) generator make(rng,level,noise) and deterministic reference solve(case), renderer (explicit natural-language rules plus compact JSON case), questions, dependency graph, tests and possible ambiguities. Target ~900 final tokens per design. level=1/2/3 controls structural difficulty, noise=0/1/2 controls distractors. Expose all inputs and rules but no solutions in rendered case. Anchor and each prerequisite ask for one of four fixed meanings independent of solution. Use small finite domains where possible. State all rounding, timing, tie rules etc. Ensure labels can vary. Return useful intermediate states and actual parent dependencies (ideally 2+ steps), a complementary question for each genuine prerequisite, a topical unnecessary control, an anchor paraphrase and a one-leaf counterfactual changing the answer. No answer leakage by selecting candidate values from the solved trace. Independent second case and unrelated stamp control supplied externally. Task family follows.\nAssociative/compositional reasoning. Invent contrasting computational graphs over symbols, relations, structures or transformations. Vary required depth independently of irrelevant data.\nExplore symbolic substitution and structured expression evaluation. Avoid grids, cancellation, reachability and relational joins.\nEnsure ALL four anchor classes can occur at each level. Do not ask a definition or invariant as anchor. Give the actual minimal parent calculations. Keep the cases small. Limit final code and prose to around 2000 tokens across both proposals."
+      }
+    ],
+    "reasoning_effort": "high",
+    "reasoning_budget_tokens": 2048,
+    "max_tokens": 8200,
+    "temperature": 0.65,
+    "top_k": 20,
+    "top_p": 0.95,
+    "min_p": 0.0,
+    "seed": 36507,
+    "cache_prompt": false,
+    "stream": false
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "# Two Procedural Designs — Associative/Compositional Family\n\n## Shared conventions (both designs)\n\n**Four fixed question meanings** (anchor + every prerequisite uses exactly one; none is a definition/invariant):\n- **V** — *value*: compute a node's stored value.\n- **P** — *parent*: name the direct input(s) of a node.\n- **D** — *depth*: number of composition steps from a leaf to a node.\n- **C** — *count*: number of nodes with a stated property.\n\n**Global rules:** `rng` is a seeded `random.Random`. `level∈{1,2,3}` sets structural depth; `noise∈{0,1,2}` adds distractor data only (never changes any required answer). Labels are arbitrary strings drawn from a pool. No solution appears in the rendered case. All arithmetic is exact integer mod; no rounding/timing. Tie rule: if several nodes satisfy a query, the one with the smallest label in sorted order is the answer. `make` returns a `case` dict; `solve` is deterministic.\n\n---\n\n## Design 1 — Op-Tree Evaluation (symbolic substitution)\n\n**Task.** Evaluate a binary expression tree over a finite field. Internal nodes apply one of four ops `+,-,*,^` (mod M); leaves are integers. Required depth = tree height; noise adds unused leaves.\n\n**Generative rules.** Domain Z = 0..M-1 (M=7). Build a balanced tree of height `level+1`. Assign ops from `{+,-,*,^}` (with `^` = modular exponent, exponent reduced mod M-1 when base≠0, else 1). Leaves random in Z. Noise `k` appends `k` random leaves as extra children of random internal nodes **without** re-evaluating (they are inert distractors shown but flagged \"unused\" — actually to avoid ambiguity we instead add noise as *extra sibling subtrees not connected to root*; renderer lists them separately as \"orphan fragments\"). To keep implementability we adopt: noise adds orphan fragment trees of height 1 listed under `orphans`, never merged.\n\n**Generator.**\n```python\nimport random\nOPS=['+','-','*','^']; MOD=7\ndef make(rng,level,noise):\n    M=MOD\n    def build(h):\n        if h==0: return {'leaf':rng.randrange(M)}\n        return {'op':rng.choice(OPS),'ch':[build(h-1),build(h-1)]}\n    root=build(level)\n    orphans=[{'leaf':rng.randrange(M)} for _ in range(noise)]\n    return {'M':M,'root':root,'orphans':orphans}\n```\n**Reference solve.**\n```python\ndef solve(case):\n    M=case['M']\n    def ev(n):\n        if 'leaf' in n: return n['leaf']%M\n        a,b=ev(n['ch'][0]),ev(n['ch'][1])\n        o=n['op']\n        if o=='+': return (a+b)%M\n        if o=='-': return (a-b)%M\n        if o=='*': return (a*b)%M\n        return pow(a,b,M-1) if a%M else 1   # ^ rule\n    return ev(case['root'])\n```\n**Renderer (JSON case).** Emit rules text + `{\"M\":7,\"root\":<tree>,\"orphans\":[...]}`. No values of internal nodes shown.\n\n**Questions.** Anchor (V): value of root. Prereqs: (P) children of root; (V) value of each child; (D) height of root. Control (topical, unnecessary): sum of orphan leaves. Anchor paraphrase: \"Reduce the whole expression to a single element of Z.\" Counterfactual: change root op `*`→`+` (one leaf edit) flips the answer.\n\n**Dependency graph.** root ← childL, childR ← leaves. Two-step: child value then root.\n\n**Tests.** `solve(make(seed,3,0))==solve` re-run; orphan count == noise; op domain closed.\n\n**Ambiguities.** `^` with base 0 defined as 1 (stated). Orphan fragments explicitly non-contributing.\n\n---\n\n## Design 2 — Permutation Composition Chain (transformations)\n\n**Task.** Compose named bijections on a finite set S={a,b,c}. Nodes are maps; internal node = composition of two children (apply right child first). Required depth = chain nesting; noise adds decoy maps.\n\n**Generative rules.** S=('a','b','c'). A map is a 3-tuple (image of a,b,c). Leaves drawn from a fixed palette of 6 named permutations. Internal node `f∘g` means `x→f(g(x))`, stored as tuple. Build a left-deep chain of length `level` plus one binary branch to vary shape. Noise adds `noise` palette maps listed as \"reserve\" (unused).\n\n**Generator.**\n```python\nimport random\nS=('a','b','c')\nPAL=[(1,2,0),(2,0,1),(0,2,1),(1,0,2),(2,1,0),(0,1,2)]\ndef comp(f,g):  # f after g\n    return tuple(f[g[i]] for i in range(3))\ndef make(rng,level,noise):\n    def build(h):\n        if h==0:\n            p=rng.choice(PAL); return {'name':rng.choice(['F','G','H','K']),\n                                      'map':list(p)}\n        return {'name':rng.choice(['F','G','H','K']),\n                'op':'o','ch':[build(h-1),rng.choice(PAL) and\n                              {'leafmap':list(rng.choice(PAL))}]}\n    root=build(level)\n    reserve=[list(rng.choice(PAL)) for _ in range(noise)]\n    return {'S':list(S),'root':root,'reserve':reserve}\n```\n*(Note: second child is a constant map leaf; `leafmap` form handled in solve.)*\n\n**Reference solve.**\n```python\ndef solve(case):\n    def m(n):\n        if 'map' in n: return tuple(n['map'])\n        if 'leafmap' in n: return tuple(n['leafmap'])\n        return comp(m(n['ch'][0]),m(n['ch'][1]))\n    return m(case['root'])\n```\n**Renderer.** Rules text (composition order, palette) + `{\"S\":[\"a\",\"b\",\"c\"],\"root\":<tree>,\"reserve\":[...]}`. Internal maps hidden.\n\n**Questions.** Anchor (V): resulting map of root as a 3-tuple. Prereqs: (P) the two operands of root; (V) map of root's left child; (C) count of palette maps appearing as leaves. Control: number of reserve maps. Anchor paraphrase: \"Give the single permutation obtained by applying the whole diagram right-to-left.\" Counterfactual: swap the two children of root (changes order) alters the tuple.\n\n**Dependency graph.** root ← left-child ← … ; two-step depth guaranteed by level≥1.\n\n**Tests.** Composition is associative check on random triples; reserve length == noise; result is a valid permutation.\n\n**Ambiguities.** Order convention fixed (right child first). Leaf constant maps explicitly allowed. Palette finite so answers enumerable.\n\n---\n\n**Why genuinely different:** D1 is *scalar field arithmetic* with four heterogeneous ops and exponent subtlety; D2 is *bijective transformation algebra* with order-sensitivity and no arithmetic. Depth is varied by `level` independently of `noise`, which only adds inert orphans/reserves. Both expose all rules, hide solutions, use small finite domains, and satisfy the four-meaning anchor/prereq scheme with a minimal parent calculation as anchor."
+        }
+      }
+    ],
+    "created": 1797067036,
+    "model": "stock-qwen4",
+    "system_fingerprint": "b1-1579b02",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 3777,
+      "prompt_tokens": 366,
+      "total_tokens": 4143,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-NcRK17gkvtpUYc4SCoCug0dJaRj4LERk",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 366,
+      "prompt_ms": 1068.976,
+      "prompt_per_token_ms": 2.920699453551913,
+      "prompt_per_second": 342.383739204622,
+      "predicted_n": 3777,
+      "predicted_ms": 77443.561,
+      "predicted_per_token_ms": 20.509417637711866,
+      "predicted_per_second": 48.75808848717584
+    }
+  },
+  "reasoning_chars": 9491,
+  "reasoning_sha256": "98b25a3c7d834f4dffe5d1ff6f9b7deb6816c9bdedc9959ac66be10519c0e65a"
+}

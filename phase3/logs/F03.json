@@ -1,0 +1,62 @@
+{
+  "start": "2026-12-12T09:12:19.105792+00:00",
+  "elapsed_s": 89.97810267898603,
+  "device": 3,
+  "request": {
+    "model": "stock-qwen4",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Be the primary research designer. Propose TWO genuinely different procedural experiments for this family, not examples or skins. You choose the algorithms. Keep each compact, creative and implementable. For EACH give its task, generative rules, actual parameterized pure Python (stdlib) generator make(rng,level,noise) and deterministic reference solve(case), renderer (explicit natural-language rules plus compact JSON case), questions, dependency graph, tests and possible ambiguities. Target ~900 final tokens per design. level=1/2/3 controls structural difficulty, noise=0/1/2 controls distractors. Expose all inputs and rules but no solutions in rendered case. Anchor and each prerequisite ask for one of four fixed meanings independent of solution. Use small finite domains where possible. State all rounding, timing, tie rules etc. Ensure labels can vary. Return useful intermediate states and actual parent dependencies (ideally 2+ steps), a complementary question for each genuine prerequisite, a topical unnecessary control, an anchor paraphrase and a one-leaf counterfactual changing the answer. No answer leakage by selecting candidate values from the solved trace. Independent second case and unrelated stamp control supplied externally. Task family follows.\nBelief revision and temporal validity. Distinct formal epistemic or temporal rules, including insufficient evidence when warranted. Resolve every conflict explicitly, vary temporal or evidential complexity.\nExplore source reliability and competing explanations. Use different inference rules in the two designs. Avoid interval ledgers and snapshots.\nEnsure ALL four anchor classes can occur at each level. Do not ask a definition or invariant as anchor. Give the actual minimal parent calculations. Keep the cases small. Limit final code and prose to around 2000 tokens across both proposals."
+      }
+    ],
+    "reasoning_effort": "high",
+    "reasoning_budget_tokens": 2048,
+    "max_tokens": 8200,
+    "temperature": 0.65,
+    "top_k": 20,
+    "top_p": 0.95,
+    "min_p": 0.0,
+    "seed": 37003,
+    "cache_prompt": false,
+    "stream": false
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "# Design A — Witness Ledger (reliability-weighted revision, temporal cutoff)\n\n**Task.** Three hypotheses H1–H3. Sources report one hypothesis each, with a reliability weight. Reports arrive over time; a source's *effective* report at query time is its latest report at or before that time. A source flagged unreliable at or before the cutoff contributes 0. The ledger is audited at t0 and again at t1.\n\n**Generative rules.**\n- `level` = number of sources (3/4/5) and hypotheses (2/3/3).\n- Each source: reliability r∈{1,2,3}, reports `[(t,h),…]`, optional flag time.\n- `noise` adds distractor sources (1/2) and spurious extra reports (0/1/2) that never change the solved status but must be parsed.\n- Cutoffs: audit t0, query t1>t0.\n\n**Inference rule (fixed).** score_t(h)=Σ r(s) over sources whose effective report at t is h and not flagged.\nResolve status of h at t:\n1. total score 0 → **U** (under-evidenced)\n2. h tied for top score → **T**\n3. h unique top and score ≥ τ → **A**\n4. else → **R** (retracted: was A at t0, lost at t1)\n\nτ = ceil(total_reliability/2).\n\n```python\nimport math\ndef make(rng,level,noise):\n    nh=[2,3,3][level-1]; ns=[3,4,5][level-1]+noise\n    hyps=[f\"H{i+1}\" for i in range(nh)]\n    srcs=[]\n    for i in range(ns):\n        r=rng.choice([1,2,3]); reps=[]; t=0\n        for _ in range(rng.randint(1,2)+ (1 if noise==2 else 0)):\n            t+=rng.randint(1,3); reps.append([t,rng.choice(hyps)])\n        flag=rng.choice([None,None,rng.randint(1,t)]) if noise else None\n        srcs.append({\"id\":i,\"r\":r,\"rep\":reps,\"flag\":flag})\n    t0=rng.randint(2,4); t1=t0+rng.randint(1,3)\n    return {\"hyps\":hyps,\"srcs\":srcs,\"t0\":t0,\"t1\":t1,\"tau\":0}\ndef eff(s,t):\n    if s[\"flag\"] is not None and s[\"flag\"]<=t: return None\n    best=None\n    for rt,h in s[\"rep\"]:\n        if rt<=t and (best is None or rt>best[0]): best=(rt,h)\n    return best[1] if best else None\ndef score(case,t):\n    sc={h:0 for h in case[\"hyps\"]}\n    for s in case[\"srcs\"]:\n        h=eff(s,t)\n        if h: sc[h]+=s[\"r\"]\n    return sc\ndef solve(case):\n    tau=math.ceil(sum(s[\"r\"] for s in case[\"srcs\"])/2); case[\"tau\"]=tau\n    s0=score(case,case[\"t0\"]); s1=score(case,case[\"t1\"])\n    def status(h,sc):\n        tot=sum(sc.values()); top=max(sc.values())\n        if tot==0: return \"U\"\n        tied=[k for k,v in sc.items() if v==top]\n        if h in tied:\n            return \"T\" if len(tied)>1 else (\"A\" if top>=tau else \"R\")\n        return \"R\"\n    return {\"t0\":{h:status(h,s0) for h in case[\"hyps\"]},\n            \"t1\":{h:status(h,s1) for h in case[\"hyps\"]},\n            \"s0\":s0,\"s1\":s1,\"tau\":tau}\n```\n\n**Renderer (NL rules + JSON).** State: list sources with r, reports, flag; give t0,t1,τ. Rules verbatim above. JSON case = `make` output (no scores). Questions ask status of each hypothesis at t1 and the delta t0→t1; every answer ∈ {A,R,T,U}.\n\n**Questions.** Q1 anchor: status of hypothesis H* at t1. Q2..: status at t0; which source's report caused the flip. All four meanings occur across levels.\n\n**Dependency graph.** eff(s,t1) → score_t1 → status. Prerequisite P1: effective report of the pivotal source (2 steps: filter by flag/time, then pick latest). Complementary question for P1: \"does this source's flag change the top score?\"\n\n**Control.** Topical unnecessary: reliability of a source with no report before t1 (irrelevant to score). Unrelated stamp: a case serial number.\n\n**Anchor paraphrase.** \"At t1, is H* accepted, retracted, tied, or under-evidenced?\"\n\n**Counterfactual (one leaf).** Remove the flag on the pivotal source → status flips A→(recompute). Changes answer.\n\n**Tests.** (1) Independent second case: regenerate with new seed, assert solve deterministic. (2) Unrelated stamp control: alter serial, status unchanged. (3) noise=0 vs noise=2 same core → same anchor status. (4) All four meanings reachable: hand-build tiny cases.\n\n**Ambiguities.** Tie at τ boundary; flag exactly at cutoff (inclusive); equal reliability ties. State: ties→T, flag inclusive, τ=ceil.\n\n---\n\n# Design B — Exclusion Chain (abductive elimination via necessary conditions)\n\n**Task.** Four candidate causes C1–C4 for an observed effect E. Each cause has a *necessary condition* (a precondition that must hold for the cause to be possible). Observations establish which preconditions hold. A cause is eliminated if its necessary condition is observed false; a cause is *implied* only if its condition holds and no competing cause also satisfies it uniquely. Temporal precedence: a condition observed true then false before query is not grounds.\n\n**Generative rules.**\n- `level` = number of causes (2/3/4) and chain depth of condition dependencies (1/2/3).\n- Each cause ci has necessary condition p_i; p_i may itself require condition q (depth).\n- Observations o: assign truth to base conditions at times.\n- `noise` adds distractor observations and an extra unused cause.\n\n**Inference rule (fixed, different from A).**\n1. Evaluate each condition's truth at query time t (latest observation ≤ t).\n2. Eliminate ci if its (resolved) necessary condition is false → **R**.\n3. Among surviving causes, if exactly one has all conditions true → that cause is **A** (accepted explanation).\n4. If ≥2 survive with conditions true and they are *mutually exclusive* (declared conflict) → **T**.\n5. If a condition's truth cannot be resolved (no observation, or observed then reversed with no later observation) → **U** for dependent causes.\n\n```python\ndef make(rng,level,noise):\n    nc=[2,3,4][level-1]+ (1 if noise==2 else 0)\n    causes=[f\"C{i+1}\" for i in range(nc)]\n    conds={}\n    for c in causes:\n        base=f\"p_{c}\"; conds[base]=None\n        if level>=2: conds[f\"q_{c}\"]=None\n    obs=[]; t=0\n    for k,v in conds.items():\n        t+=rng.randint(1,2); obs.append([t,k,rng.choice([True,False])])\n    tq=t+rng.randint(1,2)\n    return {\"causes\":causes,\"conds\":list(conds),\"obs\":obs,\"tq\":tq}\ndef truth(case,name,t):\n    last=None\n    for ot,k,v in case[\"obs\"]:\n        if k==name and ot<=t: last=v\n    return last  # None = unresolved\ndef solve(case):\n    tq=case[\"tq\"]; res={}\n    for c in case[\"causes\"]:\n        need=[f\"p_{c}\"]+( [f\"q_{c}\"] if f\"q_{c}\" in case[\"conds\"] else [])\n        vals=[truth(case,n,tq) for n in need]\n        if any(v is False for v in vals): res[c]=\"R\"\n        elif any(v is None for v in vals): res[c]=\"U\"\n        else: res[c]=\"A\"\n    surv=[c for c,v in res.items() if v==\"A\"]\n    if len(surv)>1:\n        for c in surv: res[c]=\"T\"\n    return res\n```\n\n**Renderer.** List causes, their necessary conditions, observation log (time, condition, bool), query time. Rules verbatim. JSON = case. Questions: status of each cause at tq ∈ {A,R,T,U}; identify the minimal eliminated set.\n\n**Dependency graph.** truth(p,tq) → cause viability → survivor count → A/T. Prerequisite P1: resolve truth of a nested condition q (2 steps: scan observations ≤ tq, take latest). Complementary: \"if q were false, would the cause be R or U?\"\n\n**Control.** Topical unnecessary: an observation about a condition belonging to a noise cause. Unrelated stamp: case id.\n\n**Anchor paraphrase.** \"At tq, is cause C* the accepted explanation, eliminated, tied, or undetermined?\"\n\n**Counterfactual.** Add a later observation flipping p_C* to False before tq → A→R. Changes answer.\n\n**Tests.** (1) Independent second case determinism. (2) Stamp control. (3) level=1 no nesting vs level=3 nesting → elimination logic identical. (4) Reach all four meanings via hand cases.\n\n**Ambiguities.** Condition observed true then false (latest wins → R, not U); two survivors non-exclusive (declare: any ≥2 survivors → T); unresolved nested condition propagates U. State: latest-observation-wins, ≥2→T, None→U.\n\n---\n\n**Why genuinely different.** A aggregates *weighted evidence* with revision and cutoff (arithmetic, ties by score). B performs *logical elimination* via necessary conditions with precedence (boolean, ties by multiplicity). Different primitives, different tie semantics, different U-triggers — not skins."
+        }
+      }
+    ],
+    "created": 1797066829,
+    "model": "stock-qwen4",
+    "system_fingerprint": "b1-1579b02",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 4370,
+      "prompt_tokens": 376,
+      "total_tokens": 4746,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-E8eLBbGRdfWADah58tpHVpo0rJqv5KDD",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 376,
+      "prompt_ms": 1080.666,
+      "prompt_per_token_ms": 2.874111702127659,
+      "prompt_per_second": 347.9335891015355,
+      "predicted_n": 4370,
+      "predicted_ms": 88888.472,
+      "predicted_per_token_ms": 20.3452671091783,
+      "predicted_per_second": 49.15148052044364
+    }
+  },
+  "reasoning_chars": 9128,
+  "reasoning_sha256": "7aa06b1da8d82dcd468c05f6c4f97f5987117eb7459b382a23a715200b336d9d"
+}
